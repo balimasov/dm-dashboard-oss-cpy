@@ -22,13 +22,13 @@ export default function AvatarUpload({ characterId, currentUrl, characterName, o
 
     // Validate file type
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
-      setError('Solo JPG, PNG o WebP')
+      setError('Only JPG, PNG or WebP')
       return
     }
 
     // Validate file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
-      setError('Massimo 2MB')
+      setError('Maximum 2MB')
       return
     }
 
@@ -49,10 +49,10 @@ export default function AvatarUpload({ characterId, currentUrl, characterName, o
         onUpdate()
       } else {
         const data = await res.json()
-        setError(data.error || 'Errore upload')
+        setError(data.error || 'Upload error')
       }
     } catch {
-      setError('Errore di connessione')
+      setError('Connection error')
     } finally {
       setUploading(false)
       if (fileInputRef.current) {
@@ -98,9 +98,9 @@ export default function AvatarUpload({ characterId, currentUrl, characterName, o
           disabled={uploading}
           className="text-[var(--teal)] hover:text-[var(--teal-dark)] underline transition-colors"
         >
-          {uploading ? 'Caricamento...' : 'Cambia avatar'}
+          {uploading ? 'Uploading...' : 'Change avatar'}
         </button>
-        <p className="text-[var(--ink-faded)] text-xs mt-1">JPG, PNG o WebP, max 2MB</p>
+        <p className="text-[var(--ink-faded)] text-xs mt-1">JPG, PNG or WebP, max 2MB</p>
         {error && <p className="text-[var(--coral)] text-xs mt-1">{error}</p>}
       </div>
 

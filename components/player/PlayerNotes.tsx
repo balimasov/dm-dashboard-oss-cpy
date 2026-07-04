@@ -56,7 +56,7 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
   }
 
   async function handleDeleteNote(noteId: string) {
-    if (!confirm('Eliminare questa nota?')) return
+    if (!confirm('Delete this note?')) return
     setLoading(true)
     try {
       await fetch(`/api/player-notes?id=${noteId}`, { method: 'DELETE' })
@@ -76,14 +76,14 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-lg font-display font-semibold text-[var(--ink)] flex items-center gap-2">
           <GameIcon name="quill" category="ui" size={20} className="text-[var(--teal)]" />
-          {readOnly ? 'Note Giocatore' : 'I Miei Appunti'}
+          {readOnly ? 'Player Notes' : 'My Notes'}
         </h3>
         {!readOnly && (
           <button
             onClick={() => setIsAdding(!isAdding)}
             className="px-2 py-1 text-xs bg-[var(--teal)] hover:bg-[var(--teal-dark)] text-white rounded transition-colors"
           >
-            + Nuova nota
+            + New note
           </button>
         )}
       </div>
@@ -93,14 +93,14 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
         <form onSubmit={handleAddNote} className="mb-4 p-3 bg-[var(--cream-dark)] rounded-lg">
           <input
             type="text"
-            placeholder="Titolo (opzionale)"
+            placeholder="Title (optional)"
             value={newNote.title}
             onChange={(e) => setNewNote({ ...newNote, title: e.target.value })}
             className="w-full px-2 py-1 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-sm text-[var(--ink)] placeholder:text-[var(--ink-faded)] mb-2"
             autoFocus
           />
           <textarea
-            placeholder="Scrivi i tuoi appunti..."
+            placeholder="Write your notes..."
             value={newNote.content}
             onChange={(e) => setNewNote({ ...newNote, content: e.target.value })}
             className="w-full px-2 py-1 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-sm text-[var(--ink)] placeholder:text-[var(--ink-faded)] mb-2 min-h-[80px] resize-y"
@@ -111,14 +111,14 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
               disabled={loading || (!newNote.title.trim() && !newNote.content.trim())}
               className="px-3 py-1 bg-[var(--teal)] hover:bg-[var(--teal-dark)] disabled:bg-[var(--ink-faded)] text-white text-sm rounded transition-colors"
             >
-              Salva
+              Save
             </button>
             <button
               type="button"
               onClick={() => { setIsAdding(false); setNewNote({ title: '', content: '' }) }}
               className="px-3 py-1 bg-[var(--cream)] hover:bg-[var(--ink)]/10 text-[var(--ink)] text-sm rounded border border-[var(--border-decorative)] transition-colors"
             >
-              Annulla
+              Cancel
             </button>
           </div>
         </form>
@@ -127,7 +127,7 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
       {/* Notes List */}
       {notes.length === 0 ? (
         <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-          Nessun appunto. Clicca &quot;Nuova nota&quot; per iniziare!
+          No notes yet. Click &quot;New note&quot; to get started!
         </p>
       ) : (
         <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -140,7 +140,7 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
                     value={editNote.title}
                     onChange={(e) => setEditNote({ ...editNote, title: e.target.value })}
                     className="w-full px-2 py-1 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-sm text-[var(--ink)] mb-2"
-                    placeholder="Titolo"
+                    placeholder="Title"
                   />
                   <textarea
                     value={editNote.content}
@@ -153,13 +153,13 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
                       disabled={loading}
                       className="px-2 py-1 bg-[var(--teal)] hover:bg-[var(--teal-dark)] text-white text-xs rounded transition-colors"
                     >
-                      Salva
+                      Save
                     </button>
                     <button
                       onClick={() => setEditingId(null)}
                       className="px-2 py-1 bg-[var(--cream)] hover:bg-[var(--ink)]/10 text-[var(--ink)] text-xs rounded border border-[var(--border-decorative)] transition-colors"
                     >
-                      Annulla
+                      Cancel
                     </button>
                   </div>
                 </div>
@@ -179,14 +179,14 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
                         <button
                           onClick={() => startEditing(note)}
                           className="text-[var(--ink-faded)] hover:text-[var(--teal)] p-1 transition-colors"
-                          title="Modifica"
+                          title="Edit"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           onClick={() => handleDeleteNote(note.id)}
                           className="text-[var(--ink-faded)] hover:text-[var(--coral)] p-1 transition-colors"
-                          title="Elimina"
+                          title="Delete"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -194,7 +194,7 @@ export default function PlayerNotes({ playerId, notes, onUpdate, readOnly = fals
                     )}
                   </div>
                   <div className="text-xs text-[var(--ink-faded)] mt-2">
-                    {new Date(note.updated_at ?? new Date()).toLocaleDateString('it-IT')}
+                    {new Date(note.updated_at ?? new Date()).toLocaleDateString('en-US')}
                   </div>
                 </div>
               )}

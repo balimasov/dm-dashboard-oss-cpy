@@ -96,12 +96,12 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
 
   // Ability scores
   const abilities = [
-    { name: 'FOR', key: 'str', score: character.str ?? 10 },
-    { name: 'DES', key: 'dex', score: character.dex ?? 10 },
-    { name: 'COS', key: 'con', score: character.con ?? 10 },
+    { name: 'STR', key: 'str', score: character.str ?? 10 },
+    { name: 'DEX', key: 'dex', score: character.dex ?? 10 },
+    { name: 'CON', key: 'con', score: character.con ?? 10 },
     { name: 'INT', key: 'int', score: character.int ?? 10 },
-    { name: 'SAG', key: 'wis', score: character.wis ?? 10 },
-    { name: 'CAR', key: 'cha', score: character.cha ?? 10 },
+    { name: 'WIS', key: 'wis', score: character.wis ?? 10 },
+    { name: 'CHA', key: 'cha', score: character.cha ?? 10 },
   ]
 
   // Get class icon name
@@ -237,22 +237,22 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || 'Errore durante il riposo')
+        throw new Error(data.error || 'Error during rest')
       }
 
-      setLastRestAnnouncement('Riposo Breve completato. Risorse con ricarica breve ripristinate.')
+      setLastRestAnnouncement('Short Rest completed. Resources with short recharge restored.')
 
-      toast.success('Riposo Breve Completato!', {
-        description: 'Risorse con ricarica "short rest" ripristinate',
+      toast.success('Short Rest Completed!', {
+        description: 'Resources with "short rest" recharge restored',
         icon: <GameIcon name="hourglass" category="ui" size={20} />,
         duration: 4000,
       })
 
       onUpdate?.()
     } catch (error) {
-      console.error('Errore riposo breve:', error)
-      toast.error('Errore durante il riposo breve', {
-        description: error instanceof Error ? error.message : 'Errore sconosciuto',
+      console.error('Error during short rest:', error)
+      toast.error('Error during short rest', {
+        description: error instanceof Error ? error.message : 'Unknown error',
       })
     } finally {
       setIsRestLoading(false)
@@ -278,22 +278,22 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error || 'Errore durante il riposo')
+        throw new Error(data.error || 'Error during rest')
       }
 
-      setLastRestAnnouncement('Riposo Lungo completato. HP al massimo. Tutte le risorse ripristinate.')
+      setLastRestAnnouncement('Long Rest completed. HP at maximum. All resources restored.')
 
-      toast.success('Riposo Lungo Completato!', {
-        description: 'HP al massimo + tutte le risorse ripristinate',
+      toast.success('Long Rest Completed!', {
+        description: 'HP at maximum + all resources restored',
         icon: <GameIcon name="rest" category="ui" size={20} />,
         duration: 4000,
       })
 
       onUpdate?.()
     } catch (error) {
-      console.error('Errore riposo lungo:', error)
-      toast.error('Errore durante il riposo lungo', {
-        description: error instanceof Error ? error.message : 'Errore sconosciuto',
+      console.error('Error during long rest:', error)
+      toast.error('Error during long rest', {
+        description: error instanceof Error ? error.message : 'Unknown error',
       })
     } finally {
       setIsRestLoading(false)
@@ -345,7 +345,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
               ? 'bg-yellow-400/20 border-2 border-yellow-400'
               : 'bg-[var(--cream-dark)] border-2 border-transparent'
           } ${!readOnly ? 'hover:bg-yellow-400/10 cursor-pointer' : 'cursor-default'}`}
-          title={character.inspiration ? 'Ispirazione attiva' : 'Ispirazione non attiva'}
+          title={character.inspiration ? 'Inspiration active' : 'Inspiration not active'}
         >
           <Star
             size={20}
@@ -469,30 +469,30 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
       {character.is_concentrating && character.concentration_spell && (
         <div className="flex items-center gap-2 text-sm bg-purple-500/10 border border-purple-400/30 px-3 py-2 rounded">
           <GameIcon name="book" category="ui" size={14} className="text-purple-600" />
-          <span className="text-[var(--ink-faded)]">Concentrazione:</span>
+          <span className="text-[var(--ink-faded)]">Concentration:</span>
           <span className="text-purple-600 font-medium">{character.concentration_spell}</span>
         </div>
       )}
 
       {/* === SECTION 3: Key Stats Row === */}
       <div className="flex flex-wrap justify-center gap-2 text-center border-t border-[var(--border-decorative)] pt-3">
-        {/* CA */}
+        {/* AC */}
         <div className="bg-[var(--cream-dark)] rounded-lg p-2 min-w-[48px]">
-          <div className="text-[10px] text-[var(--ink-faded)] uppercase">CA</div>
+          <div className="text-[10px] text-[var(--ink-faded)] uppercase">AC</div>
           <div className="text-sm font-bold text-[var(--ink)]">{character.armor_class}</div>
         </div>
 
-        {/* CD (solo caster) */}
+        {/* DC (caster only) */}
         {character.spell_save_dc && (
           <div className="bg-[var(--cream-dark)] rounded-lg p-2 min-w-[48px]">
-            <div className="text-[10px] text-[var(--ink-faded)] uppercase">CD</div>
+            <div className="text-[10px] text-[var(--ink-faded)] uppercase">DC</div>
             <div className="text-sm font-bold text-purple-600">{character.spell_save_dc}</div>
           </div>
         )}
 
-        {/* Velocità (metri) */}
+        {/* Speed (meters) */}
         <div className="bg-[var(--cream-dark)] rounded-lg p-2 min-w-[48px]">
-          <div className="text-[10px] text-[var(--ink-faded)] uppercase">Vel</div>
+          <div className="text-[10px] text-[var(--ink-faded)] uppercase">Spd</div>
           <div className="text-sm font-bold text-[var(--ink)]">{Math.round((character.speed ?? 30) * 0.3)}m</div>
         </div>
 
@@ -516,9 +516,9 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
           <div className="text-sm font-bold text-[var(--ink)]">+{proficiencyBonus}</div>
         </div>
 
-        {/* Dadi Vita */}
+        {/* Hit Dice */}
         <div className="bg-[var(--cream-dark)] rounded-lg p-2 min-w-[48px]">
-          <div className="text-[10px] text-[var(--ink-faded)] uppercase">DV</div>
+          <div className="text-[10px] text-[var(--ink-faded)] uppercase">HD</div>
           <div className="text-sm font-bold text-[var(--teal)]">{character.level ?? 1}d{hitDie}</div>
         </div>
       </div>
@@ -539,7 +539,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
         <div className="border-t border-[var(--border-decorative)] pt-3">
           <div className="flex items-center gap-2 mb-2">
             <GameIcon name="book" category="ui" size={16} className="text-purple-500" />
-            <span className="text-sm font-semibold text-[var(--ink)]">Slot Incantesimo</span>
+            <span className="text-sm font-semibold text-[var(--ink)]">Spell Slots</span>
           </div>
           <div className="flex flex-wrap gap-3">
             {spellSlots.map((slots, index) => (
@@ -570,10 +570,10 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
             >
               <div className="flex items-center justify-center gap-2">
                 <span className="text-base">🌙</span>
-                <span className="font-bold text-sm text-[var(--ink)]">Riposo Breve</span>
+                <span className="font-bold text-sm text-[var(--ink)]">Short Rest</span>
               </div>
               <div className="text-[10px] text-[var(--ink-light)] mt-1">
-                Ricarica breve
+                Short recharge
               </div>
             </button>
 
@@ -584,10 +584,10 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
             >
               <div className="flex items-center justify-center gap-2">
                 <span className="text-base">☀️</span>
-                <span className="font-bold text-sm text-[var(--ink)]">Riposo Lungo</span>
+                <span className="font-bold text-sm text-[var(--ink)]">Long Rest</span>
               </div>
               <div className="text-[10px] text-[var(--ink-light)] mt-1">
-                Reset completo
+                Full reset
               </div>
             </button>
           </div>
@@ -595,7 +595,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
           {/* Warlock Warning */}
           {character.class?.toLowerCase().includes('warlock') && (
             <div className="text-xs bg-purple-500/10 border border-purple-400/30 p-2 rounded mt-2">
-              ⚡ <strong>Warlock</strong>: Slot Patto recuperano con Riposo Breve!
+              ⚡ <strong>Warlock</strong>: Pact Slots recover with Short Rest!
             </div>
           )}
         </div>
@@ -634,7 +634,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
           <div className="flex items-center gap-4">
             <div className="text-sm text-[var(--coral)] flex items-center gap-1">
               <GameIcon name="skull" category="ui" size={16} />
-              Tiri Morte
+              Death Saves
             </div>
             <div className="flex items-center gap-2">
               <span className="text-xs text-[var(--ink-light)]">✓</span>
@@ -675,26 +675,26 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {restDialogOpen === 'short' ? '🌙 Riposo Breve' : '☀️ Riposo Lungo'}
+              {restDialogOpen === 'short' ? '🌙 Short Rest' : '☀️ Long Rest'}
             </AlertDialogTitle>
             <AlertDialogDescription asChild>
               <div>
                 {restDialogOpen === 'short' ? (
                   <>
-                    Vuoi completare un riposo breve? Verranno ripristinate:
+                    Do you want to complete a short rest? The following will be restored:
                     <ul className="list-disc list-inside mt-2 text-[var(--ink)]">
-                      <li>Azioni e risorse con ricarica "short rest"</li>
-                      <li>Puoi usare dadi vita per recuperare HP</li>
+                      <li>Actions and resources with "short rest" recharge</li>
+                      <li>You can use hit dice to recover HP</li>
                     </ul>
                   </>
                 ) : (
                   <>
-                    Vuoi completare un riposo lungo? Verranno ripristinati:
+                    Do you want to complete a long rest? The following will be restored:
                     <ul className="list-disc list-inside mt-2 text-[var(--ink)]">
-                      <li>HP al massimo</li>
-                      <li>Tutti i dadi vita (meta del totale minimo)</li>
-                      <li>Tutte le azioni e risorse</li>
-                      <li>Tutti gli slot incantesimo</li>
+                      <li>HP to maximum</li>
+                      <li>All hit dice (half of the total minimum)</li>
+                      <li>All actions and resources</li>
+                      <li>All spell slots</li>
                     </ul>
                   </>
                 )}
@@ -702,7 +702,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annulla</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 if (restDialogOpen === 'short') {
@@ -714,7 +714,7 @@ export default function CharacterPanel({ character, onUpdate, readOnly = false }
               }}
               className="bg-[var(--teal)] hover:bg-[var(--teal-dark)]"
             >
-              Riposa
+              Rest
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -46,12 +46,12 @@ export function HPStep({ character, state, updateState, hitDie, conModifier }: H
                 <Dices className="w-6 h-6 text-primary" />
               </div>
               <div>
-                <p className="font-medium">Dado Vita</p>
+                <p className="font-medium">Hit Die</p>
                 <p className="text-2xl font-bold text-primary">d{hitDie}</p>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-sm text-muted-foreground">Modificatore COS</p>
+              <p className="text-sm text-muted-foreground">CON Modifier</p>
               <p className="text-2xl font-bold">
                 {conModifier >= 0 ? '+' : ''}{conModifier}
               </p>
@@ -62,9 +62,9 @@ export function HPStep({ character, state, updateState, hitDie, conModifier }: H
 
       {/* Roll Input */}
       <div className="space-y-4">
-        <Label className="text-base">Inserisci il risultato del tiro</Label>
+        <Label className="text-base">Enter the roll result</Label>
         <p className="text-sm text-muted-foreground">
-          Tira un d{hitDie} e inserisci il risultato, oppure usa la media.
+          Roll a d{hitDie} and enter the result, or use the average.
         </p>
 
         <div className="flex gap-3">
@@ -86,7 +86,7 @@ export function HPStep({ character, state, updateState, hitDie, conModifier }: H
             className="gap-2"
           >
             <Calculator className="w-4 h-4" />
-            Media ({average})
+            Average ({average})
           </Button>
         </div>
       </div>
@@ -99,10 +99,10 @@ export function HPStep({ character, state, updateState, hitDie, conModifier }: H
               <div className="flex items-center gap-3">
                 <Heart className="w-6 h-6 text-red-500" />
                 <div>
-                  <p className="text-sm text-muted-foreground">Calcolo</p>
+                  <p className="text-sm text-muted-foreground">Calculation</p>
                   <p className="font-mono">
                     {state.useAverage ? average : state.hpRollResult} (d{hitDie}) +{' '}
-                    {conModifier >= 0 ? conModifier : `(${conModifier})`} (COS) ={' '}
+                    {conModifier >= 0 ? conModifier : `(${conModifier})`} (CON) ={' '}
                     <span className="font-bold text-green-600 dark:text-green-400">
                       +{calculateTotal()} HP
                     </span>
@@ -114,12 +114,12 @@ export function HPStep({ character, state, updateState, hitDie, conModifier }: H
             <div className="mt-4 pt-4 border-t border-green-200 dark:border-green-900">
               <div className="flex items-center justify-center gap-4 text-lg">
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">HP Attuali</p>
+                  <p className="text-sm text-muted-foreground">Current HP</p>
                   <p className="font-bold">{character.max_hp}</p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-muted-foreground" />
                 <div className="text-center">
-                  <p className="text-sm text-muted-foreground">Nuovi HP Max</p>
+                  <p className="text-sm text-muted-foreground">New Max HP</p>
                   <p className="font-bold text-green-600 dark:text-green-400">{newMaxHP}</p>
                 </div>
               </div>

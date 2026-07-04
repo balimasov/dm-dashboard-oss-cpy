@@ -298,7 +298,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
 
   // Create root node if none exists
   const handleCreateRootNode = useCallback(async () => {
-    await actions.createRootNode('Inizio')
+    await actions.createRootNode('Start')
   }, [actions])
 
   // Loading/error states
@@ -307,7 +307,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
       <div className="h-[500px] flex items-center justify-center bg-[var(--cream)] rounded-lg border-2 border-[var(--ink-faded)]/20">
         <div className="flex flex-col items-center gap-3">
           <GameIcon name="d20" category="ui" size={32} className="text-[var(--teal)] animate-spin" />
-          <p className="text-[var(--ink-light)]">Caricamento narrativa...</p>
+          <p className="text-[var(--ink-light)]">Loading narrative...</p>
         </div>
       </div>
     )
@@ -318,9 +318,9 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
       <div className="h-[300px] flex items-center justify-center bg-[var(--cream)] rounded-lg border-2 border-[var(--coral)]/30">
         <div className="flex flex-col items-center gap-3 text-center">
           <GameIcon name="skull" category="ui" size={32} className="text-[var(--coral)]" />
-          <p className="text-[var(--ink)]">Errore nel caricamento</p>
+          <p className="text-[var(--ink)]">Error loading</p>
           <p className="text-sm text-[var(--ink-light)]">{error}</p>
-          <Button variant="outline" onClick={refetch}>Riprova</Button>
+          <Button variant="outline" onClick={refetch}>Retry</Button>
         </div>
       </div>
     )
@@ -333,12 +333,12 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
         <div className="flex flex-col items-center gap-4 text-center">
           <GameIcon name="path" category="ui" size={48} className="text-[var(--teal)]" />
           <div>
-            <h3 className="text-lg font-display text-[var(--ink)]">Nessun nodo narrativo</h3>
-            <p className="text-sm text-[var(--ink-light)] mt-1">Crea il primo nodo per iniziare la storia</p>
+            <h3 className="text-lg font-display text-[var(--ink)]">No narrative node</h3>
+            <p className="text-sm text-[var(--ink-light)] mt-1">Create the first node to start the story</p>
           </div>
           <Button onClick={handleCreateRootNode}>
             <GameIcon name="flag" category="ui" size={14} className="mr-2" />
-            Crea Nodo Iniziale
+            Create Initial Node
           </Button>
         </div>
       </div>
@@ -376,14 +376,14 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
 
         <div className="flex items-center gap-3">
           <div className="text-sm text-[var(--ink-light)]">
-            {nodes.length} nodi • {edges.length} connessioni
+            {nodes.length} nodes • {edges.length} connections
           </div>
           {viewMode === 'canvas' && (
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setIsFullscreen(!isFullscreen)}
-              title={isFullscreen ? 'Esci fullscreen (ESC)' : 'Espandi canvas'}
+              title={isFullscreen ? 'Exit fullscreen (ESC)' : 'Expand canvas'}
               className="h-8 w-8 p-0"
             >
               {isFullscreen ? <X size={16} /> : <Maximize2 size={16} />}
@@ -419,7 +419,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
             <div className="h-full flex items-center justify-center bg-[var(--cream)]">
               <div className="flex flex-col items-center gap-3">
                 <GameIcon name="scroll" category="ui" size={32} className="text-[var(--teal)] animate-pulse" />
-                <p className="text-[var(--ink-light)] text-sm">Caricamento canvas...</p>
+                <p className="text-[var(--ink-light)] text-sm">Loading canvas...</p>
               </div>
             </div>
           )}
@@ -442,8 +442,8 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
               {selectedNode?.title}
             </DialogTitle>
             <DialogDescription>
-              {selectedNode?.was_visited ? 'Visitato' : 'Non visitato'}
-              {selectedNode?.is_current && ' • Posizione attuale'}
+              {selectedNode?.was_visited ? 'Visited' : 'Not visited'}
+              {selectedNode?.is_current && ' • Current position'}
             </DialogDescription>
           </DialogHeader>
 
@@ -452,20 +452,20 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
             {isEditingContent ? (
               <div className="space-y-3">
                 <div>
-                  <label className="text-sm text-[var(--ink-light)] mb-1 block">Titolo</label>
+                  <label className="text-sm text-[var(--ink-light)] mb-1 block">Title</label>
                   <Input
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
-                    placeholder="Titolo del nodo"
+                    placeholder="Node title"
                     autoFocus
                   />
                 </div>
                 <div>
-                  <label className="text-sm text-[var(--ink-light)] mb-1 block">Descrizione</label>
+                  <label className="text-sm text-[var(--ink-light)] mb-1 block">Description</label>
                   <Textarea
                     value={editDescription}
                     onChange={(e) => setEditDescription(e.target.value)}
-                    placeholder="Descrizione del nodo..."
+                    placeholder="Node description..."
                     rows={6}
                     className="resize-none"
                   />
@@ -482,19 +482,19 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
               {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'note').length > 0 && (
                 <span className="flex items-center gap-1 text-[var(--teal)]">
                   <GameIcon name="scroll" category="ui" size={12} />
-                  {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'note').length} note
+                  {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'note').length} notes
                 </span>
               )}
               {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'encounter').length > 0 && (
                 <span className="flex items-center gap-1 text-[var(--coral)]">
                   <GameIcon name="combat" category="ui" size={12} />
-                  {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'encounter').length} incontri
+                  {links.filter(l => l.node_id === selectedNode?.id && l.link_type === 'encounter').length} encounters
                 </span>
               )}
               {nodeChecks.length > 0 && (
                 <span className="flex items-center gap-1 text-purple-600">
                   <Dices size={12} />
-                  {nodeChecks.length} check
+                  {nodeChecks.length} checks
                 </span>
               )}
             </div>
@@ -505,7 +505,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                 <div className="flex items-center justify-between mb-3">
                   <h4 className="text-sm font-medium text-[var(--ink)] flex items-center gap-2">
                     <Dices size={14} className="text-purple-600" />
-                    Check Abilità
+                    Ability Checks
                   </h4>
                   {!showCheckForm && (
                     <Button
@@ -514,7 +514,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                       onClick={() => setShowCheckForm(true)}
                     >
                       <Plus size={12} className="mr-1" />
-                      Aggiungi
+                      Add
                     </Button>
                   )}
                 </div>
@@ -523,7 +523,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                 {showCheckForm && (
                   <div className="border border-[var(--teal)] rounded-lg p-4 space-y-3 bg-[var(--teal)]/5 mb-4">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-[var(--ink)]">Nuovo Check</span>
+                      <span className="text-sm font-medium text-[var(--ink)]">New Check</span>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -558,7 +558,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                         className="flex-1"
                       >
                         <Shield size={12} className="mr-1" />
-                        Salvezza
+                        Save
                       </Button>
                       <Button
                         variant={checkForm.check_type === 'condition' ? 'default' : 'outline'}
@@ -567,7 +567,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                         className="flex-1"
                       >
                         <HelpCircle size={12} className="mr-1" />
-                        Condizione
+                        Condition
                       </Button>
                     </div>
 
@@ -594,7 +594,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                           value={checkForm.dc}
                           onChange={(e) => setCheckForm(prev => ({ ...prev, dc: parseInt(e.target.value) || 10 }))}
                           className="w-20"
-                          placeholder="CD"
+                          placeholder="DC"
                         />
                       </div>
                     )}
@@ -606,7 +606,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                           onValueChange={(v) => setCheckForm(prev => ({ ...prev, ability: v as typeof prev.ability }))}
                         >
                           <SelectTrigger className="flex-1">
-                            <SelectValue placeholder="Caratteristica" />
+                            <SelectValue placeholder="Ability" />
                           </SelectTrigger>
                           <SelectContent>
                             {DND_ABILITIES.map(ab => (
@@ -621,7 +621,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                           value={checkForm.dc}
                           onChange={(e) => setCheckForm(prev => ({ ...prev, dc: parseInt(e.target.value) || 10 }))}
                           className="w-20"
-                          placeholder="CD"
+                          placeholder="DC"
                         />
                       </div>
                     )}
@@ -630,7 +630,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                       <Input
                         value={checkForm.condition_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, condition_text: e.target.value }))}
-                        placeholder="es. 'Se hanno l'anello della Faglia'"
+                        placeholder="e.g. 'If they have the Rift ring'"
                       />
                     )}
 
@@ -639,14 +639,14 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                       <Textarea
                         value={checkForm.success_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, success_text: e.target.value }))}
-                        placeholder="✓ Successo..."
+                        placeholder="✓ Success..."
                         rows={2}
                         className="resize-none text-sm"
                       />
                       <Textarea
                         value={checkForm.failure_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, failure_text: e.target.value }))}
-                        placeholder="✗ Fallimento..."
+                        placeholder="✗ Failure..."
                         rows={2}
                         className="resize-none text-sm"
                       />
@@ -659,7 +659,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                       className="w-full"
                       size="sm"
                     >
-                      {savingCheck ? 'Salvataggio...' : 'Aggiungi Check'}
+                      {savingCheck ? 'Saving...' : 'Add Check'}
                     </Button>
                   </div>
                 )}
@@ -681,13 +681,13 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                             {check.check_type === 'ability' && (
                               <span className="font-medium text-sm">
                                 {check.skill}
-                                <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>CD {check.dc}</Badge>
+                                <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>DC {check.dc}</Badge>
                               </span>
                             )}
                             {check.check_type === 'save' && (
                               <span className="font-medium text-sm">
-                                TS {check.ability ? DND_ABILITY_LABELS[check.ability as DndAbility] : '?'}
-                                <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>CD {check.dc}</Badge>
+                                Save {check.ability ? DND_ABILITY_LABELS[check.ability as DndAbility] : '?'}
+                                <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>DC {check.dc}</Badge>
                               </span>
                             )}
                             {check.check_type === 'condition' && (
@@ -733,7 +733,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                 className="w-full border-dashed"
               >
                 <Dices size={14} className="mr-2" />
-                Aggiungi Check Abilità
+                Add Ability Check
               </Button>
             )}
           </div>
@@ -749,7 +749,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                     setEditDescription(selectedNode?.description || '')
                   }}
                 >
-                  Annulla
+                  Cancel
                 </Button>
                 <Button
                   onClick={async () => {
@@ -761,7 +761,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                   }}
                   disabled={!editTitle.trim()}
                 >
-                  Salva Modifiche
+                  Save Changes
                 </Button>
               </>
             ) : (
@@ -771,21 +771,21 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                   onClick={() => setIsEditingContent(true)}
                 >
                   <GameIcon name="quill" category="ui" size={12} className="mr-1" />
-                  Modifica
+                  Edit
                 </Button>
                 <Button
                   variant="outline"
                   onClick={() => handleCreateNode(selectedNode!.id)}
                 >
                   <GameIcon name="path" category="ui" size={12} className="mr-1" />
-                  Aggiungi Figlio
+                  Add Child
                 </Button>
                 {!selectedNode?.is_current && (
                   <Button
                     variant="outline"
                     onClick={handleSetCurrent}
                   >
-                    Imposta Corrente
+                    Set Current
                   </Button>
                 )}
                 {!selectedNode?.is_root && (
@@ -794,7 +794,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
                     className="text-red-500 hover:text-red-600"
                     onClick={() => selectedNode && handleDeleteNode(selectedNode.id)}
                   >
-                    Elimina
+                    Delete
                   </Button>
                 )}
               </>
@@ -807,10 +807,10 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
       <Dialog open={showEdgeDialog} onOpenChange={setShowEdgeDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Connessione</DialogTitle>
+            <DialogTitle>Connection</DialogTitle>
             <DialogDescription>
-              {selectedEdge?.label || 'Senza etichetta'}
-              {selectedEdge?.was_taken && ' • Percorso effettuato'}
+              {selectedEdge?.label || 'No label'}
+              {selectedEdge?.was_taken && ' • Path taken'}
             </DialogDescription>
           </DialogHeader>
 
@@ -818,7 +818,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
             {!selectedEdge?.was_taken && (
               <Button onClick={() => selectedEdge && handleTakePath(selectedEdge.id)}>
                 <GameIcon name="path" category="ui" size={12} className="mr-1" />
-                Prendi questo percorso
+                Take this path
               </Button>
             )}
             <Button
@@ -826,7 +826,7 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
               className="text-red-500 hover:text-red-600"
               onClick={() => selectedEdge && handleDeleteEdge(selectedEdge.id)}
             >
-              Elimina Connessione
+              Delete Connection
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -838,50 +838,50 @@ export function NarrativeView({ actId, campaignId, actNumber }: NarrativeViewPro
           <DialogHeader>
             <DialogTitle>
               <GameIcon name="scroll" category="ui" size={16} className="inline mr-2 text-[var(--teal)]" />
-              Nuovo Nodo
+              New Node
             </DialogTitle>
             <DialogDescription>
-              Aggiungi un nuovo nodo narrativo
+              Add a new narrative node
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Titolo *</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Title *</label>
               <Input
                 value={newNodeTitle}
                 onChange={(e) => setNewNodeTitle(e.target.value)}
-                placeholder="Titolo del nodo"
+                placeholder="Node title"
                 autoFocus
               />
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Descrizione</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Description</label>
               <Textarea
                 value={newNodeDescription}
                 onChange={(e) => setNewNodeDescription(e.target.value)}
-                placeholder="Descrizione opzionale..."
+                placeholder="Optional description..."
                 rows={3}
               />
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Etichetta Connessione</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Connection Label</label>
               <Input
                 value={newEdgeLabel}
                 onChange={(e) => setNewEdgeLabel(e.target.value)}
-                placeholder="es. 'Se il gruppo accetta...'"
+                placeholder="e.g. 'If the party agrees...'"
               />
             </div>
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setShowCreateDialog(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleConfirmCreate} disabled={!newNodeTitle.trim()}>
-              Crea Nodo
+              Create Node
             </Button>
           </DialogFooter>
         </DialogContent>

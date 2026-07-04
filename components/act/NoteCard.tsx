@@ -120,7 +120,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <GameIcon name={noteType.icon} category="ui" size={20} />
-              Modifica Nota
+              Edit Note
             </DialogTitle>
             <DialogDescription>
               {noteType.label}
@@ -131,7 +131,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
           <div className="space-y-4">
             {/* Image Upload */}
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-2 block">Immagine (opzionale)</label>
+              <label className="text-sm text-[var(--ink-light)] mb-2 block">Image (optional)</label>
               <div className="flex items-center gap-3">
                 {editImageUrl ? (
                   <div className="relative w-20 h-20 rounded-lg overflow-hidden border border-[var(--ink-faded)]/20">
@@ -162,7 +162,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploading}
                   >
-                    {uploading ? 'Caricamento...' : editImageUrl ? 'Cambia' : 'Carica'}
+                    {uploading ? 'Uploading...' : editImageUrl ? 'Change' : 'Upload'}
                   </Button>
                   {editImageUrl && (
                     <Button
@@ -172,7 +172,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                       onClick={handleRemoveImage}
                       className="text-red-500 hover:text-red-600"
                     >
-                      Rimuovi
+                      Remove
                     </Button>
                   )}
                 </div>
@@ -181,11 +181,11 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
 
             {/* Title */}
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Titolo</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Title</label>
               <Input
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                placeholder="Titolo della nota"
+                placeholder="Note title"
                 autoFocus
               />
             </div>
@@ -194,12 +194,12 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
             <div>
               <label className="text-sm text-[var(--ink-light)] mb-1 flex items-center gap-2">
                 <GameIcon name="skull" category="ui" size={14} className="text-[var(--coral)]" />
-                Appunti DM (privati)
+                DM Notes (private)
               </label>
               <Textarea
                 value={editDmNotes}
                 onChange={(e) => setEditDmNotes(e.target.value)}
-                placeholder="Note solo per il DM (non visibili ai giocatori)..."
+                placeholder="Notes for the DM only (not visible to players)..."
                 rows={4}
                 className="resize-none border-[var(--coral)]/30"
               />
@@ -209,17 +209,17 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
             <div>
               <label className="text-sm text-[var(--ink-light)] mb-1 flex items-center gap-2">
                 <GameIcon name="book" category="ui" size={14} className="text-[var(--teal)]" />
-                Contenuto Giocatori
+                Player Content
               </label>
               <Textarea
                 value={editContent}
                 onChange={(e) => setEditContent(e.target.value)}
-                placeholder="Contenuto visibile ai giocatori (se rivelato)..."
+                placeholder="Content visible to players (if revealed)..."
                 rows={6}
                 className="resize-none border-[var(--teal)]/30"
               />
               <p className="text-xs text-[var(--ink-light)] mt-1">
-                Questo contenuto sarà visibile ai giocatori se la nota è &quot;Rivelata&quot;
+                This content will be visible to players if the note is &quot;Revealed&quot;
               </p>
             </div>
           </div>
@@ -227,10 +227,10 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
 
           <DialogFooter>
             <Button variant="outline" onClick={handleCancel}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving || !editTitle.trim()}>
-              {saving ? 'Salvataggio...' : 'Salva'}
+              {saving ? 'Saving...' : 'Save'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -277,11 +277,11 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
           <div className="flex items-center gap-2">
             {note.is_revealed ? (
               <Badge variant="outline" className="text-xs text-green-600 border-green-300">
-                Rivelato
+                Revealed
               </Badge>
             ) : (
               <Badge variant="outline" className="text-xs text-[var(--ink-light)]">
-                Nascosto
+                Hidden
               </Badge>
             )}
           </div>
@@ -307,7 +307,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                 />
                 <div className="absolute inset-0 bg-black/0 hover:bg-black/10 transition-colors flex items-center justify-center">
                   <span className="opacity-0 hover:opacity-100 text-white text-sm bg-black/50 px-2 py-1 rounded">
-                    Clicca per ingrandire
+                    Click to enlarge
                   </span>
                 </div>
               </div>
@@ -318,7 +318,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
               <div className="bg-[var(--coral)]/5 rounded-lg p-3 border border-[var(--coral)]/20">
                 <div className="flex items-center gap-2 mb-2">
                   <GameIcon name="skull" category="ui" size={14} className="text-[var(--coral)]" />
-                  <span className="text-xs font-medium text-[var(--coral)]">Appunti DM (privati)</span>
+                  <span className="text-xs font-medium text-[var(--coral)]">DM Notes (private)</span>
                 </div>
                 <div className="text-[var(--ink)] text-sm whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
                   {note.dm_notes}
@@ -332,7 +332,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                 <div className="flex items-center gap-2 mb-2">
                   <GameIcon name="book" category="ui" size={14} className="text-[var(--teal)]" />
                   <span className="text-xs font-medium text-[var(--teal)]">
-                    Contenuto Giocatori {note.is_revealed ? '(visibile)' : '(nascosto)'}
+                    Player Content {note.is_revealed ? '(visible)' : '(hidden)'}
                   </span>
                 </div>
                 <div className="text-[var(--ink)] text-sm whitespace-pre-wrap leading-relaxed max-h-48 overflow-y-auto">
@@ -341,7 +341,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
               </div>
             ) : !note.dm_notes && (
               <p className="text-[var(--ink-light)] italic text-sm">
-                Nessun contenuto.
+                No content.
               </p>
             )}
 
@@ -356,7 +356,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                 }}
               >
                 <GameIcon name="quill" category="ui" size={12} className="mr-1" />
-                Modifica
+                Edit
               </Button>
               <Button
                 variant="outline"
@@ -366,7 +366,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                   handleToggleReveal()
                 }}
               >
-                {note.is_revealed ? 'Nascondi' : 'Rivela'}
+                {note.is_revealed ? 'Hide' : 'Reveal'}
               </Button>
               <Button
                 variant="outline"
@@ -377,7 +377,7 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
                 }}
                 className="text-red-500 hover:text-red-600 hover:border-red-300"
               >
-                Elimina
+                Delete
               </Button>
             </div>
           </div>
@@ -396,17 +396,17 @@ export function NoteCard({ note, noteType, onUpdate, onDelete }: NoteCardProps) 
       <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Eliminare questa nota?</DialogTitle>
+            <DialogTitle>Delete this note?</DialogTitle>
             <DialogDescription>
-              Stai per eliminare "{note.title}". Questa azione non può essere annullata.
+              You are about to delete "{note.title}". This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmDelete(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Elimina
+              Delete
             </Button>
           </DialogFooter>
         </DialogContent>

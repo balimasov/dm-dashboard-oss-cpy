@@ -87,7 +87,7 @@ export default function InfoBar({ character }: InfoBarProps) {
               {character.name}
             </h3>
             <p className="text-xs text-[var(--ink-light)] mt-1">
-              Livello {character.level || 1} {character.class || 'Avventuriero'}
+              Level {character.level || 1} {character.class || 'Adventurer'}
             </p>
           </div>
           <button
@@ -111,12 +111,12 @@ export default function InfoBar({ character }: InfoBarProps) {
                 </div>
                 {hpPercentage <= 25 && (
                   <span className="text-xs font-semibold text-[var(--health-low)]">
-                    CRITICO
+                    CRITICAL
                   </span>
                 )}
                 {hpPercentage > 25 && hpPercentage <= 50 && (
                   <span className="text-xs text-[var(--health-mid)]">
-                    Ferito
+                    Wounded
                   </span>
                 )}
               </div>
@@ -150,7 +150,7 @@ export default function InfoBar({ character }: InfoBarProps) {
           {/* Secondary Stats */}
           <div className="flex items-center gap-2 bg-[var(--cream)] rounded-lg p-3">
             <div className="flex-1">
-              <div className="text-xs text-[var(--ink-faded)]">PF / PP</div>
+              <div className="text-xs text-[var(--ink-faded)]">Prof / PP</div>
               <div className="font-semibold leading-tight text-[var(--ink)]">
                 +{proficiencyBonus} / {character.passive_perception || 10}
               </div>

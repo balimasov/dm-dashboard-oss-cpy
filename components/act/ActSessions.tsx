@@ -19,7 +19,7 @@ export function ActSessions({ sessions, actNumber }: ActSessionsProps) {
       <CardHeader className="pb-3">
         <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center gap-2">
           <GameIcon name="d20" category="ui" size={20} className="text-[var(--coral)]" />
-          Sessioni
+          Sessions
           <span className="text-sm font-normal text-[var(--ink-light)]">
             ({sessions.length})
           </span>
@@ -29,7 +29,7 @@ export function ActSessions({ sessions, actNumber }: ActSessionsProps) {
 
         {sessions.length === 0 ? (
           <p className="text-sm text-[var(--ink-faded)] italic">
-            Nessuna sessione collegata a questo atto
+            No sessions linked to this act
           </p>
         ) : (
           <div className="space-y-3">
@@ -41,12 +41,12 @@ export function ActSessions({ sessions, actNumber }: ActSessionsProps) {
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <GameIcon name="scroll" category="ui" size={16} className="text-[var(--ink-light)]" />
-                    <span className="font-medium">Sessione #{session.session_number}</span>
+                    <span className="font-medium">Session #{session.session_number}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {session.play_date && (
                       <Badge variant="outline" className="text-xs">
-                        {new Date(session.play_date).toLocaleDateString('it-IT', {
+                        {new Date(session.play_date).toLocaleDateString('en-US', {
                           day: 'numeric',
                           month: 'short',
                           year: 'numeric'

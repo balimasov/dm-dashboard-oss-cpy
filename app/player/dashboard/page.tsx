@@ -303,7 +303,7 @@ function PlayerDashboardContent() {
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <GameIcon name="d20" category="ui" size={40} className="text-[var(--teal)] animate-pulse" />
-          <span className="text-[var(--ink-light)]">Caricamento...</span>
+          <span className="text-[var(--ink-light)]">Loading...</span>
         </div>
       </div>
     )
@@ -312,7 +312,7 @@ function PlayerDashboardContent() {
   if (!character) {
     return (
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
-        <div className="text-[var(--coral)]">Errore: personaggio non trovato</div>
+        <div className="text-[var(--coral)]">Error: character not found</div>
       </div>
     )
   }
@@ -328,7 +328,7 @@ function PlayerDashboardContent() {
               <Link
                 href={`/campaigns/${playerAuth.campaignId}?tab=party`}
                 className="p-2 -ml-2 rounded-lg hover:bg-[var(--cream-dark)] transition-colors"
-                title="Torna alla campagna"
+                title="Back to campaign"
               >
                 <ArrowLeft size={20} className="text-[var(--ink-light)]" />
               </Link>
@@ -355,21 +355,21 @@ function PlayerDashboardContent() {
             <div>
               <h1 className="text-lg font-display font-bold text-[var(--ink)]">{character.name}</h1>
               <p className="text-xs text-[var(--ink-light)]">
-                {campaign?.name || 'Campagna'}
-                {isDMPreview && <span className="text-[var(--teal)]"> • Preview DM</span>}
+                {campaign?.name || 'Campaign'}
+                {isDMPreview && <span className="text-[var(--teal)]"> • DM Preview</span>}
               </p>
             </div>
           </div>
           {isDMPreview ? (
             <div className="text-xs text-[var(--ink-faded)] bg-[var(--teal)]/10 px-2 py-1 rounded">
-              Sola lettura
+              Read only
             </div>
           ) : (
             <button
               onClick={handleLogout}
               className="text-[var(--ink-light)] hover:text-[var(--coral)] text-sm transition-colors min-h-[44px] px-3"
             >
-              Esci
+              Log Out
             </button>
           )}
         </div>
@@ -545,7 +545,7 @@ function PlayerDashboardContent() {
             </>
           )}
 
-          {/* Section: Campagna (sessions + combat + revealed notes) */}
+          {/* Section: Campaign (sessions + combat + revealed notes) */}
           {activeSection === 'campaign' && (
             <>
               <SessionsList sessions={sessions} />
@@ -581,7 +581,7 @@ export default function PlayerDashboard() {
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <GameIcon name="d20" category="ui" size={40} className="text-[var(--teal)] animate-pulse" />
-          <span className="text-[var(--ink-light)]">Caricamento...</span>
+          <span className="text-[var(--ink-light)]">Loading...</span>
         </div>
       </div>
     }>

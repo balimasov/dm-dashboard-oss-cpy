@@ -164,7 +164,7 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
                   {edge.label}
                   {edge.was_taken && (
                     <Badge variant="outline" className="text-xs py-0 px-1 text-green-600 border-green-300">
-                      preso
+                      taken
                     </Badge>
                   )}
                 </div>
@@ -179,7 +179,7 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
 
   // Handlers
   async function handleCreateRoot() {
-    await actions.createRootNode('Inizio della storia')
+    await actions.createRootNode('Beginning of the story')
   }
 
   async function handleSaveNode(data: { title: string; description: string | null; edgeLabel?: string }) {
@@ -243,7 +243,7 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="text-[var(--ink-light)]">Caricamento...</div>
+        <div className="text-[var(--ink-light)]">Loading...</div>
       </div>
     )
   }
@@ -252,10 +252,10 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
-        <p className="font-medium">Errore</p>
+        <p className="font-medium">Error</p>
         <p className="text-sm">{error}</p>
         <Button variant="outline" size="sm" onClick={refetch} className="mt-2">
-          Riprova
+          Retry
         </Button>
       </div>
     )
@@ -267,9 +267,9 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
       <div className="flex items-center justify-between gap-4 p-3 bg-[var(--paper)] rounded-lg border border-[var(--ink-faded)]/10">
         <div className="flex items-center gap-2">
           <GameIcon name="path" category="ui" size={20} className="text-[var(--teal)]" />
-          <span className="font-medium text-[var(--ink)]">Albero Narrativo</span>
+          <span className="font-medium text-[var(--ink)]">Narrative Tree</span>
           <Badge variant="outline" className="text-xs">
-            {nodes.length} nodi
+            {nodes.length} nodes
           </Badge>
         </div>
 
@@ -282,7 +282,7 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
             className={isLiveMode ? 'bg-[var(--coral)] hover:bg-[var(--coral)]/90' : ''}
           >
             <GameIcon name={isLiveMode ? 'flame' : 'quill'} category="ui" size={14} className="mr-1" />
-            {isLiveMode ? 'Sessione Live' : 'Preparazione'}
+            {isLiveMode ? 'Live Session' : 'Preparation'}
           </Button>
 
           {/* Quick branch (live mode only) */}
@@ -293,7 +293,7 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
               onClick={() => setShowQuickBranch(true)}
             >
               <GameIcon name="lightning" category="ui" size={14} className="mr-1" />
-              Branch Rapido
+              Quick Branch
             </Button>
           )}
 
@@ -316,11 +316,11 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
         <div className="flex items-center gap-2 p-2 bg-[var(--coral)]/10 rounded-lg border border-[var(--coral)]/20">
           <span className="w-2 h-2 rounded-full bg-[var(--coral)] animate-pulse" />
           <span className="text-sm text-[var(--ink)]">
-            Posizione attuale: <strong>{currentNode.title}</strong>
+            Current position: <strong>{currentNode.title}</strong>
           </span>
           {visitedPath.length > 0 && (
             <Badge variant="outline" className="text-xs ml-auto">
-              {visitedPath.length} nodi visitati
+              {visitedPath.length} nodes visited
             </Badge>
           )}
         </div>
@@ -331,14 +331,14 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
         <div className="text-center py-12 bg-[var(--paper)] rounded-lg border-2 border-dashed border-[var(--ink-faded)]/20">
           <GameIcon name="path" category="ui" size={48} className="mx-auto text-[var(--ink-faded)] mb-4" />
           <h3 className="text-lg font-medium text-[var(--ink)] mb-2">
-            Nessun nodo narrativo
+            No narrative nodes
           </h3>
           <p className="text-[var(--ink-light)] mb-4 max-w-md mx-auto">
-            Crea il primo nodo per iniziare a costruire l'albero delle possibilità narrative di questo atto.
+            Create the first node to start building the narrative tree of possibilities for this act.
           </p>
           <Button onClick={handleCreateRoot}>
             <GameIcon name="plus" category="ui" size={14} className="mr-1" />
-            Crea Nodo Iniziale
+            Create Initial Node
           </Button>
         </div>
       )}
@@ -384,17 +384,17 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
       <Dialog open={!!confirmDelete} onOpenChange={() => setConfirmDelete(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Eliminare questo nodo?</DialogTitle>
+            <DialogTitle>Delete this node?</DialogTitle>
             <DialogDescription>
-              Questo eliminerà anche tutti i nodi figli e i collegamenti. L'azione non può essere annullata.
+              This will also delete all child nodes and links. This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmDelete(null)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Elimina
+              Delete
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -404,15 +404,15 @@ export function NarrativeTreeList({ actId, campaignId, actNumber }: NarrativeTre
       <Dialog open={confirmReset} onOpenChange={setConfirmReset}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reset sessione?</DialogTitle>
+            <DialogTitle>Reset session?</DialogTitle>
             <DialogDescription>
-              Questo cancellerà lo stato della sessione corrente (nodi visitati, percorsi presi).
-              La struttura dell'albero rimarrà intatta.
+              This will clear the current session state (visited nodes, paths taken).
+              The tree structure will remain intact.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmReset(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleReset}>
               Reset

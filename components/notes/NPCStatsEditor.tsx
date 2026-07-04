@@ -89,13 +89,13 @@ export function NPCStatsEditor({ stats, onChange }: NPCStatsEditorProps) {
     <div className="space-y-4 p-4 rounded-lg border border-[var(--coral)]/30 bg-[var(--coral)]/5">
       <div className="flex items-center gap-2 text-sm font-medium text-[var(--coral)]">
         <GameIcon name="combat" category="ui" size={16} />
-        Statistiche Combattimento
+        Combat Stats
       </div>
 
       {/* Type, Size, CR */}
       <div className="grid grid-cols-3 gap-3">
         <div className="space-y-1">
-          <Label className="text-xs">Taglia</Label>
+          <Label className="text-xs">Size</Label>
           <Select value={stats.size || 'Medium'} onValueChange={(v) => updateStat('size', v)}>
             <SelectTrigger className="h-9">
               <SelectValue />
@@ -109,7 +109,7 @@ export function NPCStatsEditor({ stats, onChange }: NPCStatsEditorProps) {
         </div>
 
         <div className="space-y-1">
-          <Label className="text-xs">Tipo</Label>
+          <Label className="text-xs">Type</Label>
           <Select value={stats.monster_type || 'humanoid'} onValueChange={(v) => updateStat('monster_type', v)}>
             <SelectTrigger className="h-9">
               <SelectValue />
@@ -206,11 +206,11 @@ export function NPCStatsEditor({ stats, onChange }: NPCStatsEditorProps) {
 
       {/* Abilities */}
       <div className="space-y-1">
-        <Label className="text-xs">Abilità e Azioni</Label>
+        <Label className="text-xs">Abilities and Actions</Label>
         <Textarea
           value={stats.abilities ?? ''}
           onChange={(e) => updateStat('abilities', e.target.value || null)}
-          placeholder="Multiattacco. L'NPC effettua due attacchi con la spada..."
+          placeholder="Multiattack. The NPC makes two attacks with its sword..."
           rows={3}
           className="resize-none text-sm"
         />

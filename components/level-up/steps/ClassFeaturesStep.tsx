@@ -55,9 +55,9 @@ export function ClassFeaturesStep({ character, state, updateState, features }: C
     return (
       <div className="flex flex-col items-center justify-center py-12 text-center">
         <Sparkles className="w-12 h-12 text-muted-foreground mb-4" />
-        <p className="text-lg font-medium">Nessuna nuova abilità</p>
+        <p className="text-lg font-medium">No new features</p>
         <p className="text-sm text-muted-foreground">
-          Al livello {state.targetLevel} non ottieni nuove abilità di classe.
+          At level {state.targetLevel} you don't gain any new class features.
         </p>
       </div>
     )
@@ -70,7 +70,7 @@ export function ClassFeaturesStep({ character, state, updateState, features }: C
         <div className="space-y-3">
           <h3 className="font-medium flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-yellow-500" />
-            Nuove Abilità
+            New Features
           </h3>
           {automaticFeatures.map(feature => (
             <Card key={feature.id} className="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 border-yellow-200 dark:border-yellow-900">
@@ -84,7 +84,7 @@ export function ClassFeaturesStep({ character, state, updateState, features }: C
                 <p className="text-sm text-muted-foreground">{feature.description}</p>
                 {feature.grantsResource && (
                   <Badge variant="secondary" className="mt-2">
-                    Risorsa: {feature.grantsResource.name} ({feature.grantsResource.max}x / riposo {feature.grantsResource.recharge === 'short' ? 'breve' : 'lungo'})
+                    Resource: {feature.grantsResource.name} ({feature.grantsResource.max}x / {feature.grantsResource.recharge === 'short' ? 'short' : 'long'} rest)
                   </Badge>
                 )}
               </CardContent>
@@ -99,7 +99,7 @@ export function ClassFeaturesStep({ character, state, updateState, features }: C
           <h3 className="font-medium flex items-center gap-2">
             {getFeatureIcon(feature.choiceType)}
             {feature.name}
-            <Badge variant="outline">Scelta richiesta</Badge>
+            <Badge variant="outline">Choice required</Badge>
           </h3>
           <p className="text-sm text-muted-foreground">{feature.description}</p>
 
@@ -157,8 +157,7 @@ export function ClassFeaturesStep({ character, state, updateState, features }: C
           {feature.choiceType === 'invocation' && feature.choices && (
             <div className="space-y-2">
               <p className="text-sm font-medium">
-                Seleziona {state.targetLevel === 2 ? '2' : '1'} invocazione
-                {state.targetLevel === 2 ? 'i' : 'e'}
+                Select {state.targetLevel === 2 ? '2' : '1'} invocation{state.targetLevel === 2 ? 's' : ''}
                 <span className="text-muted-foreground ml-2">
                   ({state.selectedInvocations.length}/{state.targetLevel === 2 ? 2 : 1})
                 </span>

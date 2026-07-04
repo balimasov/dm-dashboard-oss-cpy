@@ -13,12 +13,12 @@ interface RevealedNotesProps {
 
 // Note type icons and labels
 const noteTypeConfig: Record<string, { icon: string; label: string; color: string }> = {
-  npc: { icon: 'masks', label: 'Personaggi', color: 'text-blue-600' },
-  location: { icon: 'scroll', label: 'Luoghi', color: 'text-[var(--teal)]' },
-  quest: { icon: 'combat', label: 'Missioni', color: 'text-[var(--health-mid)]' },
-  lore: { icon: 'book', label: 'Storia', color: 'text-purple-600' },
-  secret: { icon: 'skull', label: 'Segreti', color: 'text-pink-600' },
-  general: { icon: 'quill', label: 'Note', color: 'text-[var(--ink-light)]' },
+  npc: { icon: 'masks', label: 'Characters', color: 'text-blue-600' },
+  location: { icon: 'scroll', label: 'Places', color: 'text-[var(--teal)]' },
+  quest: { icon: 'combat', label: 'Quests', color: 'text-[var(--health-mid)]' },
+  lore: { icon: 'book', label: 'Lore', color: 'text-purple-600' },
+  secret: { icon: 'skull', label: 'Secrets', color: 'text-pink-600' },
+  general: { icon: 'quill', label: 'Notes', color: 'text-[var(--ink-light)]' },
 }
 
 export default function RevealedNotes({ notes }: RevealedNotesProps) {
@@ -31,10 +31,10 @@ export default function RevealedNotes({ notes }: RevealedNotesProps) {
       <div className="parchment-card p-4">
         <h3 className="text-lg font-display font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
           <GameIcon name="quill" category="ui" size={20} className="text-[var(--teal)]" />
-          Note Rivelate
+          Revealed Notes
         </h3>
         <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-          Il DM non ha ancora rivelato nessuna nota
+          The DM hasn&apos;t revealed any notes yet
         </p>
       </div>
     )
@@ -76,7 +76,7 @@ export default function RevealedNotes({ notes }: RevealedNotesProps) {
     <div className="parchment-card p-4">
       <h3 className="text-lg font-display font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
         <GameIcon name="quill" category="ui" size={20} className="text-[var(--teal)]" />
-        Note Rivelate
+        Revealed Notes
         <span className="text-xs text-[var(--ink-faded)] font-normal">({notes.length})</span>
       </h3>
 
@@ -185,12 +185,12 @@ export default function RevealedNotes({ notes }: RevealedNotesProps) {
 
                             {!note.content && !note.image_url && (
                               <p className="text-[var(--ink-faded)] text-sm italic">
-                                Nessun contenuto aggiuntivo.
+                                No additional content.
                               </p>
                             )}
 
                             <div className="text-xs text-[var(--ink-faded)]">
-                              Aggiornato: {new Date(note.updated_at ?? new Date()).toLocaleDateString('it-IT')}
+                              Updated: {new Date(note.updated_at ?? new Date()).toLocaleDateString('en-US')}
                             </div>
                           </div>
                         )}

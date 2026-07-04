@@ -151,12 +151,12 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
 
     if (!error) {
       // Announce for screen readers
-      setLastActionAnnouncement(`${action.name} usata. ${newUses} usi rimanenti su ${action.limited_uses}.`)
+      setLastActionAnnouncement(`${action.name} used. ${newUses} uses remaining out of ${action.limited_uses}.`)
 
-      toast.success(`${action.name} usata!`, {
-        description: `Usi rimanenti: ${newUses}/${action.limited_uses}`,
+      toast.success(`${action.name} used!`, {
+        description: `Uses remaining: ${newUses}/${action.limited_uses}`,
         action: {
-          label: 'Annulla',
+          label: 'Undo',
           onClick: async () => {
             await supabase
               .from('dnd_character_actions')
@@ -183,10 +183,10 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
 
     if (!error) {
       // Announce for screen readers
-      setLastActionAnnouncement(`${action.name} ripristinata. ${action.limited_uses} usi disponibili.`)
+      setLastActionAnnouncement(`${action.name} reset. ${action.limited_uses} uses available.`)
 
-      toast.success(`${action.name} ripristinata!`, {
-        description: `Usi ripristinati: ${action.limited_uses}/${action.limited_uses}`,
+      toast.success(`${action.name} reset!`, {
+        description: `Uses reset: ${action.limited_uses}/${action.limited_uses}`,
         duration: 3000,
       })
     }
@@ -197,10 +197,10 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
   // Get action type badge - Enhanced for mobile readability
   const getActionTypeBadge = (actionType: string) => {
     const badges = {
-      action: { label: 'AZIONE', fullLabel: 'Azione', color: 'bg-[var(--teal)]', icon: Sword },
-      bonus_action: { label: 'BONUS', fullLabel: 'Azione Bonus', color: 'bg-blue-600', icon: Zap },
-      reaction: { label: 'REAZIONE', fullLabel: 'Reazione', color: 'bg-purple-600', icon: Shield },
-      other: { label: 'ALTRA', fullLabel: 'Altra', color: 'bg-gray-600', icon: Sparkles },
+      action: { label: 'ACTION', fullLabel: 'Action', color: 'bg-[var(--teal)]', icon: Sword },
+      bonus_action: { label: 'BONUS', fullLabel: 'Bonus Action', color: 'bg-blue-600', icon: Zap },
+      reaction: { label: 'REACTION', fullLabel: 'Reaction', color: 'bg-purple-600', icon: Shield },
+      other: { label: 'OTHER', fullLabel: 'Other', color: 'bg-gray-600', icon: Sparkles },
     }
 
     const badge = badges[actionType as keyof typeof badges] || badges.other
@@ -216,10 +216,10 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
 
   // Action type configuration for accordion headers
   const actionTypeConfig = {
-    action: { label: 'Azioni', icon: Sword, color: 'text-[var(--teal)]', bgColor: 'bg-[var(--teal)]' },
-    bonus_action: { label: 'Azioni Bonus', icon: Zap, color: 'text-blue-600', bgColor: 'bg-blue-600' },
-    reaction: { label: 'Reazioni', icon: Shield, color: 'text-purple-600', bgColor: 'bg-purple-600' },
-    other: { label: 'Altre', icon: Sparkles, color: 'text-gray-600', bgColor: 'bg-gray-600' },
+    action: { label: 'Actions', icon: Sword, color: 'text-[var(--teal)]', bgColor: 'bg-[var(--teal)]' },
+    bonus_action: { label: 'Bonus Actions', icon: Zap, color: 'text-blue-600', bgColor: 'bg-blue-600' },
+    reaction: { label: 'Reactions', icon: Shield, color: 'text-purple-600', bgColor: 'bg-purple-600' },
+    other: { label: 'Other', icon: Sparkles, color: 'text-gray-600', bgColor: 'bg-gray-600' },
   }
 
   // Group actions by type
@@ -244,13 +244,13 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
   // Get current filter label for mobile button
   const getFilterLabel = () => {
     const labels: Record<ActionFilter, string> = {
-      all: 'Tutti',
-      available_now: 'Disponibili',
-      attack: 'Attacchi',
-      action: 'Azioni',
+      all: 'All',
+      available_now: 'Available',
+      attack: 'Attacks',
+      action: 'Actions',
       bonus_action: 'Bonus',
-      reaction: 'Reazioni',
-      limited_use: 'Limitati',
+      reaction: 'Reactions',
+      limited_use: 'Limited',
     }
     return labels[filter]
   }
@@ -269,7 +269,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         }`}
       >
         <Sparkles size={14} className="mr-2" />
-        DISPONIBILI ORA
+        AVAILABLE NOW
       </Button>
       <Button
         onClick={() => { setFilter('all'); onSelect?.() }}
@@ -277,7 +277,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         size="sm"
         className="min-h-[44px] justify-start md:justify-center"
       >
-        TUTTI
+        ALL
       </Button>
       <Button
         onClick={() => { setFilter('attack'); onSelect?.() }}
@@ -286,7 +286,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         className="min-h-[44px] justify-start md:justify-center"
       >
         <Sword size={14} className="mr-2" />
-        ATTACCHI
+        ATTACKS
       </Button>
       <Button
         onClick={() => { setFilter('action'); onSelect?.() }}
@@ -294,7 +294,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         size="sm"
         className="min-h-[44px] justify-start md:justify-center"
       >
-        AZIONI
+        ACTIONS
       </Button>
       <Button
         onClick={() => { setFilter('bonus_action'); onSelect?.() }}
@@ -312,7 +312,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         className="min-h-[44px] justify-start md:justify-center"
       >
         <Shield size={14} className="mr-2" />
-        REAZIONI
+        REACTIONS
       </Button>
       <Button
         onClick={() => { setFilter('limited_use'); onSelect?.() }}
@@ -320,7 +320,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
         size="sm"
         className="min-h-[44px] justify-start md:justify-center"
       >
-        USI LIMITATI
+        LIMITED USES
       </Button>
     </div>
   )
@@ -329,7 +329,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
     return (
       <div className="parchment-card p-8 text-center">
         <GameIcon name="d20" category="ui" size={40} className="text-[var(--teal)] animate-pulse mx-auto mb-4" />
-        <p className="text-sm text-[var(--ink-light)]">Caricamento azioni...</p>
+        <p className="text-sm text-[var(--ink-light)]">Loading actions...</p>
       </div>
     )
   }
@@ -357,18 +357,18 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
             <Button variant="outline" className="w-full min-h-[44px] justify-between">
               <div className="flex items-center gap-2">
                 <Filter size={16} />
-                <span>Filtra: {getFilterLabel()}</span>
+                <span>Filter: {getFilterLabel()}</span>
               </div>
               {filter !== 'all' && (
                 <span className="bg-[var(--teal)] text-white text-xs px-2 py-0.5 rounded-full">
-                  Attivo
+                  Active
                 </span>
               )}
             </Button>
           </SheetTrigger>
           <SheetContent side="bottom" className="bg-[var(--paper)] rounded-t-xl">
             <SheetHeader className="pb-2">
-              <SheetTitle className="font-display text-[var(--ink)]">Filtra Azioni</SheetTitle>
+              <SheetTitle className="font-display text-[var(--ink)]">Filter Actions</SheetTitle>
             </SheetHeader>
             <div className="pb-6">
               <FilterButtons onSelect={() => setFilterSheetOpen(false)} />
@@ -386,13 +386,13 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
       {filteredActions.length === 0 ? (
         <div className="parchment-card p-8 text-center">
           <GameIcon name="sword" category="ui" size={48} className="text-[var(--ink-faded)] mx-auto mb-4" />
-          <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-2">Nessuna azione trovata</h3>
+          <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-2">No actions found</h3>
           <p className="text-[var(--ink-light)] text-sm">
             {filter === 'all'
-              ? 'Non ci sono ancora azioni disponibili per questo personaggio.'
+              ? 'There are no actions available for this character yet.'
               : filter === 'available_now'
-              ? 'Tutte le azioni con usi limitati sono esaurite. Effettua un riposo per recuperarle.'
-              : `Nessuna azione corrisponde al filtro "${filter}".`}
+              ? 'All actions with limited uses are exhausted. Take a rest to recover them.'
+              : `No actions match the filter "${filter}".`}
           </p>
         </div>
       ) : (
@@ -418,7 +418,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
                           {config.label}
                         </h3>
                         <span className="text-xs text-[var(--ink-light)]">
-                          {actionsInGroup.length} {actionsInGroup.length === 1 ? 'azione' : 'azioni'}
+                          {actionsInGroup.length} {actionsInGroup.length === 1 ? 'action' : 'actions'}
                         </span>
                       </div>
                     </div>
@@ -454,7 +454,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
                           {/* ESAURITO Badge */}
                           {isExhausted && (
                             <div className="absolute top-2 right-2 bg-[var(--coral)] text-white text-xs font-bold px-2 py-1 rounded shadow-sm z-10">
-                              ESAURITO
+                              EXHAUSTED
                             </div>
                           )}
 
@@ -516,7 +516,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
                                 </p>
                               )}
                               {action.source && (
-                                <p className="text-xs text-[var(--ink-faded)]">Fonte: {action.source}</p>
+                                <p className="text-xs text-[var(--ink-faded)]">Source: {action.source}</p>
                               )}
 
                               {/* Limited Use Controls */}
@@ -531,7 +531,7 @@ export default function ActionsPanel({ character, onUpdate, readOnly = false }: 
                                     size="sm"
                                     className="min-h-[44px]"
                                   >
-                                    Usa (-1)
+                                    Use (-1)
                                   </Button>
                                   <Button
                                     onClick={(e) => {

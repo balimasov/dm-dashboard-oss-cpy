@@ -52,16 +52,16 @@ export function ActHeader({
       {/* Top row: Act number + badges */}
       <div className="flex flex-wrap items-center gap-2">
         <Badge className="bg-[var(--coral)] text-white font-display">
-          Atto {act.act_number}
+          Act {act.act_number}
         </Badge>
         {isCurrent && (
           <Badge className="bg-[var(--teal)]/10 text-[var(--teal)] border border-[var(--teal)]/30">
-            Corrente
+            Current
           </Badge>
         )}
         {act.is_complete && (
           <Badge className="bg-green-100 text-green-700 border border-green-200">
-            Completato
+            Completed
           </Badge>
         )}
       </div>
@@ -70,29 +70,29 @@ export function ActHeader({
       {isEditing ? (
         <div className="space-y-3">
           <div>
-            <label className="text-xs text-[var(--ink-light)] mb-1 block">Titolo</label>
+            <label className="text-xs text-[var(--ink-light)] mb-1 block">Title</label>
             <Input
               value={editTitle}
               onChange={(e) => setEditTitle(e.target.value)}
-              placeholder="Titolo dell'atto"
+              placeholder="Act title"
               className="text-2xl font-display"
               autoFocus
             />
           </div>
           <div>
-            <label className="text-xs text-[var(--ink-light)] mb-1 block">Tema</label>
+            <label className="text-xs text-[var(--ink-light)] mb-1 block">Theme</label>
             <Input
               value={editTheme}
               onChange={(e) => setEditTheme(e.target.value)}
-              placeholder="Tema dell'atto (opzionale)"
+              placeholder="Act theme (optional)"
             />
           </div>
           <div className="flex gap-2">
             <Button onClick={handleSave} disabled={saving || !editTitle.trim()}>
-              {saving ? 'Salvataggio...' : 'Salva'}
+              {saving ? 'Saving...' : 'Save'}
             </Button>
             <Button variant="outline" onClick={handleCancel}>
-              Annulla
+              Cancel
             </Button>
           </div>
         </div>
@@ -103,7 +103,7 @@ export function ActHeader({
           </h1>
           {act.theme && (
             <p className="text-lg text-[var(--ink-light)]">
-              Tema: {act.theme}
+              Theme: {act.theme}
             </p>
           )}
         </div>
@@ -118,7 +118,7 @@ export function ActHeader({
             onClick={() => setIsEditing(true)}
           >
             <GameIcon name="quill" category="ui" size={14} className="mr-1" />
-            Modifica
+            Edit
           </Button>
 
           {!isCurrent && (
@@ -127,7 +127,7 @@ export function ActHeader({
               size="sm"
               onClick={onSetCurrent}
             >
-              Imposta Corrente
+              Set Current
             </Button>
           )}
 
@@ -137,7 +137,7 @@ export function ActHeader({
             onClick={onToggleComplete}
             className={act.is_complete ? 'text-green-600' : ''}
           >
-            {act.is_complete ? '✓ Completato' : 'Segna Completo'}
+            {act.is_complete ? '✓ Completed' : 'Mark Complete'}
           </Button>
         </div>
       )}

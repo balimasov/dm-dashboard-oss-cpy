@@ -85,8 +85,8 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
   }
 
   const formatSpellLevel = (level: number): string => {
-    if (level === 0) return 'Trucchetto'
-    return `${level}° livello`
+    if (level === 0) return 'Cantrip'
+    return `Level ${level}`
   }
 
   // For Wizard: show info about adding to spellbook
@@ -100,7 +100,7 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
           <CardContent className="pt-6">
             <div className="flex items-center gap-2 mb-3">
               <BookOpen className="w-5 h-5 text-primary" />
-              <h4 className="font-medium">Slot Incantesimo</h4>
+              <h4 className="font-medium">Spell Slots</h4>
             </div>
             <div className="flex flex-wrap gap-2">
               {Object.entries(slotProgression.slots).map(([level, count]) => {
@@ -112,9 +112,9 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
                     variant={isNew ? 'default' : 'secondary'}
                     className={isNew ? 'bg-green-500' : ''}
                   >
-                    {level}° liv: {count} slot
+                    Lvl {level}: {count} slot{count === 1 ? '' : 's'}
                     {isNew && prevCount > 0 && ` (+${count - prevCount})`}
-                    {isNew && prevCount === 0 && ' (nuovo!)'}
+                    {isNew && prevCount === 0 && ' (new!)'}
                   </Badge>
                 )
               })}
@@ -127,12 +127,12 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
       <div>
         <h4 className="font-medium flex items-center gap-2 mb-2">
           <Wand2 className="w-5 h-5 text-purple-500" />
-          {isWizard ? 'Aggiungi al Libro degli Incantesimi' : 'Scegli Nuovi Incantesimi'}
+          {isWizard ? 'Add to Spellbook' : 'Choose New Spells'}
         </h4>
         <p className="text-sm text-muted-foreground">
           {isWizard
-            ? `Come mago, aggiungi 2 incantesimi al tuo libro (fino al ${maxSpellLevel}° livello).`
-            : `Seleziona ${state.newSpellsCount} incantesimi da imparare (fino al ${maxSpellLevel}° livello).`}
+            ? `As a wizard, add 2 spells to your spellbook (up to level ${maxSpellLevel}).`
+            : `Select ${state.newSpellsCount} spells to learn (up to level ${maxSpellLevel}).`}
         </p>
       </div>
 
@@ -140,7 +140,7 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
       {state.newSpells.length > 0 && (
         <div className="space-y-2">
           <Label className="text-sm">
-            Incantesimi selezionati ({state.newSpells.length}/{state.newSpellsCount})
+            Selected spells ({state.newSpells.length}/{state.newSpellsCount})
           </Label>
           <div className="flex flex-wrap gap-2">
             {state.newSpells.map(spell => (
@@ -168,7 +168,7 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
       <div className="relative">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
         <Input
-          placeholder="Cerca incantesimi..."
+          placeholder="Search spells..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           className="pl-10"
@@ -184,7 +184,7 @@ export function SpellsStep({ character, state, updateState }: SpellsStepProps) {
         ) : spells.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
             <Wand2 className="w-8 h-8 mb-2" />
-            <p>Nessun incantesimo trovato</p>
+            <p>No spells found</p>
           </div>
         ) : (
           <div className="p-2 space-y-1">

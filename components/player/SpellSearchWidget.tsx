@@ -25,6 +25,14 @@ function getSchoolColor(school: string | undefined): string {
   return SCHOOL_COLORS[school.toLowerCase()] || '#8A857E'
 }
 
+// Helper: format a number as an English ordinal (1st, 2nd, 3rd, 4th, ...)
+function ordinal(n: number): string {
+  if (n === 1) return '1st'
+  if (n === 2) return '2nd'
+  if (n === 3) return '3rd'
+  return `${n}th`
+}
+
 interface SpellSearchWidgetProps {
   defaultCollapsed?: boolean
 }
@@ -107,7 +115,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
         <div className="flex items-center gap-2">
           <Sparkles size={18} className="text-purple-500" />
           <h3 className="font-display font-bold text-[var(--ink)]">
-            Cerca Incantesimo
+            Search Spell
           </h3>
         </div>
         <div className="text-[var(--ink-light)] group-hover:text-[var(--ink)] transition-colors">
@@ -122,7 +130,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
           <div className="relative">
             <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-light)]" />
             <Input
-              placeholder="Nome incantesimo..."
+              placeholder="Spell name..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-9"
@@ -139,7 +147,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
                   : 'bg-[var(--cream-dark)] text-[var(--ink-light)] hover:bg-purple-100'
               }`}
             >
-              Tutti
+              All
             </button>
             {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((level) => (
               <button
@@ -159,7 +167,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
           {/* Results */}
           {isLoading ? (
             <div className="text-center py-4 text-[var(--ink-light)] text-sm">
-              Caricamento...
+              Loading...
             </div>
           ) : results.length > 0 ? (
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -191,11 +199,11 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
             </div>
           ) : searchQuery || levelFilter !== null ? (
             <div className="text-center py-4 text-[var(--ink-light)] text-sm">
-              Nessun incantesimo trovato
+              No spells found
             </div>
           ) : (
             <div className="text-center py-4 text-[var(--ink-light)] text-sm">
-              Cerca un incantesimo per nome o filtra per livello
+              Search for a spell by name or filter by level
             </div>
           )}
         </div>
@@ -227,7 +235,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
                   )}
                   {selectedSpell.ritual && (
                     <div className="bg-blue-100 border border-blue-400 text-blue-700 px-2 py-0.5 rounded-full text-xs font-bold">
-                      RITUALE
+                      RITUAL
                     </div>
                   )}
                 </div>
@@ -235,7 +243,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
                   <p className="text-sm text-[var(--ink-light)]">
                     {selectedSpell.level === 0
                       ? `${formatSchool(selectedSpell.school)} cantrip`
-                      : `${selectedSpell.level}° livello ${formatSchool(selectedSpell.school).toLowerCase()}`}
+                      : `${ordinal(selectedSpell.level)}-level ${formatSchool(selectedSpell.school).toLowerCase()}`}
                   </p>
                   <div
                     className="w-3 h-3 rounded-full border-2 border-white shadow-sm"
@@ -257,22 +265,22 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
               {/* Mechanics Grid */}
               <div className="grid grid-cols-2 gap-2 text-[var(--ink-light)]">
                 <div>
-                  <span className="text-[var(--ink-faded)]">Tempo:</span>{' '}
+                  <span className="text-[var(--ink-faded)]">Time:</span>{' '}
                   <span className="text-[var(--ink)]">{selectedSpell.action_type || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-[var(--ink-faded)]">Gittata:</span>{' '}
+                  <span className="text-[var(--ink-faded)]">Range:</span>{' '}
                   <span className="text-[var(--ink)]">{selectedSpell.range || '-'}</span>
                 </div>
                 <div>
-                  <span className="text-[var(--ink-faded)]">Componenti:</span>{' '}
+                  <span className="text-[var(--ink-faded)]">Components:</span>{' '}
                   <span className="text-[var(--ink)]">
                     {selectedSpell.components?.join(', ') || '-'}
                     {selectedSpell.material && ` (${selectedSpell.material})`}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[var(--ink-faded)]">Durata:</span>{' '}
+                  <span className="text-[var(--ink-faded)]">Duration:</span>{' '}
                   <span className="text-[var(--ink)]">{selectedSpell.duration || '-'}</span>
                 </div>
               </div>
@@ -282,26 +290,26 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
                 <div className="border-t border-[var(--border-decorative)] pt-3">
                   <div className="text-sm font-medium text-[var(--ink)] mb-2 flex items-center gap-1">
                     <GameIcon name="crossed-swords" category="ui" size={14} className="text-purple-500" />
-                    Meccaniche di Combattimento
+                    Combat Mechanics
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                     {selectedSpell.saving_throw && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="shield" category="ui" size={14} className="text-orange-500" />
-                        <span className="text-[var(--ink-faded)]">TS:</span>
+                        <span className="text-[var(--ink-faded)]">Save:</span>
                         <span className="text-[var(--ink)] font-medium">{selectedSpell.saving_throw}</span>
                       </div>
                     )}
                     {selectedSpell.attack_roll && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="crossed-swords" category="ui" size={14} className="text-red-500" />
-                        <span className="text-[var(--ink)]">Tiro per colpire</span>
+                        <span className="text-[var(--ink)]">Requires attack roll</span>
                       </div>
                     )}
                     {selectedSpell.damage && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="lightning" category="ui" size={14} className="text-purple-500" />
-                        <span className="text-[var(--ink-faded)]">Danno:</span>
+                        <span className="text-[var(--ink-faded)]">Damage:</span>
                         <span className="text-[var(--ink)] font-medium">{selectedSpell.damage}</span>
                       </div>
                     )}
@@ -318,13 +326,13 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
 
               {/* Description */}
               <div className="border-t border-[var(--border-decorative)] pt-3 text-sm leading-relaxed text-[var(--ink)] whitespace-pre-wrap">
-                {selectedSpell.description_it || selectedSpell.description || 'Nessuna descrizione disponibile.'}
+                {selectedSpell.description_it || selectedSpell.description || 'No description available.'}
               </div>
 
               {/* Higher Level */}
               {selectedSpell.higher_level_slot && (
                 <div className="border-t border-[var(--border-decorative)] pt-3">
-                  <div className="text-sm font-semibold text-[var(--health-mid)] mb-2">A livelli superiori:</div>
+                  <div className="text-sm font-semibold text-[var(--health-mid)] mb-2">At higher levels:</div>
                   <div className="text-sm leading-relaxed text-[var(--ink-light)]">
                     {selectedSpell.higher_level_slot}
                   </div>
@@ -334,7 +342,7 @@ export default function SpellSearchWidget({ defaultCollapsed = true }: SpellSear
               {/* Cantrip Upgrade */}
               {selectedSpell.level === 0 && selectedSpell.cantrip_upgrade && (
                 <div className="border-t border-[var(--border-decorative)] pt-3">
-                  <div className="text-sm font-semibold text-[var(--teal)] mb-2">Potenziamento per livello:</div>
+                  <div className="text-sm font-semibold text-[var(--teal)] mb-2">Cantrip Upgrade:</div>
                   <div className="text-sm leading-relaxed text-[var(--ink-light)]">
                     {selectedSpell.cantrip_upgrade}
                   </div>

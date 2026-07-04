@@ -13,37 +13,37 @@ const BACKGROUND_QUESTIONS = [
   {
     key: 'origins' as const,
     emoji: '🏠',
-    title: 'Origini',
-    question: 'Da dove vieni? Qual è la tua famiglia o comunità di origine?',
-    placeholder: 'Descrivi il luogo dove sei cresciuto, la tua famiglia, la tua infanzia...'
+    title: 'Origins',
+    question: 'Where do you come from? What is your family or community of origin?',
+    placeholder: 'Describe the place where you grew up, your family, your childhood...'
   },
   {
     key: 'motivation' as const,
     emoji: '💭',
-    title: 'Motivazione',
-    question: 'Perché sei diventato un avventuriero? Cosa cerchi?',
-    placeholder: 'Cosa ti ha spinto a lasciare la tua vita precedente? Quale obiettivo persegui?'
+    title: 'Motivation',
+    question: 'Why did you become an adventurer? What are you looking for?',
+    placeholder: 'What pushed you to leave your previous life? What goal are you pursuing?'
   },
   {
     key: 'fear' as const,
     emoji: '😨',
-    title: 'Paura o Difetto',
-    question: 'Qual è la tua più grande paura o il tuo difetto principale?',
-    placeholder: 'Cosa ti terrorizza? Qual è il tuo punto debole caratteriale?'
+    title: 'Fear or Flaw',
+    question: 'What is your greatest fear or your main flaw?',
+    placeholder: 'What terrifies you? What is your weak point in character?'
   },
   {
     key: 'bonds' as const,
     emoji: '🤝',
-    title: 'Legami',
-    question: 'Chi è importante per te? Chi proteggeresti a ogni costo?',
-    placeholder: 'Familiari, amici, mentori, amori... chi conta nella tua vita?'
+    title: 'Bonds',
+    question: 'Who is important to you? Who would you protect at all costs?',
+    placeholder: 'Family, friends, mentors, loves... who matters in your life?'
   },
   {
     key: 'trait' as const,
     emoji: '⚔️',
-    title: 'Tratto Distintivo',
-    question: 'Come ti comporti in situazioni di stress o pericolo?',
-    placeholder: 'Sei impulsivo o riflessivo? Aggressivo o diplomatico? Come reagisci sotto pressione?'
+    title: 'Distinctive Trait',
+    question: 'How do you behave in situations of stress or danger?',
+    placeholder: 'Are you impulsive or reflective? Aggressive or diplomatic? How do you react under pressure?'
   }
 ]
 
@@ -154,7 +154,7 @@ export default function CharacterBackground({
         <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-            La Tua Storia
+            Your Story
             {/* Collapse indicator */}
             <span className={`text-[var(--ink-faded)] text-sm transition-transform ${isCollapsed ? '' : 'rotate-90'}`}>
               ▶
@@ -165,7 +165,7 @@ export default function CharacterBackground({
             {Boolean(secret && secret.trim().length > 0) && (
               <span className="text-xs bg-[var(--teal)]/20 text-[var(--teal)] px-2 py-0.5 rounded flex items-center gap-1">
                 <Lock size={10} />
-                Sigillato
+                Sealed
               </span>
             )}
             {/* Progress indicator */}
@@ -193,8 +193,8 @@ export default function CharacterBackground({
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-3 flex items-start gap-3">
           <GameIcon name="scroll" category="ui" size={20} className="text-amber-600 shrink-0 mt-0.5" />
           <p className="text-sm text-amber-800">
-            <strong>Ricorda:</strong> Riporta queste informazioni anche sulla tua scheda cartacea!
-            Ti aiuterà durante le sessioni di gioco.
+            <strong>Remember:</strong> Also write this information down on your paper character sheet!
+            It will help you during game sessions.
           </p>
         </div>
 
@@ -236,7 +236,7 @@ export default function CharacterBackground({
           <div className="bg-green-50 border border-green-200 rounded-lg p-3 flex items-center gap-3">
             <span className="text-xl">🎉</span>
             <p className="text-sm text-green-800">
-              <strong>Ottimo lavoro!</strong> Hai completato tutte le domande sulla storia del tuo personaggio.
+              <strong>Great work!</strong> You have completed all the questions about your character&apos;s story.
             </p>
           </div>
         )}
@@ -247,7 +247,7 @@ export default function CharacterBackground({
             <div className="flex items-center gap-2 mb-3">
               <Lock size={20} className="text-[var(--coral)]" />
               <h3 className="text-lg font-display font-semibold text-[var(--ink)]">
-                Il Tuo Segreto
+                Your Secret
               </h3>
             </div>
 
@@ -255,7 +255,7 @@ export default function CharacterBackground({
             {showSecret && isSealed && (
               <div className="bg-[var(--coral)]/10 border-2 border-[var(--coral)]/30 rounded-lg p-4">
                 <p className="text-sm text-[var(--ink-light)] mb-2 italic">
-                  Segreto del personaggio (visibile solo al DM):
+                  Character secret (visible only to the DM):
                 </p>
                 <p className="text-[var(--ink)] whitespace-pre-wrap">{secret}</p>
               </div>
@@ -268,9 +268,9 @@ export default function CharacterBackground({
                   <Lock size={20} className="text-[var(--teal)]" />
                 </div>
                 <div>
-                  <p className="font-medium text-[var(--teal)]">Segreto sigillato</p>
+                  <p className="font-medium text-[var(--teal)]">Secret sealed</p>
                   <p className="text-sm text-[var(--ink-light)]">
-                    Il tuo segreto è stato inviato al DM e non può essere modificato.
+                    Your secret has been sent to the DM and cannot be edited.
                   </p>
                 </div>
               </div>
@@ -281,14 +281,14 @@ export default function CharacterBackground({
               <>
                 <div className="bg-[var(--coral)]/5 border border-[var(--coral)]/20 rounded-lg p-3 mb-3">
                   <p className="text-sm text-[var(--coral)]">
-                    <strong>Attenzione:</strong> Questo segreto sarà visibile SOLO al DM.
-                    Una volta sigillato, non potrai più modificarlo.
+                    <strong>Warning:</strong> This secret will be visible ONLY to the DM.
+                    Once sealed, you will no longer be able to edit it.
                   </p>
                 </div>
                 <Textarea
                   value={secretDraft}
                   onChange={(e) => setSecretDraft(e.target.value)}
-                  placeholder="Scrivi qui il tuo segreto... Un oscuro passato? Un tradimento? Un obiettivo nascosto?"
+                  placeholder="Write your secret here... A dark past? A betrayal? A hidden goal?"
                   rows={4}
                   className="resize-none bg-white/50 border-[var(--coral)]/30 focus:border-[var(--coral)]/50 mb-3"
                 />
@@ -298,7 +298,7 @@ export default function CharacterBackground({
                   className="bg-[var(--coral)] hover:bg-[var(--coral-dark)] text-white"
                 >
                   <Send size={16} className="mr-2" />
-                  Sigilla e Invia al DM
+                  Seal and Send to DM
                 </Button>
               </>
             )}
@@ -307,11 +307,11 @@ export default function CharacterBackground({
             {!showSecret && !isSealed && showConfirm && (
               <div className="bg-amber-50 border-2 border-amber-300 rounded-lg p-4">
                 <p className="text-amber-800 font-medium mb-3">
-                  Sei sicuro di voler sigillare questo segreto?
+                  Are you sure you want to seal this secret?
                 </p>
                 <p className="text-sm text-amber-700 mb-4">
-                  Una volta confermato, non potrai più leggerlo né modificarlo.
-                  Solo il DM potrà vederlo.
+                  Once confirmed, you will no longer be able to read or edit it.
+                  Only the DM will be able to see it.
                 </p>
                 <div className="flex gap-2">
                   <Button
@@ -319,14 +319,14 @@ export default function CharacterBackground({
                     disabled={savingSecret}
                     className="bg-[var(--coral)] hover:bg-[var(--coral-dark)] text-white"
                   >
-                    {savingSecret ? 'Sigillando...' : 'Conferma e Sigilla'}
+                    {savingSecret ? 'Sealing...' : 'Confirm and Seal'}
                   </Button>
                   <Button
                     onClick={() => setShowConfirm(false)}
                     variant="outline"
                     disabled={savingSecret}
                   >
-                    Annulla
+                    Cancel
                   </Button>
                 </div>
               </div>
@@ -336,7 +336,7 @@ export default function CharacterBackground({
             {showSecret && !isSealed && (
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
                 <p className="text-[var(--ink-light)] italic">
-                  Il giocatore non ha ancora scritto un segreto.
+                  The player has not written a secret yet.
                 </p>
               </div>
             )}

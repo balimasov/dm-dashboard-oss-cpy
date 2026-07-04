@@ -77,7 +77,7 @@ function NotesLayoutInner() {
       {/* Section Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-[var(--border)] bg-[var(--paper)]">
         <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-        <h2 className="text-lg font-display text-[var(--ink)]">Note della Storia</h2>
+        <h2 className="text-lg font-display text-[var(--ink)]">Story Notes</h2>
       </div>
 
       {/* Desktop Layout - Resizable Panels */}
@@ -126,10 +126,10 @@ function NotesLayoutInner() {
           <SheetContent side="bottom" className="h-[85vh] p-0 rounded-t-2xl">
             <VisuallyHidden>
               <SheetTitle>
-                {isCreating ? 'Nuova Nota' : selectedNote?.title || 'Dettaglio Nota'}
+                {isCreating ? 'New Note' : selectedNote?.title || 'Note Detail'}
               </SheetTitle>
               <SheetDescription>
-                Pannello dettaglio nota
+                Note detail panel
               </SheetDescription>
             </VisuallyHidden>
             {isCreating ? (

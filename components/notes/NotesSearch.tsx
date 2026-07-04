@@ -11,7 +11,7 @@ interface NotesSearchProps {
   placeholder?: string
 }
 
-export function NotesSearch({ value, onChange, placeholder = 'Cerca note...' }: NotesSearchProps) {
+export function NotesSearch({ value, onChange, placeholder = 'Search notes...' }: NotesSearchProps) {
   const [localValue, setLocalValue] = useState(value)
 
   // Debounce search

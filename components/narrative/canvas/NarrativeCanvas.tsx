@@ -268,10 +268,10 @@ function NarrativeCanvasInner({
             size="sm"
             onClick={toggleCompact}
             className={`bg-[var(--paper)] border-[var(--teal)] hover:bg-[var(--cream)] ${isCompact ? 'ring-2 ring-[var(--teal)]' : ''}`}
-            title={isCompact ? 'Espandi nodi' : 'Compatta nodi'}
+            title={isCompact ? 'Expand nodes' : 'Compact nodes'}
           >
             {isCompact ? <Maximize2 size={14} className="mr-1" /> : <Minimize2 size={14} className="mr-1" />}
-            {isCompact ? 'Espandi' : 'Compatta'}
+            {isCompact ? 'Expand' : 'Compact'}
           </Button>
           <Button
             variant="outline"
@@ -289,7 +289,7 @@ function NarrativeCanvasInner({
             className="bg-[var(--paper)] border-[var(--teal)] hover:bg-[var(--cream)]"
           >
             <GameIcon name="compass" category="ui" size={14} className="mr-1" />
-            Centra
+            Center
           </Button>
         </Panel>
 
@@ -302,18 +302,18 @@ function NarrativeCanvasInner({
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[var(--coral)]" />
-              <span>Corrente</span>
+              <span>Current</span>
             </div>
             <div className="flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[var(--health-full)]" />
-              <span>Visitato</span>
+              <span>Visited</span>
             </div>
             <div className="mt-1.5 pt-1.5 border-t border-[var(--ink-faded)]/20 space-y-0.5">
               <span className="text-[10px] text-[var(--ink-faded)] block">
-                💡 Trascina ● → ● per collegare
+                💡 Drag ● → ● to connect
               </span>
               <span className="text-[10px] text-[var(--ink-faded)] block">
-                ⌨️ F=Centra • C=Compatta • Home=Root
+                ⌨️ F=Center • C=Compact • Home=Root
               </span>
             </div>
           </div>

@@ -178,7 +178,7 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] shrink-0">
         <h2 className="font-display text-lg text-[var(--ink)]">
-          {isCreateMode ? 'Nuova Nota' : 'Modifica Nota'}
+          {isCreateMode ? 'New Note' : 'Edit Note'}
         </h2>
         <div className="flex items-center gap-2">
           <Button
@@ -187,7 +187,7 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
             onClick={onCancel}
             disabled={saving}
           >
-            Annulla
+            Cancel
           </Button>
           <Button
             size="sm"
@@ -198,12 +198,12 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
             {saving ? (
               <>
                 <Loader2 size={14} className="animate-spin" />
-                Salvataggio...
+                Saving...
               </>
             ) : (
               <>
                 <Save size={14} />
-                Salva
+                Save
               </>
             )}
           </Button>
@@ -214,19 +214,19 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
         {/* Title */}
         <div className="space-y-2">
-          <Label htmlFor="title">Titolo *</Label>
+          <Label htmlFor="title">Title *</Label>
           <Input
             id="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Nome della nota..."
+            placeholder="Note name..."
             className="text-lg font-display"
           />
         </div>
 
         {/* Note Type */}
         <div className="space-y-2">
-          <Label>Tipo</Label>
+          <Label>Type</Label>
           <Select value={noteType} onValueChange={(v) => setNoteType(v as NoteTypeValue)}>
             <SelectTrigger>
               <SelectValue />
@@ -252,11 +252,11 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
             <div className="flex items-center justify-between">
               <Label className="flex items-center gap-2">
                 <GameIcon name="combat" category="ui" size={16} className="text-[var(--coral)]" />
-                Statistiche Combattimento
+                Combat Stats
               </Label>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-[var(--ink-light)]">
-                  {showStats ? 'Attive' : 'Disattivate'}
+                  {showStats ? 'Active' : 'Disabled'}
                 </span>
                 <Switch
                   checked={showStats}
@@ -269,7 +269,7 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
             )}
             {!showStats && (
               <p className="text-xs text-[var(--ink-light)]">
-                Attiva le statistiche per aggiungere AC, HP, abilità e altri dati di combattimento.
+                Enable stats to add AC, HP, abilities, and other combat data.
               </p>
             )}
           </div>
@@ -277,7 +277,7 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
 
         {/* Image Upload */}
         <div className="space-y-2">
-          <Label>Immagine</Label>
+          <Label>Image</Label>
           {imageUrl ? (
             <div className="relative">
               <div className="relative w-full h-40 rounded-lg overflow-hidden bg-[var(--paper)]">
@@ -308,7 +308,7 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
                 <>
                   <Upload size={24} className="mx-auto text-[var(--ink-light)] mb-2" />
                   <p className="text-sm text-[var(--ink-light)]">
-                    Clicca per caricare un'immagine
+                    Click to upload an image
                   </p>
                 </>
               )}
@@ -327,18 +327,18 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
         <div className="space-y-2">
           <Label htmlFor="dm-notes" className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-[var(--coral)]" />
-            Note DM (private)
+            DM Notes (private)
           </Label>
           <Textarea
             id="dm-notes"
             value={dmNotes}
             onChange={(e) => setDmNotes(e.target.value)}
-            placeholder="Note visibili solo a te come DM..."
+            placeholder="Notes visible only to you as the DM..."
             rows={4}
             className="resize-none border-[var(--coral)]/30 focus:border-[var(--coral)] bg-[var(--coral)]/5"
           />
           <p className="text-xs text-[var(--ink-light)]">
-            Queste note non saranno mai visibili ai giocatori.
+            These notes will never be visible to players.
           </p>
         </div>
 
@@ -346,18 +346,18 @@ export function NoteEditor({ note, defaultType = 'general', onCancel, onCreate }
         <div className="space-y-2">
           <Label htmlFor="content" className="flex items-center gap-2">
             <span className="w-3 h-3 rounded-full bg-[var(--teal)]" />
-            Contenuto Giocatori
+            Player Content
           </Label>
           <Textarea
             id="content"
             value={content}
             onChange={(e) => setContent(e.target.value)}
-            placeholder="Contenuto che i giocatori vedranno quando riveli la nota..."
+            placeholder="Content that players will see when you reveal the note..."
             rows={4}
             className="resize-none border-[var(--teal)]/30 focus:border-[var(--teal)] bg-[var(--teal)]/5"
           />
           <p className="text-xs text-[var(--ink-light)]">
-            Questo contenuto sara visibile ai giocatori quando la nota e rivelata.
+            This content will be visible to players when the note is revealed.
           </p>
         </div>
       </div>

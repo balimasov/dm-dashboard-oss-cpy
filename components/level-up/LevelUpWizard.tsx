@@ -34,10 +34,10 @@ function getModifier(score: number): number {
 }
 
 const STEP_TITLES = [
-  'Punti Ferita',
-  'Abilità di Classe',
-  'Incantesimi',
-  'Conferma',
+  'Hit Points',
+  'Class Features',
+  'Spells',
+  'Confirmation',
 ]
 
 export function LevelUpWizard({ open, character, onComplete, onCancel }: LevelUpWizardProps) {
@@ -237,7 +237,7 @@ export function LevelUpWizard({ open, character, onComplete, onCancel }: LevelUp
             Level Up: {character.name}
           </DialogTitle>
           <DialogDescription>
-            Livello {character.level} → {targetLevel}
+            Level {character.level} → {targetLevel}
           </DialogDescription>
         </DialogHeader>
 
@@ -331,12 +331,12 @@ export function LevelUpWizard({ open, character, onComplete, onCancel }: LevelUp
             onClick={state.currentStep === 1 ? onCancel : goBack}
           >
             <ChevronLeft className="w-4 h-4 mr-2" />
-            {state.currentStep === 1 ? 'Annulla' : 'Indietro'}
+            {state.currentStep === 1 ? 'Cancel' : 'Back'}
           </Button>
 
           {state.currentStep < 4 ? (
             <Button onClick={goNext} disabled={!canGoNext}>
-              Avanti
+              Next
               <ChevronRight className="w-4 h-4 ml-2" />
             </Button>
           ) : (
@@ -344,10 +344,10 @@ export function LevelUpWizard({ open, character, onComplete, onCancel }: LevelUp
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                  Applicando...
+                  Applying...
                 </>
               ) : (
-                'Conferma Level Up'
+                'Confirm Level Up'
               )}
             </Button>
           )}

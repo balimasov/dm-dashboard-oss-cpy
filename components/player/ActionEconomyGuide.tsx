@@ -6,7 +6,7 @@ import { GameIcon } from '@/components/icons/GameIcon'
 import type { Character } from '@/types/database'
 
 interface ActionEconomyGuideProps {
-  character?: Character  // Opzionale - per mostrare velocità personalizzata
+  character?: Character  // Optional - used to show personalized speed
 }
 
 /**
@@ -29,7 +29,7 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
         <div className="flex items-center gap-2">
           <GameIcon name="info" category="ui" size={20} className="text-[var(--teal)]" />
           <h3 className="font-display font-bold text-[var(--ink)]">
-            Come Funzionano le Azioni?
+            How Do Actions Work?
           </h3>
         </div>
         <div className="text-[var(--ink-light)] group-hover:text-[var(--ink)]">
@@ -42,8 +42,8 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
         <div className="mt-4">
           {/* Intro */}
           <p className="text-sm text-[var(--ink-light)] mb-4">
-            Ogni <strong>turno</strong> in combattimento hai a disposizione diverse azioni.
-            Ecco cosa puoi fare:
+            Every <strong>turn</strong> in combat you have several actions available.
+            Here's what you can do:
           </p>
 
           {/* Grid azioni */}
@@ -52,20 +52,20 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
             <div className="p-3 bg-[var(--teal)]/10 border border-[var(--teal)]/30 rounded">
               <div className="flex items-center gap-2 mb-2">
                 <GameIcon name="sword" category="ui" size={18} className="text-[var(--teal)]" />
-                <div className="font-bold text-sm text-[var(--ink)]">⚔️ 1 Azione</div>
+                <div className="font-bold text-sm text-[var(--ink)]">⚔️ 1 Action</div>
               </div>
               <div className="text-xs text-[var(--ink-light)] mb-2">
-                Ogni turno hai <strong>UNA</strong> azione. Puoi scegliere tra:
+                Each turn you have <strong>ONE</strong> action. You can choose between:
               </div>
               <ul className="text-xs text-[var(--ink-light)] space-y-1 ml-4">
-                <li>• <strong>Attacco</strong>: colpisci con un'arma o a mani nude</li>
-                <li>• <strong>Magia</strong>: lanci un incantesimo</li>
-                <li>• <strong>Scatto</strong>: raddoppi il movimento</li>
-                <li>• <strong>Schivata</strong>: svantaggio agli attacchi contro di te</li>
-                <li>• <strong>Disimpegno</strong>: ti muovi senza provocare attacchi</li>
-                <li>• <strong>Nascondersi</strong>: prova di Furtività</li>
-                <li>• <strong>Aiuto</strong>: dai vantaggio a un alleato</li>
-                <li>• <strong>Prepararsi</strong>: prepari un'azione per un innesco</li>
+                <li>• <strong>Attack</strong>: strike with a weapon or bare hands</li>
+                <li>• <strong>Cast a Spell</strong>: cast a spell</li>
+                <li>• <strong>Dash</strong>: double your movement</li>
+                <li>• <strong>Dodge</strong>: disadvantage on attacks against you</li>
+                <li>• <strong>Disengage</strong>: move without provoking attacks</li>
+                <li>• <strong>Hide</strong>: make a Stealth check</li>
+                <li>• <strong>Help</strong>: give advantage to an ally</li>
+                <li>• <strong>Ready</strong>: prepare an action for a trigger</li>
               </ul>
             </div>
 
@@ -73,20 +73,20 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
             <div className="p-3 bg-blue-500/10 border border-blue-400/30 rounded">
               <div className="flex items-center gap-2 mb-2">
                 <GameIcon name="zap" category="ui" size={18} className="text-blue-600" />
-                <div className="font-bold text-sm text-[var(--ink)]">⚡ 1 Azione Bonus</div>
+                <div className="font-bold text-sm text-[var(--ink)]">⚡ 1 Bonus Action</div>
               </div>
               <div className="text-xs text-[var(--ink-light)] mb-2">
-                Hai <strong>UNA</strong> azione bonus per turno, MA solo se qualcosa te la concede!
+                You have <strong>ONE</strong> bonus action per turn, BUT only if something grants it to you!
               </div>
               <div className="text-xs text-[var(--ink-light)] space-y-1">
                 <div>
-                  ✓ Alcune abilità di classe (es. Azione Scaltra del Ladro)
+                  ✓ Some class features (e.g. Rogue's Cunning Action)
                 </div>
                 <div>
-                  ✓ Alcuni incantesimi con tempo "azione bonus"
+                  ✓ Some spells with a "bonus action" casting time
                 </div>
                 <div className="mt-2 italic text-[var(--teal)]">
-                  → Vedi le tue Azioni Bonus specifiche qui sotto! ↓
+                  → See your specific Bonus Actions below! ↓
                 </div>
               </div>
             </div>
@@ -95,16 +95,16 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
             <div className="p-3 bg-purple-500/10 border border-purple-400/30 rounded">
               <div className="flex items-center gap-2 mb-2">
                 <GameIcon name="shield" category="ui" size={18} className="text-purple-600" />
-                <div className="font-bold text-sm text-[var(--ink)]">🛡️ 1 Reazione</div>
+                <div className="font-bold text-sm text-[var(--ink)]">🛡️ 1 Reaction</div>
               </div>
               <div className="text-xs text-[var(--ink-light)] mb-2">
-                Hai <strong>UNA</strong> reazione tra un turno e l'altro.
-                Recupera all'inizio del tuo turno.
+                You have <strong>ONE</strong> reaction between turns.
+                It recovers at the start of your turn.
               </div>
               <ul className="text-xs text-[var(--ink-light)] space-y-1 ml-4">
-                <li>• <strong>Attacco di Opportunità</strong>: un nemico esce dalla tua portata (1,5m)</li>
-                <li>• <strong>Azione Preparata</strong>: l'innesco che hai scelto si verifica</li>
-                <li>• <strong>Reazioni di classe</strong>: (es. Scudo per Mago)</li>
+                <li>• <strong>Opportunity Attack</strong>: an enemy leaves your reach (1.5m)</li>
+                <li>• <strong>Readied Action</strong>: the trigger you chose occurs</li>
+                <li>• <strong>Class reactions</strong>: (e.g. Shield for Wizard)</li>
               </ul>
             </div>
 
@@ -112,15 +112,15 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
             <div className="p-3 bg-green-500/10 border border-green-400/30 rounded">
               <div className="flex items-center gap-2 mb-2">
                 <GameIcon name="run" category="ui" size={18} className="text-green-600" />
-                <div className="font-bold text-sm text-[var(--ink)]">🏃 Movimento</div>
+                <div className="font-bold text-sm text-[var(--ink)]">🏃 Movement</div>
               </div>
               <div className="text-xs text-[var(--ink-light)] mb-2">
-                Puoi muoverti fino a <strong>{speed}m</strong> per turno.
+                You can move up to <strong>{speed}m</strong> per turn.
               </div>
               <ul className="text-xs text-[var(--ink-light)] space-y-1 ml-4">
-                <li>• Puoi <strong>spezzare</strong> il movimento (es. 3m → attacco → 6m)</li>
-                <li>• Azione Scatto: <strong>raddoppia</strong> il movimento</li>
-                <li>• Movimento in terreno difficile: <strong>×2</strong> il costo</li>
+                <li>• You can <strong>split</strong> your movement (e.g. 3m → attack → 6m)</li>
+                <li>• Dash action: <strong>doubles</strong> movement</li>
+                <li>• Movement through difficult terrain: <strong>×2</strong> the cost</li>
               </ul>
             </div>
           </div>
@@ -129,23 +129,23 @@ export default function ActionEconomyGuide({ character }: ActionEconomyGuideProp
           <div className="mt-3 p-3 bg-amber-500/10 border border-amber-400/30 rounded">
             <div className="flex items-center gap-2 mb-2">
               <GameIcon name="hand" category="ui" size={18} className="text-amber-600" />
-              <div className="font-bold text-sm text-[var(--ink)]">🤝 1 Interazione Oggetto Gratuita</div>
+              <div className="font-bold text-sm text-[var(--ink)]">🤝 1 Free Object Interaction</div>
             </div>
             <div className="text-xs text-[var(--ink-light)]">
-              Puoi interagire gratuitamente con <strong>1 oggetto</strong> per turno
-              (es. sfoderare/riporre un'arma, aprire una porta, prendere un oggetto da terra).
-              Se serve interagire con più oggetti, usa l'azione Utilizzo.
+              You can freely interact with <strong>1 object</strong> per turn
+              (e.g. drawing/sheathing a weapon, opening a door, picking up an object from the ground).
+              If you need to interact with more objects, use the Use an Object action.
             </div>
           </div>
 
           {/* Nota importante */}
           <div className="mt-4 p-3 bg-[var(--cream)] border border-[var(--ink)]/20 rounded">
             <div className="text-xs text-[var(--ink)] space-y-1">
-              <div className="font-bold mb-1">⚠️ Regola Importante:</div>
+              <div className="font-bold mb-1">⚠️ Important Rule:</div>
               <div>
-                Se lanci un incantesimo con tempo <em>azione bonus</em>, puoi lanciare
-                solo <strong>cantrip</strong> (trucchetti) con l'azione normale in quel turno.
-                Non puoi lanciare 2 incantesimi di livello 1+ nello stesso turno!
+                If you cast a spell with a <em>bonus action</em> casting time, you can only cast
+                a <strong>cantrip</strong> with your normal action that turn.
+                You can't cast 2 spells of level 1+ in the same turn!
               </div>
             </div>
           </div>

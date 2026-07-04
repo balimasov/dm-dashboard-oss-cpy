@@ -218,7 +218,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
 
   // Handlers
   async function handleCreateRoot() {
-    await actions.createRootNode('Inizio della storia')
+    await actions.createRootNode('Beginning of the story')
   }
 
   async function handleSaveNode(data: { title: string; description: string | null; edgeLabel?: string }) {
@@ -278,7 +278,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
   if (loading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="text-[var(--ink-light)]">Caricamento...</div>
+        <div className="text-[var(--ink-light)]">Loading...</div>
       </div>
     )
   }
@@ -287,10 +287,10 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
   if (error) {
     return (
       <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
-        <p className="font-medium">Errore</p>
+        <p className="font-medium">Error</p>
         <p className="text-sm">{error}</p>
         <Button variant="outline" size="sm" onClick={refetch} className="mt-2">
-          Riprova
+          Retry
         </Button>
       </div>
     )
@@ -302,9 +302,9 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
       <div className="flex items-center justify-between gap-4 p-3 bg-[var(--paper)] rounded-lg border border-[var(--ink-faded)]/10">
         <div className="flex items-center gap-2">
           <GameIcon name="path" category="ui" size={20} className="text-[var(--teal)]" />
-          <span className="font-medium text-[var(--ink)]">Timeline Narrativa</span>
+          <span className="font-medium text-[var(--ink)]">Narrative Timeline</span>
           <Badge variant="outline" className="text-xs">
-            {nodes.length} nodi
+            {nodes.length} nodes
           </Badge>
         </div>
 
@@ -316,13 +316,13 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
             className={isLiveMode ? 'bg-[var(--coral)] hover:bg-[var(--coral)]/90' : ''}
           >
             <GameIcon name={isLiveMode ? 'flame' : 'quill'} category="ui" size={14} className="mr-1" />
-            {isLiveMode ? 'Sessione Live' : 'Preparazione'}
+            {isLiveMode ? 'Live Session' : 'Preparation'}
           </Button>
 
           {isLiveMode && currentNode && (
             <Button variant="outline" size="sm" onClick={() => setShowQuickBranch(true)}>
               <GameIcon name="lightning" category="ui" size={14} className="mr-1" />
-              Branch Rapido
+              Quick Branch
             </Button>
           )}
 
@@ -344,11 +344,11 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
         <div className="flex items-center gap-2 p-2 bg-[var(--coral)]/10 rounded-lg border border-[var(--coral)]/20">
           <span className="w-2 h-2 rounded-full bg-[var(--coral)] animate-pulse" />
           <span className="text-sm text-[var(--ink)]">
-            Posizione attuale: <strong>{currentNode.title}</strong>
+            Current position: <strong>{currentNode.title}</strong>
           </span>
           {visitedPath.length > 0 && (
             <Badge variant="outline" className="text-xs ml-auto">
-              {visitedPath.length} nodi visitati
+              {visitedPath.length} nodes visited
             </Badge>
           )}
         </div>
@@ -359,14 +359,14 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
         <div className="text-center py-12 bg-[var(--paper)] rounded-lg border-2 border-dashed border-[var(--ink-faded)]/20">
           <GameIcon name="path" category="ui" size={48} className="mx-auto text-[var(--ink-faded)] mb-4" />
           <h3 className="text-lg font-medium text-[var(--ink)] mb-2">
-            Nessun nodo narrativo
+            No narrative nodes
           </h3>
           <p className="text-[var(--ink-light)] mb-4 max-w-md mx-auto">
-            Crea il primo nodo per iniziare a costruire la timeline narrativa di questo atto.
+            Create the first node to start building the narrative timeline of this act.
           </p>
           <Button onClick={handleCreateRoot}>
             <GameIcon name="plus" category="ui" size={14} className="mr-1" />
-            Crea Nodo Iniziale
+            Create Initial Node
           </Button>
         </div>
       )}
@@ -495,7 +495,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
                     >
                       <GameIcon name="plus" category="ui" size={16} className="text-[var(--ink-faded)]" />
                     </button>
-                    <p className="mt-2 text-xs text-[var(--ink-faded)]">Aggiungi</p>
+                    <p className="mt-2 text-xs text-[var(--ink-faded)]">Add</p>
                   </div>
                 )}
               </div>
@@ -506,19 +506,19 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
           <div className="flex items-center justify-center gap-6 mt-4 pt-4 border-t border-[var(--ink-faded)]/10 text-xs">
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded-full bg-green-400" />
-              <span className="text-[var(--ink-light)]">Visitato</span>
+              <span className="text-[var(--ink-light)]">Visited</span>
             </div>
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded-full bg-[var(--teal)] ring-2 ring-[var(--teal)]/30" />
-              <span className="text-[var(--ink-light)]">Corrente</span>
+              <span className="text-[var(--ink-light)]">Current</span>
             </div>
             <div className="flex items-center gap-1">
               <span className="w-3 h-3 rounded-full bg-[var(--cream)] border-2 border-[var(--ink-faded)]/30" />
-              <span className="text-[var(--ink-light)]">Non visitato</span>
+              <span className="text-[var(--ink-light)]">Not visited</span>
             </div>
             <div className="flex items-center gap-1">
               <GameIcon name="flag" category="ui" size={12} className="text-[var(--coral)]" />
-              <span className="text-[var(--ink-light)]">Inizio</span>
+              <span className="text-[var(--ink-light)]">Start</span>
             </div>
           </div>
         </div>
@@ -532,10 +532,10 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
               <div className="flex items-center gap-2 mb-2">
                 <h3 className="font-display text-lg text-[var(--ink)]">{selectedNode.title}</h3>
                 {selectedNode.is_current && (
-                  <Badge className="bg-[var(--teal)]">Corrente</Badge>
+                  <Badge className="bg-[var(--teal)]">Current</Badge>
                 )}
                 {selectedNode.was_visited && !selectedNode.is_current && (
-                  <Badge variant="outline" className="text-green-600 border-green-400">Visitato</Badge>
+                  <Badge variant="outline" className="text-green-600 border-green-400">Visited</Badge>
                 )}
               </div>
               {selectedNode.description && (
@@ -583,7 +583,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
               }}
             >
               <GameIcon name="quill" category="ui" size={12} className="mr-1" />
-              Modifica
+              Edit
             </Button>
             <Button
               variant="outline"
@@ -594,7 +594,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
               }}
             >
               <GameIcon name="plus" category="ui" size={12} className="mr-1" />
-              Aggiungi Figlio
+              Add Child
             </Button>
             {isLiveMode && !selectedNode.is_current && (
               <Button
@@ -603,7 +603,7 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
                 onClick={() => actions.setCurrentNode(selectedNode.id)}
                 className="text-[var(--coral)]"
               >
-                Vai qui
+                Go here
               </Button>
             )}
             {!selectedNode.is_root && (
@@ -654,17 +654,17 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
       <Dialog open={!!confirmDelete} onOpenChange={() => setConfirmDelete(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Eliminare questo nodo?</DialogTitle>
+            <DialogTitle>Delete this node?</DialogTitle>
             <DialogDescription>
-              Questo eliminerà anche tutti i nodi figli e i collegamenti. L'azione non può essere annullata.
+              This will also delete all child nodes and links. This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmDelete(null)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Elimina
+              Delete
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -674,15 +674,15 @@ export function NarrativeTimeline({ actId, campaignId, actNumber }: NarrativeTim
       <Dialog open={confirmReset} onOpenChange={setConfirmReset}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Reset sessione?</DialogTitle>
+            <DialogTitle>Reset session?</DialogTitle>
             <DialogDescription>
-              Questo cancellerà lo stato della sessione corrente (nodi visitati, percorsi presi).
-              La struttura della timeline rimarrà intatta.
+              This will clear the current session state (visited nodes, paths taken).
+              The timeline structure will remain intact.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmReset(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleReset}>
               Reset

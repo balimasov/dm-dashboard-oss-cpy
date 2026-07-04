@@ -95,7 +95,7 @@ export function NPCStatBlock({ note, monster }: NPCStatBlockProps) {
             </>
           ) : (
             <p className="text-sm text-[var(--ink-light)]">
-              Personaggio Non Giocante
+              Non-Player Character
             </p>
           )}
         </div>
@@ -161,7 +161,7 @@ export function NPCStatBlock({ note, monster }: NPCStatBlockProps) {
             <div className="p-3 border-b border-[var(--border)]">
               <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-light)] mb-2">
                 <GameIcon name="combat" category="ui" size={12} />
-                Abilità
+                Abilities
               </div>
               <ul className="space-y-1">
                 {parseAbilities(monster.abilities).map((ability, i) => (
@@ -182,7 +182,7 @@ export function NPCStatBlock({ note, monster }: NPCStatBlockProps) {
             <div>
               <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--coral)] mb-1">
                 <GameIcon name="skull" category="ui" size={12} />
-                <span>Motivazione</span>
+                <span>Motivation</span>
               </div>
               {motivations.map((m, i) => (
                 <p key={i} className="text-sm text-[var(--ink)]">{m}</p>
@@ -193,7 +193,7 @@ export function NPCStatBlock({ note, monster }: NPCStatBlockProps) {
             <div>
               <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--teal)] mb-1">
                 <GameIcon name="masks" category="ui" size={12} />
-                <span>Relazioni</span>
+                <span>Relationships</span>
               </div>
               {relationships.map((r, i) => (
                 <p key={i} className="text-sm text-[var(--ink)]">{r}</p>

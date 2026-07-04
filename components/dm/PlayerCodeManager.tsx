@@ -87,11 +87,11 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
         }
       } else {
         const error = await res.json()
-        alert(error.error || 'Errore generazione codice')
+        alert(error.error || 'Error generating code')
       }
     } catch (err) {
       console.error('Error generating code:', err)
-      alert('Errore di rete')
+      alert('Network error')
     } finally {
       setLoading(prev => ({ ...prev, [character.id]: false }))
     }
@@ -108,7 +108,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
         setPlayerCodes(prev => ({ ...prev, [characterId]: { exists: false } }))
         setConfirmRevoke(null)
       } else {
-        alert('Errore revoca accesso')
+        alert('Error revoking access')
       }
     } catch (err) {
       console.error('Error revoking code:', err)
@@ -122,8 +122,8 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
   }
 
   function formatDate(dateStr: string | undefined) {
-    if (!dateStr) return 'Mai'
-    return new Date(dateStr).toLocaleDateString('it-IT', {
+    if (!dateStr) return 'Never'
+    return new Date(dateStr).toLocaleDateString('en-US', {
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -136,7 +136,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
     return (
       <Card className="bg-slate-800/50 border-slate-700">
         <CardContent className="py-8 text-center text-slate-400">
-          Nessun personaggio nella campagna
+          No characters in the campaign
         </CardContent>
       </Card>
     )
@@ -147,7 +147,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
       <Card className="bg-slate-800/50 border-slate-700">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-amber-400">
-            <span>🔑</span> Accessi Giocatori
+            <span>🔑</span> Player Access
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -163,11 +163,11 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
                 <div className="flex-1">
                   <div className="font-medium text-white">{char.name}</div>
                   <div className="text-sm text-slate-400">
-                    {char.player_name || 'Giocatore non assegnato'}
+                    {char.player_name || 'No player assigned'}
                   </div>
                   {code?.exists && (
                     <div className="text-xs text-slate-500 mt-1">
-                      Ultimo accesso: {formatDate(code.last_login)}
+                      Last login: {formatDate(code.last_login)}
                     </div>
                   )}
                 </div>
@@ -184,7 +184,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
                           setSelectedCharacter(char)
                           setShowCodeDialog(true)
                         }}
-                        title="Clicca per copiare"
+                        title="Click to copy"
                       >
                         {code.access_code}
                       </Badge>
@@ -194,7 +194,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
                         className="text-amber-500 hover:text-amber-400 hover:bg-amber-900/20"
                         onClick={() => generateCode(char)}
                         disabled={isLoading}
-                        title="Rigenera codice"
+                        title="Regenerate code"
                       >
                         🔄
                       </Button>
@@ -204,7 +204,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
                         className="text-red-500 hover:text-red-400 hover:bg-red-900/20"
                         onClick={() => setConfirmRevoke(char.id)}
                         disabled={isLoading}
-                        title="Revoca accesso"
+                        title="Revoke access"
                       >
                         ✕
                       </Button>
@@ -216,7 +216,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
                       disabled={isLoading}
                       className="bg-amber-600 hover:bg-amber-500 text-white"
                     >
-                      {isLoading ? '...' : '+ Genera Codice'}
+                      {isLoading ? '...' : '+ Generate Code'}
                     </Button>
                   )}
                 </div>
@@ -231,10 +231,10 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
         <DialogContent className="bg-slate-900 border-slate-700">
           <DialogHeader>
             <DialogTitle className="text-amber-400">
-              Codice Accesso per {selectedCharacter?.name}
+              Access Code for {selectedCharacter?.name}
             </DialogTitle>
             <DialogDescription className="text-slate-400">
-              Condividi questo codice con il giocatore
+              Share this code with the player
             </DialogDescription>
           </DialogHeader>
 
@@ -242,21 +242,21 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
             <div
               className="inline-block px-6 py-4 bg-slate-800 rounded-lg font-mono text-3xl tracking-widest text-green-400 cursor-pointer hover:bg-slate-700 transition-colors"
               onClick={() => generatedCode && copyToClipboard(generatedCode)}
-              title="Clicca per copiare"
+              title="Click to copy"
             >
               {generatedCode}
             </div>
             <p className="text-sm text-slate-500 mt-3">
-              Clicca sul codice per copiarlo
+              Click the code to copy it
             </p>
           </div>
 
           <div className="bg-slate-800/50 p-4 rounded-lg text-sm text-slate-300">
-            <p className="font-medium mb-2">Istruzioni per il giocatore:</p>
+            <p className="font-medium mb-2">Instructions for the player:</p>
             <ol className="list-decimal list-inside space-y-1 text-slate-400">
-              <li>Vai su <span className="text-amber-400">/player/login</span></li>
-              <li>Inserisci il codice <span className="font-mono text-green-400">{generatedCode}</span></li>
-              <li>Accedi alla tua dashboard personaggio!</li>
+              <li>Go to <span className="text-amber-400">/player/login</span></li>
+              <li>Enter the code <span className="font-mono text-green-400">{generatedCode}</span></li>
+              <li>Access your character dashboard!</li>
             </ol>
           </div>
 
@@ -266,7 +266,7 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
               onClick={() => setShowCodeDialog(false)}
               className="border-slate-600"
             >
-              Chiudi
+              Close
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -276,10 +276,10 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
       <Dialog open={!!confirmRevoke} onOpenChange={() => setConfirmRevoke(null)}>
         <DialogContent className="bg-slate-900 border-slate-700">
           <DialogHeader>
-            <DialogTitle className="text-red-400">Revoca Accesso</DialogTitle>
+            <DialogTitle className="text-red-400">Revoke Access</DialogTitle>
             <DialogDescription className="text-slate-400">
-              Sei sicuro di voler revocare l&apos;accesso per questo giocatore?
-              Il codice verrà eliminato e dovrà essere rigenerato.
+              Are you sure you want to revoke access for this player?
+              The code will be deleted and will need to be regenerated.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -288,14 +288,14 @@ export function PlayerCodeManager({ characters, campaignId }: PlayerCodeManagerP
               onClick={() => setConfirmRevoke(null)}
               className="border-slate-600"
             >
-              Annulla
+              Cancel
             </Button>
             <Button
               variant="destructive"
               onClick={() => confirmRevoke && revokeCode(confirmRevoke)}
               className="bg-red-600 hover:bg-red-500"
             >
-              Revoca Accesso
+              Revoke Access
             </Button>
           </DialogFooter>
         </DialogContent>

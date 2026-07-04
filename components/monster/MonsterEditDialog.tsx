@@ -197,7 +197,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
   // Delete monster
   async function handleDelete() {
     if (!monster || !onDelete) return
-    if (!confirm(`Eliminare ${monster.name}?`)) return
+    if (!confirm(`Delete ${monster.name}?`)) return
 
     try {
       const res = await fetch(`/api/monsters?id=${monster.id}`, { method: 'DELETE' })
@@ -224,7 +224,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
         <DialogHeader>
           <DialogTitle className="text-xl font-display text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="skull" category="ui" size={24} className="text-[var(--coral)]" />
-            Modifica: {monster.name}
+            Edit: {monster.name}
           </DialogTitle>
         </DialogHeader>
 
@@ -232,9 +232,9 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
         <div className="flex-1 overflow-y-auto py-4">
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="stats">Statistiche</TabsTrigger>
-            <TabsTrigger value="spells">Incantesimi</TabsTrigger>
-            <TabsTrigger value="image">Immagine</TabsTrigger>
+            <TabsTrigger value="stats">Stats</TabsTrigger>
+            <TabsTrigger value="spells">Spells</TabsTrigger>
+            <TabsTrigger value="image">Image</TabsTrigger>
           </TabsList>
 
           {/* STATS TAB */}
@@ -242,7 +242,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
             {/* Basic Info */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label>Nome</Label>
+                <Label>Name</Label>
                 <Input
                   value={editedMonster.name || ''}
                   onChange={(e) => setEditedMonster({ ...editedMonster, name: e.target.value })}
@@ -268,7 +268,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
 
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <Label>Taglia</Label>
+                <Label>Size</Label>
                 <Select
                   value={editedMonster.size || 'Medium'}
                   onValueChange={(v) => setEditedMonster({ ...editedMonster, size: v })}
@@ -284,7 +284,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                 </Select>
               </div>
               <div>
-                <Label>Tipo</Label>
+                <Label>Type</Label>
                 <Select
                   value={editedMonster.monster_type || 'humanoid'}
                   onValueChange={(v) => setEditedMonster({ ...editedMonster, monster_type: v })}
@@ -300,7 +300,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                 </Select>
               </div>
               <div>
-                <Label>Velocita</Label>
+                <Label>Speed</Label>
                 <Input
                   value={editedMonster.speed || ''}
                   onChange={(e) => setEditedMonster({ ...editedMonster, speed: e.target.value })}
@@ -312,7 +312,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
             {/* Combat Stats */}
             <div className="grid grid-cols-3 gap-4">
               <div>
-                <Label>CA (Armor Class)</Label>
+                <Label>Armor Class (AC)</Label>
                 <Input
                   type="number"
                   value={editedMonster.armor_class || 10}
@@ -320,7 +320,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                 />
               </div>
               <div>
-                <Label>HP Massimi</Label>
+                <Label>Max HP</Label>
                 <Input
                   type="number"
                   value={editedMonster.max_hp || 10}
@@ -331,7 +331,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
 
             {/* Ability Scores */}
             <div>
-              <Label className="text-sm font-medium mb-2 block">Caratteristiche</Label>
+              <Label className="text-sm font-medium mb-2 block">Ability Scores</Label>
               <div className="grid grid-cols-6 gap-2">
                 {(['str', 'dex', 'con', 'int', 'wis', 'cha'] as const).map(stat => (
                   <div key={stat} className="text-center">
@@ -352,23 +352,23 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
 
             {/* Abilities */}
             <div>
-              <Label>Abilita e Azioni</Label>
+              <Label>Abilities and Actions</Label>
               <Textarea
                 value={editedMonster.abilities || ''}
                 onChange={(e) => setEditedMonster({ ...editedMonster, abilities: e.target.value })}
                 rows={6}
-                placeholder="**Abilità Speciali**&#10;• Descrizione...&#10;&#10;**Azioni**&#10;• Attacco: +X to hit..."
+                placeholder="**Special Abilities**&#10;• Description...&#10;&#10;**Actions**&#10;• Attack: +X to hit..."
               />
             </div>
 
             {/* Legendary Actions */}
             <div>
-              <Label>Azioni Leggendarie</Label>
+              <Label>Legendary Actions</Label>
               <Textarea
                 value={editedMonster.legendary_actions || ''}
                 onChange={(e) => setEditedMonster({ ...editedMonster, legendary_actions: e.target.value })}
                 rows={3}
-                placeholder="Opzionale - solo per creature leggendarie"
+                placeholder="Optional - only for legendary creatures"
               />
             </div>
           </TabsContent>
@@ -377,14 +377,14 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
           <TabsContent value="spells" className="space-y-4 mt-4">
             <div className="flex gap-2">
               <Input
-                placeholder="Cerca incantesimo..."
+                placeholder="Search spell..."
                 value={spellSearch}
                 onChange={(e) => setSpellSearch(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && handleSpellSearch()}
                 className="flex-1"
               />
               <Button onClick={handleSpellSearch} disabled={searchingSpells}>
-                {searchingSpells ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Cerca'}
+                {searchingSpells ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Search'}
               </Button>
             </div>
 
@@ -402,7 +402,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                       <div>
                         <span className="font-medium">{spell.name}</span>
                         <span className="text-sm text-gray-500 ml-2">
-                          {spell.level_int === 0 ? 'Trucchetto' : `${spell.level_int}° livello`}
+                          {spell.level_int === 0 ? 'Cantrip' : `Level ${spell.level_int}`}
                         </span>
                       </div>
                       {!alreadyAdded && (
@@ -418,14 +418,14 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
 
             {/* Current Monster Spells */}
             <div className="border rounded-lg p-4 bg-white">
-              <h4 className="font-medium mb-3">Incantesimi Assegnati</h4>
+              <h4 className="font-medium mb-3">Assigned Spells</h4>
               {loadingSpells ? (
                 <div className="flex items-center gap-2 text-gray-500">
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  Caricamento...
+                  Loading...
                 </div>
               ) : monsterSpells.length === 0 ? (
-                <p className="text-gray-500 text-sm">Nessun incantesimo assegnato</p>
+                <p className="text-gray-500 text-sm">No spells assigned</p>
               ) : (
                 <div className="space-y-1">
                   {SPELL_LEVELS.map(levelObj => {
@@ -488,7 +488,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                     ) : (
                       <Upload className="w-4 h-4" />
                     )}
-                    Carica Nuova
+                    Upload New
                   </div>
                   <input
                     type="file"
@@ -509,7 +509,7 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                 }}
               >
                 <ImageIcon className="w-4 h-4 mr-2" />
-                Scegli da Libreria
+                Choose from Library
               </Button>
             </div>
 
@@ -519,10 +519,10 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
                 {loadingImages ? (
                   <div className="flex items-center gap-2 text-gray-500">
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Caricamento immagini...
+                    Loading images...
                   </div>
                 ) : existingImages.length === 0 ? (
-                  <p className="text-gray-500 text-sm">Nessuna immagine nella libreria</p>
+                  <p className="text-gray-500 text-sm">No images in the library</p>
                 ) : (
                   <div className="grid grid-cols-4 gap-2">
                     {existingImages.map(img => (
@@ -548,17 +548,17 @@ export function MonsterEditDialog({ monster, open, onOpenChange, onSave, onDelet
             {onDelete && (
               <Button variant="destructive" onClick={handleDelete}>
                 <Trash2 className="w-4 h-4 mr-2" />
-                Elimina
+                Delete
               </Button>
             )}
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving}>
               {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-              Salva
+              Save
             </Button>
           </div>
         </div>

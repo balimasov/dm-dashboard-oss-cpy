@@ -174,7 +174,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
   }
 
   async function handleDeleteItem(itemId: string) {
-    if (!confirm('Rimuovere questo oggetto?')) return
+    if (!confirm('Remove this item?')) return
 
     setLoading(true)
     try {
@@ -195,7 +195,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
   async function toggleAttunement(item: InventoryItem) {
     // Check if we can attune (max 3 items)
     if (!item.is_attuned && attunedItems.length >= attunementSlots) {
-      alert(`Puoi avere al massimo ${attunementSlots} oggetti sintonizzati.`)
+      alert(`You can have a maximum of ${attunementSlots} attuned items.`)
       return
     }
 
@@ -220,10 +220,10 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-lg font-display font-semibold text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="bag" category="ui" size={20} className="text-[var(--teal)]" />
-            Inventario
+            Inventory
           </h3>
           <span className="text-sm text-[var(--ink-faded)]">
-            Peso totale: <span className="font-bold text-[var(--ink)]">{totalWeight.toFixed(1)} lb</span>
+            Total weight: <span className="font-bold text-[var(--ink)]">{totalWeight.toFixed(1)} lb</span>
           </span>
         </div>
 
@@ -232,21 +232,21 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
           className="w-full px-4 py-2 bg-[var(--teal)] hover:bg-[var(--teal-dark)] text-white rounded flex items-center justify-center gap-2 transition-colors min-h-[44px]"
         >
           <Plus size={18} />
-          <span>Aggiungi Oggetto</span>
+          <span>Add Item</span>
         </button>
       </div>
 
       {/* Add Item Form */}
       {isAdding && (
         <form onSubmit={handleAddItem} className="parchment-card p-4 space-y-3">
-          <h4 className="font-display font-bold text-[var(--ink)]">Nuovo Oggetto</h4>
+          <h4 className="font-display font-bold text-[var(--ink)]">New Item</h4>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Nome</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Name</label>
               <input
                 type="text"
-                placeholder="Nome oggetto"
+                placeholder="Item name"
                 value={newItem.item_name}
                 onChange={(e) => setNewItem({ ...newItem, item_name: e.target.value })}
                 className="w-full px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-sm text-[var(--ink)]"
@@ -255,7 +255,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
             </div>
 
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Contenitore</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Container</label>
               <select
                 value={selectedContainer}
                 onChange={(e) => setSelectedContainer(e.target.value)}
@@ -270,7 +270,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
             </div>
 
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Quantità</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Quantity</label>
               <input
                 type="number"
                 value={newItem.quantity}
@@ -281,7 +281,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
             </div>
 
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Peso (lb)</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Weight (lb)</label>
               <input
                 type="number"
                 step="0.1"
@@ -293,7 +293,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
             </div>
 
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Tipo</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Type</label>
               <select
                 value={newItem.item_type}
                 onChange={(e) => setNewItem({ ...newItem, item_type: e.target.value })}
@@ -310,7 +310,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
             </div>
 
             <div>
-              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Rarità</label>
+              <label className="text-xs text-[var(--ink-faded)] mb-1 block">Rarity</label>
               <select
                 value={newItem.rarity}
                 onChange={(e) => setNewItem({ ...newItem, rarity: e.target.value })}
@@ -327,9 +327,9 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
           </div>
 
           <div>
-            <label className="text-xs text-[var(--ink-faded)] mb-1 block">Note</label>
+            <label className="text-xs text-[var(--ink-faded)] mb-1 block">Notes</label>
             <textarea
-              placeholder="Note (opzionale)"
+              placeholder="Notes (optional)"
               value={newItem.notes}
               onChange={(e) => setNewItem({ ...newItem, notes: e.target.value })}
               className="w-full px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-sm text-[var(--ink)] resize-none"
@@ -345,7 +345,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                 onChange={(e) => setNewItem({ ...newItem, is_magical: e.target.checked })}
                 className="w-4 h-4"
               />
-              <span className="text-sm text-[var(--ink)]">Magico</span>
+              <span className="text-sm text-[var(--ink)]">Magical</span>
             </label>
 
             <label className="flex items-center gap-2 cursor-pointer">
@@ -355,7 +355,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                 onChange={(e) => setNewItem({ ...newItem, requires_attunement: e.target.checked })}
                 className="w-4 h-4"
               />
-              <span className="text-sm text-[var(--ink)]">Richiede Sintonizzazione</span>
+              <span className="text-sm text-[var(--ink)]">Requires Attunement</span>
             </label>
           </div>
 
@@ -365,14 +365,14 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
               disabled={loading || !newItem.item_name.trim()}
               className="flex-1 px-4 py-2 bg-[var(--teal)] hover:bg-[var(--teal-dark)] disabled:bg-[var(--ink-faded)] text-white rounded transition-colors min-h-[44px]"
             >
-              Aggiungi
+              Add
             </button>
             <button
               type="button"
               onClick={() => setIsAdding(false)}
               className="flex-1 px-4 py-2 bg-[var(--cream)] hover:bg-[var(--ink)]/10 text-[var(--ink)] rounded border border-[var(--border-decorative)] transition-colors min-h-[44px]"
             >
-              Annulla
+              Cancel
             </button>
           </div>
         </form>
@@ -383,7 +383,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
         <div className="parchment-card p-4">
           <h4 className="font-display font-bold text-[var(--ink)] mb-3 flex items-center gap-2">
             <Star size={18} className="text-yellow-600" />
-            Sintonizzazione ({attunedItems.length}/{attunementSlots})
+            Attunement ({attunedItems.length}/{attunementSlots})
           </h4>
 
           {/* Attuned Items */}
@@ -417,7 +417,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
           {/* Items Requiring Attunement */}
           {itemsRequiringAttunement.length > 0 && (
             <div>
-              <div className="text-xs text-[var(--ink-faded)] mb-2">Richiedono Sintonizzazione:</div>
+              <div className="text-xs text-[var(--ink-faded)] mb-2">Require Attunement:</div>
               <div className="space-y-1">
                 {itemsRequiringAttunement.map(item => (
                   <div key={item.id} className="flex items-center justify-between p-2 bg-[var(--cream-dark)] rounded">
@@ -426,7 +426,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                       onClick={() => toggleAttunement(item)}
                       className="px-3 py-1 bg-yellow-600/20 hover:bg-yellow-600/30 text-yellow-700 text-xs rounded transition-colors"
                     >
-                      Sintonizza
+                      Attune
                     </button>
                   </div>
                 ))}
@@ -491,7 +491,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
               <div className="px-4 pb-4 space-y-1">
                 {containerItems.length === 0 ? (
                   <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-                    Contenitore vuoto
+                    Empty container
                   </p>
                 ) : (
                   containerItems.map((item) => (
@@ -510,7 +510,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                             ? 'bg-[var(--teal)] border-[var(--teal)] text-white'
                             : 'bg-[var(--paper)] border-[var(--border-decorative)] text-[var(--ink-light)]'
                         }`}
-                        title={item.is_equipped ? 'Equipaggiato' : 'Non equipaggiato'}
+                        title={item.is_equipped ? 'Equipped' : 'Not equipped'}
                       >
                         {item.is_equipped ? '✓' : ''}
                       </button>
@@ -522,12 +522,12 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                             <span className="text-xs text-[var(--ink-faded)]">x{item.quantity}</span>
                           )}
                           {item.is_magical && (
-                            <span title="Magico">
+                            <span title="Magical">
                               <Sparkles size={12} className="text-purple-600" />
                             </span>
                           )}
                           {item.is_attuned && (
-                            <span title="Sintonizzato">
+                            <span title="Attuned">
                               <Star size={12} className="text-yellow-600 fill-yellow-600" />
                             </span>
                           )}
@@ -543,7 +543,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                           <button
                             onClick={() => toggleAttunement(item)}
                             className="p-1 text-yellow-600 hover:bg-yellow-600/10 rounded transition-colors"
-                            title="Sintonizza"
+                            title="Attune"
                           >
                             <Star size={14} />
                           </button>
@@ -552,7 +552,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                           <button
                             onClick={() => toggleAttunement(item)}
                             className="p-1 text-yellow-600 hover:bg-yellow-600/10 rounded transition-colors"
-                            title="Rimuovi sintonizzazione"
+                            title="Remove attunement"
                           >
                             <Star size={14} className="fill-yellow-600" />
                           </button>
@@ -560,7 +560,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
                         <button
                           onClick={() => handleDeleteItem(item.id)}
                           className="text-[var(--ink-faded)] hover:text-[var(--coral)] p-1 transition-colors"
-                          title="Rimuovi"
+                          title="Remove"
                         >
                           ×
                         </button>
@@ -578,7 +578,7 @@ export default function InventoryManager({ characterId, items, onUpdate }: Inven
         <div className="parchment-card p-8 text-center">
           <GameIcon name="bag" category="ui" size={48} className="text-[var(--ink-faded)] mx-auto mb-4" />
           <p className="text-[var(--ink-faded)] text-sm">
-            Inventario vuoto. Aggiungi il primo oggetto!
+            Empty inventory. Add your first item!
           </p>
         </div>
       )}

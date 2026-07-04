@@ -61,12 +61,12 @@ export function ResourceCard({ resource, onUpdate, disabled = false }: ResourceC
     if (resource.recharge === 'short') {
       return {
         icon: <GameIcon name="hourglass" category="ui" size={16} />,
-        label: 'breve riposo'
+        label: 'short rest'
       }
     }
     return {
       icon: <GameIcon name="rest" category="ui" size={16} />,
-      label: 'lungo riposo'
+      label: 'long rest'
     }
   }
 
@@ -123,7 +123,7 @@ export function ResourceCard({ resource, onUpdate, disabled = false }: ResourceC
                    hover:bg-[var(--teal-dark)] disabled:opacity-40 disabled:cursor-not-allowed
                    active:scale-95 transition-all focus:outline-none focus:ring-2
                    focus:ring-[var(--teal)] focus:ring-offset-2 touch-manipulation"
-          aria-label="Spendi risorsa"
+          aria-label="Spend resource"
         >
           −
         </button>
@@ -134,7 +134,7 @@ export function ResourceCard({ resource, onUpdate, disabled = false }: ResourceC
                    hover:bg-[var(--teal-dark)] disabled:opacity-40 disabled:cursor-not-allowed
                    active:scale-95 transition-all focus:outline-none focus:ring-2
                    focus:ring-[var(--teal)] focus:ring-offset-2 touch-manipulation"
-          aria-label="Recupera risorsa"
+          aria-label="Recover resource"
         >
           +
         </button>
@@ -143,7 +143,7 @@ export function ResourceCard({ resource, onUpdate, disabled = false }: ResourceC
       {/* Loading State Indicator */}
       {isUpdating && (
         <div className="text-center text-xs text-[var(--ink)]/50">
-          Aggiornamento...
+          Updating...
         </div>
       )}
     </div>

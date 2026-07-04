@@ -24,7 +24,7 @@ export default function LoginPage() {
       router.push('/')
       router.refresh()
     } else {
-      setError('Password errata')
+      setError('Incorrect password')
       setLoading(false)
     }
   }
@@ -35,7 +35,7 @@ export default function LoginPage() {
         <div className="bg-stone-900 border border-stone-800 rounded-lg p-8 shadow-xl">
           <div className="text-center mb-8">
             <h1 className="text-2xl font-bold text-amber-500 mb-2">DM Dashboard</h1>
-            <p className="text-stone-400 text-sm">Inserisci la password per accedere</p>
+            <p className="text-stone-400 text-sm">Enter the password to sign in</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -59,7 +59,7 @@ export default function LoginPage() {
               disabled={loading || !password}
               className="w-full py-3 bg-amber-600 hover:bg-amber-500 disabled:bg-stone-700 disabled:text-stone-500 text-white font-medium rounded-lg transition-colors"
             >
-              {loading ? 'Accesso...' : 'Entra'}
+              {loading ? 'Signing in...' : 'Sign In'}
             </button>
           </form>
         </div>

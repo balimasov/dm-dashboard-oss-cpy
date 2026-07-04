@@ -57,7 +57,7 @@ export function ActObjectives({ objectives, onUpdate }: ActObjectivesProps) {
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="combat" category="ui" size={20} className="text-[var(--coral)]" />
-            Obiettivi
+            Objectives
             {objectives.length > 0 && (
               <span className="text-sm font-normal text-[var(--ink-light)]">
                 ({objectives.length})
@@ -72,7 +72,7 @@ export function ActObjectives({ objectives, onUpdate }: ActObjectivesProps) {
               className="text-[var(--ink-light)] hover:text-[var(--ink)]"
             >
               <GameIcon name="quill" category="ui" size={14} className="mr-1" />
-              Modifica
+              Edit
             </Button>
           )}
         </div>
@@ -85,7 +85,7 @@ export function ActObjectives({ objectives, onUpdate }: ActObjectivesProps) {
               <Input
                 value={newObjective}
                 onChange={(e) => setNewObjective(e.target.value)}
-                placeholder="Aggiungi obiettivo..."
+                placeholder="Add objective..."
                 onKeyDown={(e) => e.key === 'Enter' && addObjective()}
               />
               <Button onClick={addObjective} disabled={!newObjective.trim()}>
@@ -135,17 +135,17 @@ export function ActObjectives({ objectives, onUpdate }: ActObjectivesProps) {
               </ul>
             ) : (
               <p className="text-[var(--ink-light)] italic text-sm">
-                Nessun obiettivo. Aggiungine uno sopra.
+                No objectives. Add one above.
               </p>
             )}
 
             {/* Save/Cancel */}
             <div className="flex gap-2 pt-2">
               <Button onClick={handleSave} disabled={saving} size="sm">
-                {saving ? 'Salvataggio...' : 'Salva'}
+                {saving ? 'Saving...' : 'Save'}
               </Button>
               <Button variant="outline" size="sm" onClick={handleCancel}>
-                Annulla
+                Cancel
               </Button>
             </div>
           </div>
@@ -160,7 +160,7 @@ export function ActObjectives({ objectives, onUpdate }: ActObjectivesProps) {
           </ul>
         ) : (
           <p className="text-[var(--ink-light)] italic">
-            Nessun obiettivo definito. Clicca "Modifica" per aggiungerne.
+            No objectives defined. Click "Edit" to add some.
           </p>
         )}
       </CardContent>

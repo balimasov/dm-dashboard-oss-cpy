@@ -54,13 +54,21 @@ function groupSpellsByLevel(spells: CharacterSpell[]): Map<number, CharacterSpel
 }
 
 const TAB_LABELS: Record<number, string> = {
-  0: 'Cantrip', 1: '1°', 2: '2°', 3: '3°',
-  4: '4°', 5: '5°', 6: '6°', 7: '7°', 8: '8°', 9: '9°',
+  0: 'Cantrip', 1: '1st', 2: '2nd', 3: '3rd',
+  4: '4th', 5: '5th', 6: '6th', 7: '7th', 8: '8th', 9: '9th',
 }
 
 // Helper: check if spell has any combat info
 function hasSpellCombatInfo(spell: any): boolean {
   return !!(spell.saving_throw || spell.attack_roll || spell.damage || spell.area_of_effect)
+}
+
+// Helper: format a number as an English ordinal (1st, 2nd, 3rd, 4th, ...)
+function ordinal(n: number): string {
+  if (n === 1) return '1st'
+  if (n === 2) return '2nd'
+  if (n === 3) return '3rd'
+  return `${n}th`
 }
 
 export default function SpellManager({
@@ -137,7 +145,7 @@ export default function SpellManager({
 
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error || 'Errore durante l\'aggiunta')
+        throw new Error(data.error || 'Error while adding')
       }
 
       onUpdate()
@@ -156,13 +164,13 @@ export default function SpellManager({
 
       if (!res.ok) {
         const data = await res.json()
-        throw new Error(data.error || 'Errore durante la rimozione')
+        throw new Error(data.error || 'Error while removing')
       }
 
       onUpdate()
     } catch (error) {
       console.error('Failed to remove spell:', error)
-      alert('Errore durante la rimozione dell\'incantesimo')
+      alert('Error while removing the spell')
     } finally {
       setLoading(false)
       setConfirmDelete(null)
@@ -175,10 +183,10 @@ export default function SpellManager({
       <div className="parchment-card p-4">
         <div className="flex items-center gap-2 mb-3">
           <GameIcon name="book" category="ui" size={20} className="text-[var(--ink-faded)]" />
-          <h3 className="text-lg font-display font-semibold text-[var(--ink)]">Incantesimi</h3>
+          <h3 className="text-lg font-display font-semibold text-[var(--ink)]">Spells</h3>
         </div>
         <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-          La classe {characterClass} non lancia incantesimi
+          The {characterClass} class doesn&apos;t cast spells
         </p>
       </div>
     )
@@ -190,7 +198,7 @@ export default function SpellManager({
       <div className="flex items-center justify-between mb-3">
         <h3 className="text-lg font-display font-bold leading-tight text-[var(--ink)] flex items-center gap-2">
           <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-          Incantesimi
+          Spells
         </h3>
         <div className="flex items-center gap-2">
           {/* Spell count badge */}
@@ -219,7 +227,7 @@ export default function SpellManager({
               className="text-xs bg-purple-500 text-white px-2 py-1 rounded font-medium hover:bg-purple-600 transition-colors flex items-center gap-2"
             >
               <GameIcon name="plus" category="ui" size={12} />
-              Aggiungi
+              Add
             </button>
           )}
         </div>
@@ -228,20 +236,20 @@ export default function SpellManager({
       {/* Prepared count for prepared casters */}
       {summary.type === 'prepared' && summary.maxPrepared && (
         <div className="text-xs text-[var(--ink-light)] mb-3">
-          {preparedCount}/{summary.maxPrepared} preparati
+          {preparedCount}/{summary.maxPrepared} prepared
         </div>
       )}
 
       {spells.length === 0 ? (
         <div className="text-center py-8">
           <GameIcon name="book" category="ui" size={32} className="mx-auto mb-4 text-[var(--ink-faded)] opacity-50" />
-          <p className="text-sm text-[var(--ink-faded)] mb-4">Nessun incantesimo conosciuto</p>
+          <p className="text-sm text-[var(--ink-faded)] mb-4">No spells known</p>
           {summary.canAddSpells && !readOnly && (
             <button
               onClick={() => setShowSpellPicker(true)}
               className="text-sm bg-purple-500 text-white px-4 py-2 rounded-lg hover:bg-purple-600 transition-colors"
             >
-              Aggiungi il tuo primo incantesimo
+              Add your first spell
             </button>
           )}
         </div>
@@ -293,7 +301,7 @@ export default function SpellManager({
                       onClick={() => setConfirmDelete(spell)}
                       disabled={loading}
                       className="w-5 h-5 rounded bg-red-100 border border-red-200 text-red-500 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-200"
-                      title="Rimuovi incantesimo"
+                      title="Remove spell"
                     >
                       ×
                     </button>
@@ -309,7 +317,7 @@ export default function SpellManager({
                           ? 'bg-purple-500 border-purple-500 text-white'
                           : 'bg-[var(--paper)] border-[var(--border-decorative)] text-[var(--ink-light)] hover:border-purple-400'
                       }`}
-                      title={spell.is_prepared ? 'Preparato' : 'Non preparato'}
+                      title={spell.is_prepared ? 'Prepared' : 'Not prepared'}
                     >
                       {spell.is_prepared ? '✓' : ''}
                     </button>
@@ -317,7 +325,7 @@ export default function SpellManager({
 
                   {/* Cantrip indicator */}
                   {activeTab === 0 && (
-                    <div className="w-5 h-5 rounded bg-[var(--teal)] flex items-center justify-center text-xs text-white" title="Cantrip - sempre disponibile">
+                    <div className="w-5 h-5 rounded bg-[var(--teal)] flex items-center justify-center text-xs text-white" title="Cantrip - always available">
                       ∞
                     </div>
                   )}
@@ -358,24 +366,24 @@ export default function SpellManager({
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50" onClick={() => setConfirmDelete(null)}>
           <div className="parchment-card max-w-sm w-full p-4" onClick={(e) => e.stopPropagation()}>
             <h4 className="text-lg font-display font-semibold text-[var(--ink)] mb-2">
-              Rimuovere incantesimo?
+              Remove spell?
             </h4>
             <p className="text-sm text-[var(--ink-light)] mb-4">
-              Vuoi rimuovere <strong>{confirmDelete.spell_name}</strong> dalla tua lista di incantesimi?
+              Do you want to remove <strong>{confirmDelete.spell_name}</strong> from your spell list?
             </p>
             <div className="flex gap-2 justify-end">
               <button
                 onClick={() => setConfirmDelete(null)}
                 className="px-4 py-2 text-sm rounded-lg bg-[var(--cream-dark)] text-[var(--ink)] hover:bg-[var(--cream)]"
               >
-                Annulla
+                Cancel
               </button>
               <button
                 onClick={() => handleRemoveSpell(confirmDelete)}
                 disabled={loading}
                 className="px-4 py-2 text-sm rounded-lg bg-red-500 text-white hover:bg-red-600 disabled:opacity-50"
               >
-                {loading ? '...' : 'Rimuovi'}
+                {loading ? '...' : 'Remove'}
               </button>
             </div>
           </div>
@@ -398,7 +406,7 @@ export default function SpellManager({
                   {viewingSpell.requires_concentration && (
                     <div className="flex items-center gap-1 bg-amber-100 border border-amber-400 text-amber-700 px-2 py-0.5 rounded-full text-xs font-bold">
                       <Zap size={12} />
-                      <span>CONCENTRAZIONE</span>
+                      <span>CONCENTRATION</span>
                     </div>
                   )}
                 </div>
@@ -406,7 +414,7 @@ export default function SpellManager({
                   <p className="text-sm text-[var(--ink-light)]">
                     {viewingSpell.level_int === 0
                       ? `${viewingSpell.school} cantrip`
-                      : `${viewingSpell.level_int}° livello ${viewingSpell.school?.toLowerCase()}`}
+                      : `${ordinal(viewingSpell.level_int ?? 0)}-level ${viewingSpell.school?.toLowerCase()}`}
                   </p>
                   {/* School Color Indicator */}
                   {viewingSpell.school && (
@@ -427,11 +435,11 @@ export default function SpellManager({
             </div>
             <div className="p-4 space-y-3 text-sm">
               <div className="grid grid-cols-2 gap-2 text-[var(--ink-light)]">
-                <div><span className="text-[var(--ink-faded)]">Tempo:</span> <span className="text-[var(--ink)]">{viewingSpell.casting_time}</span></div>
-                <div><span className="text-[var(--ink-faded)]">Gittata:</span> <span className="text-[var(--ink)]">{viewingSpell.range}</span></div>
-                <div><span className="text-[var(--ink-faded)]">Componenti:</span> <span className="text-[var(--ink)]">{viewingSpell.components}</span></div>
+                <div><span className="text-[var(--ink-faded)]">Time:</span> <span className="text-[var(--ink)]">{viewingSpell.casting_time}</span></div>
+                <div><span className="text-[var(--ink-faded)]">Range:</span> <span className="text-[var(--ink)]">{viewingSpell.range}</span></div>
+                <div><span className="text-[var(--ink-faded)]">Components:</span> <span className="text-[var(--ink)]">{viewingSpell.components}</span></div>
                 <div>
-                  <span className="text-[var(--ink-faded)]">Durata:</span>{' '}
+                  <span className="text-[var(--ink-faded)]">Duration:</span>{' '}
                   <span className="text-[var(--ink)]">{viewingSpell.duration}</span>
                 </div>
               </div>
@@ -441,37 +449,37 @@ export default function SpellManager({
                 <div className="border-t border-[var(--border-decorative)] pt-3">
                   <div className="text-sm font-medium text-[var(--ink)] mb-2 flex items-center gap-1">
                     <GameIcon name="crossed-swords" category="ui" size={14} className="text-purple-500" />
-                    Meccaniche di Combattimento
+                    Combat Mechanics
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
 
-                    {/* Tiro Salvezza */}
+                    {/* Saving Throw */}
                     {viewingSpell.saving_throw && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="shield" category="ui" size={14} className="text-orange-500" />
-                        <span className="text-[var(--ink-faded)]">Tiro salvezza:</span>
+                        <span className="text-[var(--ink-faded)]">Saving throw:</span>
                         <span className="text-[var(--ink)] font-medium">{viewingSpell.saving_throw}</span>
                       </div>
                     )}
 
-                    {/* Tiro per Colpire */}
+                    {/* Attack Roll */}
                     {viewingSpell.attack_roll && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="crossed-swords" category="ui" size={14} className="text-red-500" />
-                        <span className="text-[var(--ink)]">Richiede tiro per colpire</span>
+                        <span className="text-[var(--ink)]">Requires attack roll</span>
                       </div>
                     )}
 
-                    {/* Danno */}
+                    {/* Damage */}
                     {viewingSpell.damage && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="lightning" category="ui" size={14} className="text-purple-500" />
-                        <span className="text-[var(--ink-faded)]">Danno:</span>
+                        <span className="text-[var(--ink-faded)]">Damage:</span>
                         <span className="text-[var(--ink)] font-medium">{viewingSpell.damage}</span>
                       </div>
                     )}
 
-                    {/* Area d'Effetto */}
+                    {/* Area of Effect */}
                     {viewingSpell.area_of_effect && (
                       <div className="flex items-center gap-2">
                         <GameIcon name="hexagon" category="ui" size={14} className="text-blue-500" />
@@ -489,7 +497,7 @@ export default function SpellManager({
               </div>
               {viewingSpell.higher_level && (
                 <div className="border-t border-[var(--border-decorative)] pt-3">
-                  <div className="text-sm font-semibold text-[var(--health-mid)] mb-2">A livelli superiori:</div>
+                  <div className="text-sm font-semibold text-[var(--health-mid)] mb-2">At higher levels:</div>
                   <div className="text-sm leading-relaxed text-[var(--ink-light)]">{viewingSpell.higher_level}</div>
                 </div>
               )}

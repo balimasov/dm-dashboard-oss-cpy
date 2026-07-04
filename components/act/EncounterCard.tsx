@@ -110,32 +110,32 @@ export function EncounterCard({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <GameIcon name="dragon" category="ui" size={20} />
-              Modifica Incontro
+              Edit Encounter
             </DialogTitle>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Nome *</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Name *</label>
               <Input
                 value={editData.name}
                 onChange={(e) => setEditData(prev => ({ ...prev, name: e.target.value }))}
-                placeholder="Nome dell'incontro"
+                placeholder="Encounter name"
                 autoFocus
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-[var(--ink-light)] mb-1 block">Luogo</label>
+                <label className="text-sm text-[var(--ink-light)] mb-1 block">Location</label>
                 <Input
                   value={editData.location}
                   onChange={(e) => setEditData(prev => ({ ...prev, location: e.target.value }))}
-                  placeholder="Dove avviene l'incontro"
+                  placeholder="Where the encounter takes place"
                 />
               </div>
               <div>
-                <label className="text-sm text-[var(--ink-light)] mb-1 block">Difficoltà</label>
+                <label className="text-sm text-[var(--ink-light)] mb-1 block">Difficulty</label>
                 <Select
                   value={editData.difficulty}
                   onValueChange={(value) => setEditData(prev => ({ ...prev, difficulty: value }))}
@@ -155,21 +155,21 @@ export function EncounterCard({
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Descrizione</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Description</label>
               <Textarea
                 value={editData.description}
                 onChange={(e) => setEditData(prev => ({ ...prev, description: e.target.value }))}
-                placeholder="Descrizione dell'incontro..."
+                placeholder="Encounter description..."
                 rows={4}
               />
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Note DM</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">DM Notes</label>
               <Textarea
                 value={editData.notes}
                 onChange={(e) => setEditData(prev => ({ ...prev, notes: e.target.value }))}
-                placeholder="Note per il DM..."
+                placeholder="Notes for the DM..."
                 rows={3}
               />
             </div>
@@ -177,10 +177,10 @@ export function EncounterCard({
 
           <DialogFooter>
             <Button variant="outline" onClick={handleCancel}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving || !editData.name.trim()}>
-              {saving ? 'Salvataggio...' : 'Salva'}
+              {saving ? 'Saving...' : 'Save'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -229,7 +229,7 @@ export function EncounterCard({
             {encounter.location && (
               <div className="flex items-center gap-2 text-sm">
                 <GameIcon name="scroll" category="ui" size={14} className="text-[var(--ink-light)]" />
-                <span className="text-[var(--ink-light)]">Luogo:</span>
+                <span className="text-[var(--ink-light)]">Location:</span>
                 <span className="text-[var(--ink)]">{encounter.location}</span>
               </div>
             )}
@@ -239,7 +239,7 @@ export function EncounterCard({
               <div className="flex items-start gap-2 text-sm">
                 <GameIcon name="skull" category="ui" size={14} className="text-[var(--ink-light)] mt-0.5" />
                 <div>
-                  <span className="text-[var(--ink-light)]">Mostri: </span>
+                  <span className="text-[var(--ink-light)]">Monsters: </span>
                   <span className="text-[var(--ink)]">
                     {encounterMonsters.map(m => m.name).join(', ')}
                   </span>
@@ -257,7 +257,7 @@ export function EncounterCard({
             {/* DM Notes */}
             {encounter.notes && (
               <div className="bg-[var(--parchment)] p-2 rounded text-sm">
-                <span className="text-[var(--ink-light)] font-medium">Note DM: </span>
+                <span className="text-[var(--ink-light)] font-medium">DM Notes: </span>
                 <span className="text-[var(--ink)]">{encounter.notes}</span>
               </div>
             )}
@@ -290,7 +290,7 @@ export function EncounterCard({
                 }}
               >
                 <GameIcon name="quill" category="ui" size={12} className="mr-1" />
-                Modifica
+                Edit
               </Button>
               <Button
                 variant="outline"
@@ -301,7 +301,7 @@ export function EncounterCard({
                 }}
                 className="text-red-500 hover:text-red-600 hover:border-red-300"
               >
-                Elimina
+                Delete
               </Button>
             </div>
           </div>
@@ -312,17 +312,17 @@ export function EncounterCard({
       <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Eliminare questo incontro?</DialogTitle>
+            <DialogTitle>Delete this encounter?</DialogTitle>
             <DialogDescription>
-              Stai per eliminare "{encounter.name}". Questa azione non può essere annullata.
+              You are about to delete "{encounter.name}". This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmDelete(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleDelete}>
-              Elimina
+              Delete
             </Button>
           </DialogFooter>
         </DialogContent>

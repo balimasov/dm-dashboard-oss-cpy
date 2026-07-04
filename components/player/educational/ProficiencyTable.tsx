@@ -35,13 +35,13 @@ export default function ProficiencyTable({ currentLevel, currentBonus }: Profici
   return (
     <div className="proficiency-table p-3 min-w-[200px]">
       <div className="font-semibold text-sm mb-3 text-[var(--cream)]">
-        Bonus di Competenza per Livello
+        Proficiency Bonus by Level
       </div>
 
       <table className="w-full text-xs">
         <thead>
           <tr className="border-b border-[var(--cream)]/30">
-            <th className="text-left py-2 text-[var(--cream)]/80 font-medium">Livello</th>
+            <th className="text-left py-2 text-[var(--cream)]/80 font-medium">Level</th>
             <th className="text-right py-2 text-[var(--cream)]/80 font-medium">Bonus</th>
           </tr>
         </thead>
@@ -60,7 +60,7 @@ export default function ProficiencyTable({ currentLevel, currentBonus }: Profici
                 <td className="py-2 text-[var(--cream)]">
                   {range.levels}
                   {isCurrent && (
-                    <span className="ml-2 text-[var(--teal-light)] text-xs">← Sei qui</span>
+                    <span className="ml-2 text-[var(--teal-light)] text-xs">← You are here</span>
                   )}
                 </td>
                 <td className="text-right font-mono font-bold text-[var(--cream)]">
@@ -73,19 +73,19 @@ export default function ProficiencyTable({ currentLevel, currentBonus }: Profici
       </table>
 
       <div className="mt-3 pt-3 border-t border-[var(--cream)]/30 text-xs text-[var(--cream)]/80 italic space-y-1">
-        <p>Il bonus si aggiunge ogni volta che fai qualcosa in cui sei competente.</p>
+        <p>The bonus is added whenever you do something you&apos;re proficient in.</p>
         <p className="font-semibold text-[var(--teal-light)]">
-          Il tuo bonus attuale: +{currentBonus}
+          Your current bonus: +{currentBonus}
         </p>
       </div>
 
       <div className="mt-3 pt-3 border-t border-[var(--cream)]/30 text-xs text-[var(--cream)]/80">
-        <div className="font-semibold mb-1 text-[var(--cream)]">Esempi di utilizzo:</div>
+        <div className="font-semibold mb-1 text-[var(--cream)]">Usage examples:</div>
         <ul className="list-disc list-inside space-y-0.5">
-          <li>Attacchi con armi competenti</li>
-          <li>Prove di abilità competenti</li>
-          <li>Tiri salvezza competenti</li>
-          <li>CD degli incantesimi</li>
+          <li>Attacks with proficient weapons</li>
+          <li>Proficient ability checks</li>
+          <li>Proficient saving throws</li>
+          <li>Spell save DCs</li>
         </ul>
       </div>
     </div>

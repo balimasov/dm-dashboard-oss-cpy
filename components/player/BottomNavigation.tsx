@@ -11,9 +11,9 @@ interface NavItem {
 }
 
 const navItems: NavItem[] = [
-  { id: 'character', icon: 'masks', label: 'Personaggio' },
-  { id: 'actions', icon: 'skull', label: 'Azioni' },
-  { id: 'campaign', icon: 'scroll', label: 'Campagna' },
+  { id: 'character', icon: 'masks', label: 'Character' },
+  { id: 'actions', icon: 'skull', label: 'Actions' },
+  { id: 'campaign', icon: 'scroll', label: 'Campaign' },
   { id: 'info', icon: 'd20', label: 'Info' },
 ]
 
@@ -35,7 +35,7 @@ export default function BottomNavigation({
       <nav
         className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
         role="navigation"
-        aria-label="Navigazione principale"
+        aria-label="Main navigation"
       >
         {/* Parchment-style background with decorative top border */}
         <div className="relative">

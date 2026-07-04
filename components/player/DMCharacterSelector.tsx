@@ -45,7 +45,7 @@ export default function DMCharacterSelector() {
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <GameIcon name="d20" category="ui" size={40} className="text-[var(--teal)] animate-pulse" />
-          <span className="text-[var(--ink-light)]">Caricamento personaggi...</span>
+          <span className="text-[var(--ink-light)]">Loading characters...</span>
         </div>
       </div>
     )
@@ -60,14 +60,14 @@ export default function DMCharacterSelector() {
             <GameIcon name="crown" category="ui" size={32} className="text-[var(--teal)]" />
             <div>
               <h1 className="text-2xl font-display font-bold text-[var(--ink)]">DM Dashboard</h1>
-              <p className="text-sm text-[var(--ink-light)]">Seleziona un personaggio da visualizzare</p>
+              <p className="text-sm text-[var(--ink-light)]">Select a character to view</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
             className="text-[var(--ink-light)] hover:text-[var(--coral)] text-sm transition-colors min-h-[44px] px-3"
           >
-            Esci
+            Log out
           </button>
         </div>
       </header>
@@ -77,7 +77,7 @@ export default function DMCharacterSelector() {
         {characters.length === 0 ? (
           <div className="text-center py-12">
             <GameIcon name="masks" category="ui" size={48} className="text-[var(--ink-faded)] mx-auto mb-3" />
-            <p className="text-[var(--ink-light)]">Nessun personaggio trovato</p>
+            <p className="text-[var(--ink-light)]">No characters found</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">

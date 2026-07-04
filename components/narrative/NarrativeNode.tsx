@@ -146,15 +146,15 @@ export function NarrativeNode({
         <div className="flex items-center gap-1 p-2 border-t border-[var(--ink-faded)]/10">
           <Button variant="ghost" size="sm" onClick={onEdit} className="h-7 px-2 text-xs">
             <GameIcon name="quill" category="ui" size={12} className="mr-1" />
-            Modifica
+            Edit
           </Button>
           <Button variant="ghost" size="sm" onClick={onAddChild} className="h-7 px-2 text-xs">
             <GameIcon name="plus" category="ui" size={12} className="mr-1" />
-            Aggiungi
+            Add
           </Button>
           {isLiveMode && !isCurrent && (
             <Button variant="ghost" size="sm" onClick={onSetCurrent} className="h-7 px-2 text-xs text-[var(--coral)]">
-              Vai qui
+              Go here
             </Button>
           )}
           {!isRoot && (
@@ -173,7 +173,7 @@ export function NarrativeNode({
       {/* Outgoing edges (paths) - shown only in live mode when current */}
       {isLiveMode && isCurrent && outgoingEdges.length > 0 && (
         <div className="mt-2 ml-6 space-y-1">
-          <p className="text-xs text-[var(--ink-light)] font-medium mb-1">Scegli il percorso:</p>
+          <p className="text-xs text-[var(--ink-light)] font-medium mb-1">Choose the path:</p>
           {outgoingEdges.map(edge => (
             <Button
               key={edge.id}
@@ -186,7 +186,7 @@ export function NarrativeNode({
               )}
             >
               <span className="mr-2">→</span>
-              {edge.label || 'Prosegui'}
+              {edge.label || 'Continue'}
               {edge.was_taken && (
                 <GameIcon name="check" category="ui" size={12} className="ml-auto text-green-600" />
               )}

@@ -66,7 +66,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
         <NotesSearch
           value={searchQuery}
           onChange={setSearchQuery}
-          placeholder="Cerca note..."
+          placeholder="Search notes..."
         />
       </div>
 
@@ -82,7 +82,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
                 : 'bg-[var(--paper)] text-[var(--ink-light)] hover:text-[var(--ink)]'
             )}
           >
-            Tutti
+            All
           </button>
           {NOTE_TYPES.map(type => {
             const count = notesByType[type.value]?.length || 0
@@ -132,7 +132,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
               )}
             >
               <GameIcon name="book" category="ui" size={12} />
-              In questo atto
+              In this act
               <span className={cn(
                 'px-1.5 rounded-full text-[10px]',
                 activeTab === 'linked' ? 'bg-[var(--teal)]/10 text-[var(--teal)]' : 'bg-[var(--border)]'
@@ -150,7 +150,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
               )}
             >
               <Link2 size={12} />
-              Collega note
+              Link notes
               <span className={cn(
                 'px-1.5 rounded-full text-[10px]',
                 activeTab === 'all' ? 'bg-[var(--coral)]/10 text-[var(--coral)]' : 'bg-[var(--border)]'
@@ -169,7 +169,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
           <div className="space-y-1">
             {filteredAllNotes.length === 0 ? (
               <div className="text-center py-8 text-[var(--ink-light)] text-sm">
-                {searchQuery.trim() ? 'Nessuna nota trovata' : 'Tutte le note sono già collegate'}
+                {searchQuery.trim() ? 'No notes found' : 'All notes are already linked'}
               </div>
             ) : (
               filteredAllNotes.map(note => (
@@ -180,7 +180,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
                   <button
                     onClick={() => linkNote?.(note.id)}
                     className="p-1.5 rounded-md bg-[var(--teal)]/10 text-[var(--teal)] hover:bg-[var(--teal)]/20 transition-colors"
-                    title="Collega a questo atto"
+                    title="Link to this act"
                   >
                     <Plus size={14} />
                   </button>
@@ -201,7 +201,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
                       <div className="flex gap-1 mt-0.5">
                         {note.acts.map(a => (
                           <span key={a} className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--border)] text-[var(--ink-light)]">
-                            Atto {a}
+                            Act {a}
                           </span>
                         ))}
                       </div>
@@ -216,7 +216,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
           <div className="space-y-1">
             {filteredNotes.length === 0 ? (
               <div className="text-center py-8 text-[var(--ink-light)] text-sm">
-                Nessuna nota trovata
+                No notes found
               </div>
             ) : (
               filteredNotes.map(note => (
@@ -309,7 +309,7 @@ export function NotesSidebar({ onCreateNote }: NotesSidebarProps) {
             className="w-full gap-2"
           >
             <Plus size={16} />
-            Nuova Nota
+            New Note
           </Button>
         </div>
       )}

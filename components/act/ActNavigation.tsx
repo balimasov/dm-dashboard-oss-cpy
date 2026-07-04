@@ -26,7 +26,7 @@ export function ActNavigation({ campaignId, currentAct, allActs }: ActNavigation
           <Button variant="outline" className="flex items-center gap-2">
             <span>←</span>
             <div className="text-left">
-              <div className="text-xs text-[var(--ink-light)]">Atto {prevAct.act_number}</div>
+              <div className="text-xs text-[var(--ink-light)]">Act {prevAct.act_number}</div>
               <div className="text-sm truncate max-w-[150px]">{prevAct.title}</div>
             </div>
           </Button>
@@ -38,7 +38,7 @@ export function ActNavigation({ campaignId, currentAct, allActs }: ActNavigation
       {/* Back to Campaign */}
       <Link href={`/campaigns/${campaignId}`}>
         <Button variant="ghost" className="text-[var(--ink-light)]">
-          Torna alla Campagna
+          Back to Campaign
         </Button>
       </Link>
 
@@ -47,7 +47,7 @@ export function ActNavigation({ campaignId, currentAct, allActs }: ActNavigation
         <Link href={`/campaigns/${campaignId}/acts/${nextAct.id}`}>
           <Button variant="outline" className="flex items-center gap-2">
             <div className="text-right">
-              <div className="text-xs text-[var(--ink-light)]">Atto {nextAct.act_number}</div>
+              <div className="text-xs text-[var(--ink-light)]">Act {nextAct.act_number}</div>
               <div className="text-sm truncate max-w-[150px]">{nextAct.title}</div>
             </div>
             <span>→</span>

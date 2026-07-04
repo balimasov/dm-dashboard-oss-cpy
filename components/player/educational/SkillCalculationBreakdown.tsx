@@ -45,35 +45,35 @@ export default function SkillCalculationBreakdown({
       {/* Header */}
       <div className="mb-3">
         <div className="text-sm font-semibold text-[var(--cream)] mb-1">
-          Come si calcola {skill.name}?
+          How is {skill.name} calculated?
         </div>
         <div className="text-xs text-[var(--cream)]/80">
-          Questa abilità usa <span className="text-[var(--teal-light)] font-semibold">{abilityColor.name}</span>
+          This skill uses <span className="text-[var(--teal-light)] font-semibold">{abilityColor.name}</span>
         </div>
       </div>
 
-      {/* Formula generale */}
+      {/* General formula */}
       <div className="formula mb-3 p-2 bg-white/10 rounded text-xs font-mono text-[var(--cream)]">
         <div className="flex items-center gap-1 flex-wrap">
           <span>d20 +</span>
           <span className="bg-[var(--teal)]/30 text-[var(--teal-light)] px-1.5 py-0.5 rounded font-bold border border-[var(--teal-light)]/30">
             {abilityColor.name}
           </span>
-          <span>+ Competenza</span>
-          <span className="text-[var(--cream)]/60 italic">(se competente)</span>
+          <span>+ Proficiency</span>
+          <span className="text-[var(--cream)]/60 italic">(if proficient)</span>
         </div>
       </div>
 
-      {/* Breakdown con valori reali */}
+      {/* Breakdown with real values */}
       <div className="breakdown space-y-2 text-xs">
         <div className="text-xs font-semibold text-[var(--cream)]/80 mb-2">
-          Con il tuo personaggio:
+          With your character:
         </div>
 
         {/* Ability modifier */}
         <div className="flex justify-between items-center">
           <span className="text-[var(--teal-light)]">
-            Modificatore {abilityColor.name} ({abilityScore})
+            {abilityColor.name} Modifier ({abilityScore})
           </span>
           <span className="font-bold font-mono text-[var(--cream)]">
             {abilityMod >= 0 ? '+' : ''}
@@ -85,7 +85,7 @@ export default function SkillCalculationBreakdown({
         {proficiencyLevel !== 'none' && (
           <div className="flex justify-between items-center">
             <span className="text-purple-300">
-              {proficiencyLevel === 'proficient' ? 'Competenza' : 'Expertise (×2)'}
+              {proficiencyLevel === 'proficient' ? 'Proficiency' : 'Expertise (×2)'}
             </span>
             <span className="font-bold font-mono text-[var(--cream)]">
               +{proficiencyContribution}
@@ -96,13 +96,13 @@ export default function SkillCalculationBreakdown({
         {/* No proficiency message */}
         {proficiencyLevel === 'none' && (
           <div className="text-xs text-[var(--cream)]/60 italic">
-            Non sei competente in questa abilità
+            You are not proficient in this skill
           </div>
         )}
 
         {/* Total */}
         <div className="border-t border-[var(--cream)]/30 pt-2 mt-2 flex justify-between items-center font-bold">
-          <span className="text-[var(--cream)]">TOTALE</span>
+          <span className="text-[var(--cream)]">TOTAL</span>
           <span className="text-[var(--teal-light)] font-mono text-base">
             {total >= 0 ? '+' : ''}
             {total}
@@ -112,16 +112,16 @@ export default function SkillCalculationBreakdown({
 
       {/* Usage example */}
       <div className="mt-3 pt-3 border-t border-[var(--cream)]/30 text-xs text-[var(--cream)]/80">
-        <div className="font-semibold mb-1 text-[var(--cream)]">Come si usa:</div>
+        <div className="font-semibold mb-1 text-[var(--cream)]">How to use it:</div>
         <div className="bg-white/10 p-2 rounded font-mono text-xs text-[var(--cream)]">
-          Tira 1d20, aggiungi{' '}
+          Roll 1d20, add{' '}
           <span className="text-[var(--teal-light)] font-bold">
             {total >= 0 ? '+' : ''}
             {total}
           </span>
         </div>
         <div className="mt-1 text-xs italic">
-          Esempio: tiri 15 sul dado → 15 + ({total}) = {15 + total} totale
+          Example: you roll 15 on the die → 15 + ({total}) = {15 + total} total
         </div>
       </div>
 
@@ -131,8 +131,8 @@ export default function SkillCalculationBreakdown({
           <div className="flex items-start gap-2">
             <div className="text-purple-300 font-bold">●</div>
             <div>
-              <span className="font-semibold text-purple-300">Expertise:</span> Aggiungi il bonus di
-              competenza due volte (privilegi di Ladro o Bardo)
+              <span className="font-semibold text-purple-300">Expertise:</span> Add the proficiency
+              bonus twice (Rogue or Bard feature)
             </div>
           </div>
         </div>

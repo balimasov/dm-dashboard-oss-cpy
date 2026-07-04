@@ -34,7 +34,7 @@ export function ActDescription({ description, onUpdate }: ActDescriptionProps) {
         <div className="flex items-center justify-between">
           <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-            Descrizione
+            Description
           </CardTitle>
           {!isEditing && (
             <Button
@@ -44,7 +44,7 @@ export function ActDescription({ description, onUpdate }: ActDescriptionProps) {
               className="text-[var(--ink-light)] hover:text-[var(--ink)]"
             >
               <GameIcon name="quill" category="ui" size={14} className="mr-1" />
-              Modifica
+              Edit
             </Button>
           )}
         </div>
@@ -55,17 +55,17 @@ export function ActDescription({ description, onUpdate }: ActDescriptionProps) {
             <Textarea
               value={editValue}
               onChange={(e) => setEditValue(e.target.value)}
-              placeholder="Descrivi questo atto della campagna..."
+              placeholder="Describe this act of the campaign..."
               rows={6}
               className="resize-none"
               autoFocus
             />
             <div className="flex gap-2">
               <Button onClick={handleSave} disabled={saving} size="sm">
-                {saving ? 'Salvataggio...' : 'Salva'}
+                {saving ? 'Saving...' : 'Save'}
               </Button>
               <Button variant="outline" size="sm" onClick={handleCancel}>
-                Annulla
+                Cancel
               </Button>
             </div>
           </div>
@@ -75,7 +75,7 @@ export function ActDescription({ description, onUpdate }: ActDescriptionProps) {
           </p>
         ) : (
           <p className="text-[var(--ink-light)] italic">
-            Nessuna descrizione. Clicca "Modifica" per aggiungerne una.
+            No description. Click "Edit" to add one.
           </p>
         )}
       </CardContent>

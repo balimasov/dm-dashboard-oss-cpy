@@ -234,26 +234,26 @@ export default function CampaignPage() {
 
   // Encounter difficulties
   const DIFFICULTIES = [
-    { value: 'easy', label: 'Facile', color: 'text-green-600' },
-    { value: 'medium', label: 'Medio', color: 'text-yellow-600' },
-    { value: 'hard', label: 'Difficile', color: 'text-orange-600' },
-    { value: 'deadly', label: 'Mortale', color: 'text-red-600' },
+    { value: 'easy', label: 'Easy', color: 'text-green-600' },
+    { value: 'medium', label: 'Medium', color: 'text-yellow-600' },
+    { value: 'hard', label: 'Hard', color: 'text-orange-600' },
+    { value: 'deadly', label: 'Deadly', color: 'text-red-600' },
   ]
 
   // Encounter statuses
   const STATUSES = [
-    { value: 'planned', label: 'Pianificato', color: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
-    { value: 'active', label: 'In Corso', color: 'bg-[var(--coral)]/10 text-[var(--coral)]' },
-    { value: 'completed', label: 'Completato', color: 'bg-green-100 text-green-700' },
+    { value: 'planned', label: 'Planned', color: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
+    { value: 'active', label: 'In Progress', color: 'bg-[var(--coral)]/10 text-[var(--coral)]' },
+    { value: 'completed', label: 'Completed', color: 'bg-green-100 text-green-700' },
   ]
 
   // Note types for D&D
   const NOTE_TYPES = [
-    { value: 'general', label: 'Generale', icon: 'book' },
-    { value: 'npc', label: 'PNG', icon: 'masks' },
-    { value: 'location', label: 'Luogo', icon: 'scroll' },
+    { value: 'general', label: 'General', icon: 'book' },
+    { value: 'npc', label: 'NPC', icon: 'masks' },
+    { value: 'location', label: 'Location', icon: 'scroll' },
     { value: 'quest', label: 'Quest', icon: 'combat' },
-    { value: 'secret', label: 'Segreto', icon: 'skull' },
+    { value: 'secret', label: 'Secret', icon: 'skull' },
     { value: 'lore', label: 'Lore', icon: 'dragon' },
   ]
 
@@ -517,7 +517,7 @@ export default function CampaignPage() {
   }
 
   async function deleteAct(actId: string) {
-    if (!confirm('Eliminare questo atto? Le note e gli incontri associati non verranno eliminati.')) return
+    if (!confirm('Delete this act? Associated notes and encounters will not be deleted.')) return
 
     const { error } = await supabase
       .from('dnd_acts')
@@ -870,7 +870,7 @@ export default function CampaignPage() {
 
     // Special abilities
     if (monster.special_abilities?.length > 0) {
-      abilities += '**Abilità Speciali**\n'
+      abilities += '**Special Abilities**\n'
       monster.special_abilities.forEach((a: any) => {
         abilities += `• ${a.name}: ${a.desc}\n`
       })
@@ -879,7 +879,7 @@ export default function CampaignPage() {
 
     // Actions
     if (monster.actions?.length > 0) {
-      abilities += '**Azioni**\n'
+      abilities += '**Actions**\n'
       monster.actions.forEach((a: any) => {
         abilities += `• ${a.name}: ${a.desc}\n`
       })
@@ -1002,8 +1002,8 @@ export default function CampaignPage() {
 
   // Format spell level for display
   function formatSpellLevel(level: number | null): string {
-    if (level === null || level === 0) return 'Trucchetto'
-    return `${level}° livello`
+    if (level === null || level === 0) return 'Cantrip'
+    return `Level ${level}`
   }
 
   // Load all races from Open5e
@@ -1099,10 +1099,10 @@ export default function CampaignPage() {
     setSelectedCharacter(character)
     setViewingCharacterDetails(true)
 
-    // Carica incantesimi del personaggio
+    // Load character spells
     fetchCharacterSpells(character.id)
 
-    // Carica dati razza da Open5e (se disponibile)
+    // Load race data from Open5e (if available)
     if (character.race) {
       const raceData = races.find(r =>
         r.slug === character.race?.toLowerCase().replace(/\s+/g, '-') ||
@@ -1113,7 +1113,7 @@ export default function CampaignPage() {
       setCharacterRaceData(null)
     }
 
-    // Carica dati classe da Open5e
+    // Load class data from Open5e
     if (character.class) {
       const classData = classes.find(c => c.slug === character.class?.toLowerCase())
       setCharacterClassData(classData || null)
@@ -1162,7 +1162,7 @@ export default function CampaignPage() {
       .eq('id', editedCharacter.id)
 
     if (!error) {
-      // Aggiorna lo stato locale
+      // Update local state
       setCharacters(characters.map(c =>
         c.id === editedCharacter.id ? editedCharacter : c
       ))
@@ -1249,13 +1249,13 @@ export default function CampaignPage() {
     // Reset racial ASI choices when race changes
     setRacialASIChoices([])
 
-    // Le stat rimangono base 10, i bonus verranno applicati al salvataggio
-    // Questo permette al DM di inserire le stat base del personaggio
-    // e vedere l'anteprima dei bonus razziali
+    // Stats remain base 10, bonuses will be applied on save
+    // This lets the DM enter the character's base stats
+    // and preview the racial bonuses
     setNewCharacter({
       ...newCharacter,
       race: raceSlug,
-      // Non applichiamo più i bonus qui - verranno applicati in createCharacter()
+      // We no longer apply the bonuses here - they will be applied in createCharacter()
     })
   }
 
@@ -1446,7 +1446,7 @@ export default function CampaignPage() {
   async function createCharacter() {
     if (!newCharacter.name.trim()) return
 
-    // Le statistiche inserite dal DM sono le base stats
+    // The stats entered by the DM are the base stats
     const baseStats = {
       str: newCharacter.str,
       dex: newCharacter.dex,
@@ -1456,15 +1456,15 @@ export default function CampaignPage() {
       cha: newCharacter.cha,
     }
 
-    // Applica i bonus razziali alle stat finali
+    // Apply the racial bonuses to the final stats
     const finalStats = applyRacialBonuses(
       baseStats,
       newCharacter.race || null,
       racialASIChoices.length > 0 ? racialASIChoices : undefined
     )
 
-    // Calcola HP al livello 1 se non specificato diversamente
-    // HP = dado vita massimo + modificatore COS
+    // Calculate HP at level 1 if not otherwise specified
+    // HP = max hit die + CON modifier
     const calculatedHP = newCharacter.level === 1
       ? calculateLevel1HP(newCharacter.class, finalStats.con)
       : newCharacter.max_hp
@@ -1482,21 +1482,21 @@ export default function CampaignPage() {
         current_hp: calculatedHP,
         armor_class: newCharacter.armor_class,
         initiative_bonus: newCharacter.initiative_bonus,
-        // Stat finali (con bonus razziali applicati)
+        // Final stats (with racial bonuses applied)
         str: finalStats.str,
         dex: finalStats.dex,
         con: finalStats.con,
         int: finalStats.int,
         wis: finalStats.wis,
         cha: finalStats.cha,
-        // Stat base (senza bonus razziali)
+        // Base stats (without racial bonuses)
         base_str: baseStats.str,
         base_dex: baseStats.dex,
         base_con: baseStats.con,
         base_int: baseStats.int,
         base_wis: baseStats.wis,
         base_cha: baseStats.cha,
-        // Scelte ASI razziali (per Half-Elf ecc.)
+        // Racial ASI choices (for Half-Elf etc.)
         racial_asi_choices: racialASIChoices.length > 0 ? racialASIChoices : null,
       }])
       .select()
@@ -1695,13 +1695,13 @@ export default function CampaignPage() {
 
     // Check file size (max 2MB)
     if (file.size > 2 * 1024 * 1024) {
-      alert('Immagine troppo grande. Massimo 2MB.')
+      alert('Image too large. Maximum 2MB.')
       return
     }
 
     // Check file type
     if (!file.type.startsWith('image/')) {
-      alert('Per favore seleziona un\'immagine.')
+      alert('Please select an image.')
       return
     }
 
@@ -1733,7 +1733,7 @@ export default function CampaignPage() {
       setAvatarPreview(null)
     } else {
       console.error('Error saving avatar:', error)
-      alert('Errore nel salvataggio dell\'avatar')
+      alert('Error saving avatar')
     }
 
     setUploadingAvatar(false)
@@ -1771,7 +1771,7 @@ export default function CampaignPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="inline-block animate-spin"><GameIcon name="d20" category="ui" size={56} className="text-[var(--teal)]" /></div>
-          <p className="mt-4 text-[var(--ink-light)]">Caricamento campagna...</p>
+          <p className="mt-4 text-[var(--ink-light)]">Loading campaign...</p>
         </div>
       </div>
     )
@@ -1782,9 +1782,9 @@ export default function CampaignPage() {
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="parchment-card p-8 text-center max-w-sm">
           <div className="mb-4"><GameIcon name="skull" category="ui" size={56} className="text-[var(--coral)]" /></div>
-          <h2 className="text-xl font-semibold mb-4 text-[var(--ink)]">Campagna non trovata</h2>
+          <h2 className="text-xl font-semibold mb-4 text-[var(--ink)]">Campaign not found</h2>
           <Link href="/">
-            <Button className="btn-secondary min-h-[44px]">Torna alla Home</Button>
+            <Button className="btn-secondary min-h-[44px]">Back to Home</Button>
           </Link>
         </Card>
       </div>
@@ -1797,17 +1797,17 @@ export default function CampaignPage() {
       <header className="max-w-7xl mx-auto mb-6 md:mb-8">
         <div className="flex items-center gap-4 mb-4">
           <Link href="/">
-            <Button variant="outline" className="btn-secondary min-h-[44px] px-4">← Indietro</Button>
+            <Button variant="outline" className="btn-secondary min-h-[44px] px-4">← Back</Button>
           </Link>
         </div>
         <h1 className="text-3xl md:text-4xl font-bold text-[var(--coral)]">{campaign.name}</h1>
-        <p className="text-[var(--ink-light)] mt-2">{campaign.description || 'Nessuna descrizione'}</p>
+        <p className="text-[var(--ink-light)] mt-2">{campaign.description || 'No description'}</p>
         <div className="flex flex-wrap gap-3 mt-4">
           <Badge variant="outline" className="text-[var(--teal)] border-[var(--teal)] bg-[var(--teal)]/10 px-3 py-1">
-            Atto {campaign.current_act}
+            Act {campaign.current_act}
           </Badge>
           <Badge variant="outline" className="text-[var(--ink-light)] border-[var(--border-decorative)] px-3 py-1">
-            {characters.length} Personaggi
+            {characters.length} Characters
           </Badge>
         </div>
       </header>
@@ -1824,7 +1824,7 @@ export default function CampaignPage() {
                   className={`min-h-[44px] gap-2 ${['party', 'combat'].includes(activeTab) ? 'bg-[var(--teal)] text-white' : ''}`}
                 >
                   <GameIcon name="combat" category="ui" size={18} />
-                  Gioco
+                  Play
                   <span className="text-xs opacity-70">▼</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -1833,12 +1833,12 @@ export default function CampaignPage() {
                   <GameIcon name="masks" category="ui" size={16} className="mr-2" /> Party
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setActiveTab('combat')} className={activeTab === 'combat' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="combat" category="ui" size={16} className="mr-2" /> Combattimento
+                  <GameIcon name="combat" category="ui" size={16} className="mr-2" /> Combat
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* STORIA: Atti + Sessioni + Note */}
+            {/* STORIA: Acts + Sessions + Note */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -1846,16 +1846,16 @@ export default function CampaignPage() {
                   className={`min-h-[44px] gap-2 ${['acts', 'sessions', 'notes'].includes(activeTab) ? 'bg-[var(--teal)] text-white' : ''}`}
                 >
                   <GameIcon name="book" category="ui" size={18} />
-                  Storia
+                  Story
                   <span className="text-xs opacity-70">▼</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="parchment-card">
                 <DropdownMenuItem onClick={() => setActiveTab('acts')} className={activeTab === 'acts' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="book" category="ui" size={16} className="mr-2" /> Atti
+                  <GameIcon name="book" category="ui" size={16} className="mr-2" /> Acts
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setActiveTab('sessions')} className={activeTab === 'sessions' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="scroll" category="ui" size={16} className="mr-2" /> Sessioni
+                  <GameIcon name="scroll" category="ui" size={16} className="mr-2" /> Sessions
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setActiveTab('notes')} className={activeTab === 'notes' ? 'bg-[var(--teal)]/10' : ''}>
                   <GameIcon name="quill" category="ui" size={16} className="mr-2" /> Note
@@ -1863,7 +1863,7 @@ export default function CampaignPage() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* PREPARAZIONE: Incontri + Bestiario */}
+            {/* PREPARAZIONE: Encounters + Bestiary */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -1871,21 +1871,21 @@ export default function CampaignPage() {
                   className={`min-h-[44px] gap-2 ${['encounters', 'bestiary'].includes(activeTab) ? 'bg-[var(--teal)] text-white' : ''}`}
                 >
                   <GameIcon name="dragon" category="ui" size={18} />
-                  Preparazione
+                  Preparation
                   <span className="text-xs opacity-70">▼</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="parchment-card">
                 <DropdownMenuItem onClick={() => setActiveTab('encounters')} className={activeTab === 'encounters' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="dragon" category="ui" size={16} className="mr-2" /> Incontri
+                  <GameIcon name="dragon" category="ui" size={16} className="mr-2" /> Encounters
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setActiveTab('bestiary')} className={activeTab === 'bestiary' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="skull" category="ui" size={16} className="mr-2" /> Bestiario
+                  <GameIcon name="skull" category="ui" size={16} className="mr-2" /> Bestiary
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* RIFERIMENTI: Incantesimi + Razze/Classi */}
+            {/* RIFERIMENTI: Spells + Races/Classes */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button
@@ -1893,16 +1893,16 @@ export default function CampaignPage() {
                   className={`min-h-[44px] gap-2 ${['spells', 'races-classes'].includes(activeTab) ? 'bg-[var(--teal)] text-white' : ''}`}
                 >
                   <GameIcon name="scroll" category="ui" size={18} />
-                  Riferimenti
+                  Reference
                   <span className="text-xs opacity-70">▼</span>
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="parchment-card">
                 <DropdownMenuItem onClick={() => setActiveTab('spells')} className={activeTab === 'spells' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="book" category="ui" size={16} className="mr-2" /> Incantesimi
+                  <GameIcon name="book" category="ui" size={16} className="mr-2" /> Spells
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setActiveTab('races-classes')} className={activeTab === 'races-classes' ? 'bg-[var(--teal)]/10' : ''}>
-                  <GameIcon name="barbarian" category="classes" size={16} className="mr-2" /> Razze & Classi
+                  <GameIcon name="barbarian" category="classes" size={16} className="mr-2" /> Races & Classes
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -1911,14 +1911,14 @@ export default function CampaignPage() {
             <div className="flex-1 flex items-center justify-end">
               <Badge variant="outline" className="text-sm">
                 {activeTab === 'party' && 'Party'}
-                {activeTab === 'combat' && 'Combattimento'}
-                {activeTab === 'acts' && 'Atti'}
-                {activeTab === 'sessions' && 'Sessioni'}
+                {activeTab === 'combat' && 'Combat'}
+                {activeTab === 'acts' && 'Acts'}
+                {activeTab === 'sessions' && 'Sessions'}
                 {activeTab === 'notes' && 'Note'}
-                {activeTab === 'encounters' && 'Incontri'}
-                {activeTab === 'bestiary' && 'Bestiario'}
-                {activeTab === 'spells' && 'Incantesimi'}
-                {activeTab === 'races-classes' && 'Razze & Classi'}
+                {activeTab === 'encounters' && 'Encounters'}
+                {activeTab === 'bestiary' && 'Bestiary'}
+                {activeTab === 'spells' && 'Spells'}
+                {activeTab === 'races-classes' && 'Races & Classes'}
               </Badge>
             </div>
           </div>
@@ -1926,36 +1926,36 @@ export default function CampaignPage() {
           {/* PARTY TAB */}
           <TabsContent value="party">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
-              <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Personaggi del Party</h2>
+              <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Party Characters</h2>
               <Dialog open={isCharacterDialogOpen} onOpenChange={setIsCharacterDialogOpen}>
                 <DialogTrigger asChild>
                   <Button className="btn-primary min-h-[44px]">
-                    + Aggiungi Personaggio
+                    + Add Character
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="parchment-card max-w-lg">
                   <DialogHeader>
-                    <DialogTitle>Nuovo Personaggio</DialogTitle>
+                    <DialogTitle>New Character</DialogTitle>
                     <DialogDescription>
-                      Aggiungi un personaggio giocante al party
+                      Add a player character to the party
                     </DialogDescription>
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="char-name">Nome Personaggio *</Label>
+                        <Label htmlFor="char-name">Character Name *</Label>
                         <Input
                           id="char-name"
-                          placeholder="es. Arathorn"
+                          placeholder="e.g. Arathorn"
                           value={newCharacter.name}
                           onChange={(e) => setNewCharacter({ ...newCharacter, name: e.target.value })}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="player-name">Nome Giocatore</Label>
+                        <Label htmlFor="player-name">Player Name</Label>
                         <Input
                           id="player-name"
-                          placeholder="es. Marco"
+                          placeholder="e.g. Marco"
                           value={newCharacter.player_name}
                           onChange={(e) => setNewCharacter({ ...newCharacter, player_name: e.target.value })}
                         />
@@ -1964,13 +1964,13 @@ export default function CampaignPage() {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Classe</Label>
+                        <Label>Class</Label>
                         <Select
                           value={newCharacter.class}
                           onValueChange={(value) => setNewCharacter({ ...newCharacter, class: value })}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Seleziona classe" />
+                            <SelectValue placeholder="Select class" />
                           </SelectTrigger>
                           <SelectContent>
                             {Object.entries(DND_CLASSES).map(([key, value]) => (
@@ -1982,13 +1982,13 @@ export default function CampaignPage() {
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Razza</Label>
+                        <Label>Race</Label>
                         <Select
                           value={newCharacter.race}
                           onValueChange={handleRaceSelect}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Seleziona razza" />
+                            <SelectValue placeholder="Select race" />
                           </SelectTrigger>
                           <SelectContent className="max-h-60">
                             {Object.entries(DND_RACES).map(([key, race]) => (
@@ -2011,10 +2011,10 @@ export default function CampaignPage() {
                       return (
                         <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg text-sm space-y-3">
                           <div>
-                            <span className="font-semibold text-amber-800">Bonus Caratteristiche:</span>{' '}
+                            <span className="font-semibold text-amber-800">Ability Bonuses:</span>{' '}
                             <span className="text-amber-900">{asiBonuses.join(', ')}</span>
                             {asiBonuses.length > 0 && !selectedRace.asiChoice && (
-                              <span className="text-teal-600 ml-2 text-xs">(applicati automaticamente)</span>
+                              <span className="text-teal-600 ml-2 text-xs">(applied automatically)</span>
                             )}
                           </div>
 
@@ -2036,7 +2036,7 @@ export default function CampaignPage() {
 
                     <div className="grid grid-cols-4 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="level">Livello</Label>
+                        <Label htmlFor="level">Level</Label>
                         <Input
                           id="level"
                           type="number"
@@ -2057,7 +2057,7 @@ export default function CampaignPage() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="ac">CA</Label>
+                        <Label htmlFor="ac">AC</Label>
                         <Input
                           id="ac"
                           type="number"
@@ -2079,10 +2079,10 @@ export default function CampaignPage() {
 
                     {/* Ability Scores */}
                     <div className="space-y-2">
-                      <Label className="text-sm font-medium">Caratteristiche</Label>
+                      <Label className="text-sm font-medium">Ability Scores</Label>
                       <div className="grid grid-cols-6 gap-2">
                         <div className="text-center">
-                          <Label className="text-xs text-[var(--ink-light)]">FOR</Label>
+                          <Label className="text-xs text-[var(--ink-light)]">STR</Label>
                           <Input
                             type="number"
                             min={1}
@@ -2093,7 +2093,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="text-center">
-                          <Label className="text-xs text-[var(--ink-light)]">DES</Label>
+                          <Label className="text-xs text-[var(--ink-light)]">DEX</Label>
                           <Input
                             type="number"
                             min={1}
@@ -2104,7 +2104,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="text-center">
-                          <Label className="text-xs text-[var(--ink-light)]">COS</Label>
+                          <Label className="text-xs text-[var(--ink-light)]">CON</Label>
                           <Input
                             type="number"
                             min={1}
@@ -2126,7 +2126,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="text-center">
-                          <Label className="text-xs text-[var(--ink-light)]">SAG</Label>
+                          <Label className="text-xs text-[var(--ink-light)]">WIS</Label>
                           <Input
                             type="number"
                             min={1}
@@ -2137,7 +2137,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="text-center">
-                          <Label className="text-xs text-[var(--ink-light)]">CAR</Label>
+                          <Label className="text-xs text-[var(--ink-light)]">CHA</Label>
                           <Input
                             type="number"
                             min={1}
@@ -2152,14 +2152,14 @@ export default function CampaignPage() {
                   </div>
                   <DialogFooter className="gap-2 sm:gap-0">
                     <Button variant="outline" onClick={() => setIsCharacterDialogOpen(false)} className="btn-secondary min-h-[44px]">
-                      Annulla
+                      Cancel
                     </Button>
                     <Button
                       onClick={createCharacter}
                       disabled={!newCharacter.name.trim()}
                       className="btn-primary min-h-[44px]"
                     >
-                      Aggiungi
+                      Add
                     </Button>
                   </DialogFooter>
                 </DialogContent>
@@ -2170,15 +2170,15 @@ export default function CampaignPage() {
               <Card className="parchment-card text-center py-12 px-6">
                 <CardContent>
                   <div className="mb-4"><GameIcon name="masks" category="ui" size={64} className="text-[var(--teal)]" /></div>
-                  <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">Nessun personaggio</h3>
+                  <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">No characters</h3>
                   <p className="text-[var(--ink-light)] mb-6">
-                    Aggiungi i personaggi del tuo party
+                    Add your party's characters
                   </p>
                   <Button
                     onClick={() => setIsCharacterDialogOpen(true)}
                     className="btn-primary min-h-[44px]"
                   >
-                    + Aggiungi Primo Personaggio
+                    + Add First Character
                   </Button>
                 </CardContent>
               </Card>
@@ -2199,7 +2199,7 @@ export default function CampaignPage() {
                           className="character-avatar"
                           style={{ backgroundColor: classInfo?.color || 'var(--teal)' }}
                           onClick={() => openAvatarDialog(character)}
-                          title="Clicca per cambiare avatar"
+                          title="Click to change avatar"
                         >
                           {character.avatar_url ? (
                             <img
@@ -2225,7 +2225,7 @@ export default function CampaignPage() {
                           <h3
                             className="character-name truncate cursor-pointer hover:text-[var(--teal)] transition-colors"
                             onClick={() => openCharacterDetails(character)}
-                            title="Clicca per vedere dettagli"
+                            title="Click to see details"
                           >
                             {character.name}
                           </h3>
@@ -2280,7 +2280,7 @@ export default function CampaignPage() {
                       <div className="character-stats">
                         <div className="stat-box">
                           <div className="stat-value">{character.armor_class}</div>
-                          <div className="stat-label">CA</div>
+                          <div className="stat-label">AC</div>
                         </div>
                         <div className="stat-box">
                           <div className="stat-value">{formatModifier(character.initiative_bonus ?? 0)}</div>
@@ -2292,7 +2292,7 @@ export default function CampaignPage() {
                         </div>
                         <div className="stat-box">
                           <div className="stat-value">{character.speed || 30}</div>
-                          <div className="stat-label">Vel</div>
+                          <div className="stat-label">Spd</div>
                         </div>
                       </div>
 
@@ -2302,7 +2302,7 @@ export default function CampaignPage() {
                         className="w-full mt-3 py-2 px-3 text-sm text-[var(--teal)] hover:bg-[var(--teal)]/10 rounded-lg border border-[var(--teal)]/30 transition-colors flex items-center justify-center gap-2"
                       >
                         <GameIcon name="scroll" category="ui" size={14} />
-                        Vedi Scheda Giocatore
+                        View Player Sheet
                       </button>
 
                       {/* Open Full Sheet in New Tab (uses player dashboard with DM preview mode) */}
@@ -2311,7 +2311,7 @@ export default function CampaignPage() {
                         className="w-full mt-2 py-2 px-3 text-sm text-[var(--ink-light)] hover:text-[var(--teal)] hover:bg-[var(--cream-dark)] rounded-lg border border-[var(--ink-faded)]/20 transition-colors flex items-center justify-center gap-2"
                       >
                         <ExternalLink size={14} />
-                        Apri Scheda Completa
+                        Open Full Sheet
                       </button>
 
                       {/* Level Up Button */}
@@ -2358,7 +2358,7 @@ export default function CampaignPage() {
                       {character.current_hp === 0 && (
                         <div className="mt-4 pt-4 border-t border-[var(--border-decorative)]">
                           <p className="text-sm font-semibold mb-3 text-center text-[var(--coral)] flex items-center justify-center gap-2">
-                            <GameIcon name="skull" category="ui" size={18} className="text-current" /> Tiri Salvezza vs Morte
+                            <GameIcon name="skull" category="ui" size={18} className="text-current" /> Death Saving Throws
                           </p>
                           <div className="flex justify-center gap-6">
                             <div className="flex gap-2">
@@ -2406,27 +2406,27 @@ export default function CampaignPage() {
             <div className="space-y-6">
               {/* Header */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Atti della Campagna</h2>
+                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Campaign Acts</h2>
                 <Dialog open={isActDialogOpen} onOpenChange={(open) => {
                   if (!open) resetActForm()
                   setIsActDialogOpen(open)
                 }}>
                   <DialogTrigger asChild>
                     <Button className="btn-primary min-h-[44px]" disabled={acts.length >= 5}>
-                      + Nuovo Atto
+                      + New Act
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="parchment-card max-w-lg">
                     <DialogHeader>
-                      <DialogTitle>{editingAct ? 'Modifica Atto' : 'Nuovo Atto'}</DialogTitle>
+                      <DialogTitle>{editingAct ? 'Edit Act' : 'New Act'}</DialogTitle>
                       <DialogDescription>
-                        Definisci i dettagli di questo atto della campagna
+                        Define the details of this campaign act
                       </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Numero Atto *</Label>
+                          <Label>Act Number *</Label>
                           <Select
                             value={newAct.act_number.toString()}
                             onValueChange={(v) => setNewAct({ ...newAct, act_number: parseInt(v) })}
@@ -2441,17 +2441,17 @@ export default function CampaignPage() {
                                   value={n.toString()}
                                   disabled={!editingAct && acts.some(a => a.act_number === n)}
                                 >
-                                  Atto {n}
+                                  Act {n}
                                 </SelectItem>
                               ))}
                             </SelectContent>
                           </Select>
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="act-title">Titolo *</Label>
+                          <Label htmlFor="act-title">Title *</Label>
                           <Input
                             id="act-title"
-                            placeholder="es. L'Ombra si Risveglia"
+                            placeholder="e.g. The Shadow Awakens"
                             value={newAct.title}
                             onChange={(e) => setNewAct({ ...newAct, title: e.target.value })}
                             className="min-h-[44px]"
@@ -2460,10 +2460,10 @@ export default function CampaignPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="act-description">Descrizione</Label>
+                        <Label htmlFor="act-description">Description</Label>
                         <Textarea
                           id="act-description"
-                          placeholder="Descrizione di questo atto..."
+                          placeholder="Description of this act..."
                           value={newAct.description}
                           onChange={(e) => setNewAct({ ...newAct, description: e.target.value })}
                           rows={3}
@@ -2471,10 +2471,10 @@ export default function CampaignPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="act-theme">Tema</Label>
+                        <Label htmlFor="act-theme">Theme</Label>
                         <Input
                           id="act-theme"
-                          placeholder="es. Mistero, Esplorazione, Tradimento..."
+                          placeholder="e.g. Mystery, Exploration, Betrayal..."
                           value={newAct.theme}
                           onChange={(e) => setNewAct({ ...newAct, theme: e.target.value })}
                           className="min-h-[44px]"
@@ -2483,10 +2483,10 @@ export default function CampaignPage() {
 
                       {/* Objectives */}
                       <div className="space-y-2">
-                        <Label>Obiettivi</Label>
+                        <Label>Objectives</Label>
                         <div className="flex gap-2">
                           <Input
-                            placeholder="Aggiungi obiettivo..."
+                            placeholder="Add objective..."
                             value={newObjective}
                             onChange={(e) => setNewObjective(e.target.value)}
                             onKeyDown={(e) => {
@@ -2541,13 +2541,13 @@ export default function CampaignPage() {
                           onChange={(e) => setNewAct({ ...newAct, is_complete: e.target.checked })}
                           className="w-4 h-4"
                         />
-                        <Label htmlFor="act-complete">Atto completato</Label>
+                        <Label htmlFor="act-complete">Act completed</Label>
                       </div>
                     </div>
                     <DialogFooter>
-                      <Button variant="outline" onClick={resetActForm} className="min-h-[44px]">Annulla</Button>
+                      <Button variant="outline" onClick={resetActForm} className="min-h-[44px]">Cancel</Button>
                       <Button onClick={createOrUpdateAct} disabled={!newAct.title.trim()} className="btn-primary min-h-[44px]">
-                        {editingAct ? 'Salva' : 'Crea'}
+                        {editingAct ? 'Save' : 'Create'}
                       </Button>
                     </DialogFooter>
                   </DialogContent>
@@ -2559,8 +2559,8 @@ export default function CampaignPage() {
                 <Card className="parchment-card">
                   <CardContent className="py-12 text-center text-[var(--ink-light)]">
                     <GameIcon name="book" category="ui" size={48} className="mx-auto mb-4 opacity-50" />
-                    <p className="text-lg font-medium mb-2">Nessun atto definito</p>
-                    <p className="text-sm">Crea il primo atto per organizzare la tua campagna</p>
+                    <p className="text-lg font-medium mb-2">No acts defined</p>
+                    <p className="text-sm">Create your first act to organize your campaign</p>
                   </CardContent>
                 </Card>
               ) : (
@@ -2578,20 +2578,20 @@ export default function CampaignPage() {
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-2">
                               <Badge className={`${isCurrent ? 'bg-[var(--coral)] text-white' : 'bg-[var(--teal)]/10 text-[var(--teal)]'}`}>
-                                Atto {act.act_number}
+                                Act {act.act_number}
                               </Badge>
                               {act.is_complete && (
-                                <Badge className="bg-green-100 text-green-700">Completato</Badge>
+                                <Badge className="bg-green-100 text-green-700">Completed</Badge>
                               )}
                               {isCurrent && !act.is_complete && (
-                                <Badge className="bg-[var(--coral)]/10 text-[var(--coral)]">Corrente</Badge>
+                                <Badge className="bg-[var(--coral)]/10 text-[var(--coral)]">Current</Badge>
                               )}
                             </div>
                           </div>
                           <CardTitle className="text-lg text-[var(--ink)] mt-2">{act.title}</CardTitle>
                           {act.theme && (
                             <CardDescription className="text-[var(--teal)] italic">
-                              Tema: {act.theme}
+                              Theme: {act.theme}
                             </CardDescription>
                           )}
                         </CardHeader>
@@ -2612,11 +2612,11 @@ export default function CampaignPage() {
                                   {act.noteCount > 0 ? '▸' : ''}
                                 </span>
                                 <GameIcon name="quill" category="ui" size={14} className="text-current" />
-                                {act.noteCount} note
+                                {act.noteCount} notes
                               </button>
                               <span className="flex items-center gap-1">
                                 <GameIcon name="dragon" category="ui" size={14} className="text-current" />
-                                {act.encounterCount} incontri
+                                {act.encounterCount} encounters
                               </span>
                             </div>
 
@@ -2658,7 +2658,7 @@ export default function CampaignPage() {
                           {/* Objectives */}
                           {act.objectives && act.objectives.length > 0 && (
                             <div className="space-y-1">
-                              <p className="text-xs font-medium text-[var(--teal)]">Obiettivi:</p>
+                              <p className="text-xs font-medium text-[var(--teal)]">Objectives:</p>
                               <ul className="text-xs text-[var(--ink-light)] space-y-0.5">
                                 {act.objectives.slice(0, 3).map((obj, idx) => (
                                   <li key={idx} className="flex items-start gap-1">
@@ -2666,7 +2666,7 @@ export default function CampaignPage() {
                                   </li>
                                 ))}
                                 {act.objectives.length > 3 && (
-                                  <li className="text-[var(--ink-faded)]">+{act.objectives.length - 3} altri...</li>
+                                  <li className="text-[var(--ink-faded)]">+{act.objectives.length - 3} more...</li>
                                 )}
                               </ul>
                             </div>
@@ -2681,7 +2681,7 @@ export default function CampaignPage() {
                                 className="flex-1 min-h-[36px]"
                                 onClick={() => setCurrentAct(act.act_number)}
                               >
-                                Imposta Corrente
+                                Set Current
                               </Button>
                             )}
                             <Button
@@ -2690,7 +2690,7 @@ export default function CampaignPage() {
                               className={`flex-1 min-h-[36px] ${!act.is_complete ? 'btn-primary' : ''}`}
                               onClick={() => toggleActComplete(act)}
                             >
-                              {act.is_complete ? 'Riapri' : 'Completa'}
+                              {act.is_complete ? 'Reopen' : 'Complete'}
                             </Button>
                             <Link href={`/campaigns/${campaignId}/acts/${act.id}`}>
                               <Button
@@ -2698,7 +2698,7 @@ export default function CampaignPage() {
                                 variant="outline"
                                 className="min-h-[36px] bg-[var(--teal)]/10 text-[var(--teal)] hover:bg-[var(--teal)]/20 border-[var(--teal)]/30"
                               >
-                                Visualizza
+                                View
                               </Button>
                             </Link>
                             <Button
@@ -2707,7 +2707,7 @@ export default function CampaignPage() {
                               className="min-h-[36px]"
                               onClick={() => openEditAct(act)}
                             >
-                              Modifica
+                              Edit
                             </Button>
                             <Button
                               size="sm"
@@ -2715,7 +2715,7 @@ export default function CampaignPage() {
                               className="text-red-600 hover:text-red-700 hover:bg-red-50 min-h-[36px]"
                               onClick={() => deleteAct(act.id)}
                             >
-                              Elimina
+                              Delete
                             </Button>
                           </div>
                         </CardContent>
@@ -2742,7 +2742,7 @@ export default function CampaignPage() {
                     className="bg-[var(--coral)] hover:bg-[var(--coral)]/90"
                   >
                     <GameIcon name="combat" category="ui" size={18} className="mr-2" />
-                    Nuovo Combattimento
+                    New Combat
                   </Button>
                 </div>
 
@@ -2751,9 +2751,9 @@ export default function CampaignPage() {
                     <div className="mb-4">
                       <GameIcon name="combat" category="ui" size={64} className="text-[var(--ink-light)]/30" />
                     </div>
-                    <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">Nessun combattimento attivo</h3>
+                    <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">No active combat</h3>
                     <p className="text-[var(--ink-light)] mb-6">
-                      Clicca su "Nuovo Combattimento" per iniziare a tracciare l'iniziativa
+                      Click "New Combat" to start tracking initiative
                     </p>
                   </CardContent>
                 </Card>
@@ -2764,10 +2764,10 @@ export default function CampaignPage() {
                     <DialogHeader>
                       <DialogTitle className="flex items-center gap-2">
                         <GameIcon name="combat" category="ui" size={24} className="text-[var(--coral)]" />
-                        Prepara Combattimento
+                        Prepare Combat
                       </DialogTitle>
                       <DialogDescription>
-                        Seleziona i personaggi e i mostri che parteciperanno al combattimento
+                        Select the characters and monsters that will take part in combat
                       </DialogDescription>
                     </DialogHeader>
 
@@ -2776,11 +2776,11 @@ export default function CampaignPage() {
                       <div>
                         <h4 className="font-semibold mb-3 text-[var(--ink)] flex items-center gap-2">
                           <GameIcon name="users" category="ui" size={18} />
-                          Personaggi ({selectedCharactersForCombat.length}/{characters.length})
+                          Characters ({selectedCharactersForCombat.length}/{characters.length})
                         </h4>
                         <div className="space-y-2 max-h-60 overflow-y-auto">
                           {characters.length === 0 ? (
-                            <p className="text-[var(--ink-light)] text-sm">Nessun personaggio nella campagna</p>
+                            <p className="text-[var(--ink-light)] text-sm">No characters in the campaign</p>
                           ) : (
                             characters.map(char => (
                               <div
@@ -2816,11 +2816,11 @@ export default function CampaignPage() {
                       <div>
                         <h4 className="font-semibold mb-3 text-[var(--ink)] flex items-center gap-2">
                           <GameIcon name="dragon" category="ui" size={18} />
-                          Mostri ({selectedMonstersForCombat.reduce((a, m) => a + m.count, 0)})
+                          Monsters ({selectedMonstersForCombat.reduce((a, m) => a + m.count, 0)})
                         </h4>
                         <div className="space-y-2 max-h-60 overflow-y-auto">
                           {monsters.length === 0 ? (
-                            <p className="text-[var(--ink-light)] text-sm">Nessun mostro nel bestiario</p>
+                            <p className="text-[var(--ink-light)] text-sm">No monsters in the bestiary</p>
                           ) : (
                             monsters.map(monster => {
                               const selected = selectedMonstersForCombat.find(m => m.id === monster.id)
@@ -2876,7 +2876,7 @@ export default function CampaignPage() {
 
                     <DialogFooter className="mt-6">
                       <Button variant="outline" onClick={() => setSetupCombatOpen(false)}>
-                        Annulla
+                        Cancel
                       </Button>
                       <Button
                         onClick={startCombat}
@@ -2884,7 +2884,7 @@ export default function CampaignPage() {
                         className="bg-[var(--coral)] hover:bg-[var(--coral)]/90"
                       >
                         <GameIcon name="combat" category="ui" size={18} className="mr-2" />
-                        Inizia Combattimento
+                        Start Combat
                       </Button>
                     </DialogFooter>
                   </DialogContent>
@@ -2898,7 +2898,7 @@ export default function CampaignPage() {
                   <div className="flex items-center gap-4">
                     <h2 className="text-2xl font-bold text-[var(--ink)] flex items-center gap-2">
                       <GameIcon name="combat" category="ui" size={28} className="text-[var(--coral)]" />
-                      Combattimento
+                      Combat
                     </h2>
                     <Badge className="bg-[var(--coral)] text-white text-lg px-4 py-1">
                       Round {roundNumber}
@@ -2906,13 +2906,13 @@ export default function CampaignPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Button variant="outline" onClick={previousTurn} disabled={combatants.length === 0}>
-                      ◀ Precedente
+                      ◀ Previous
                     </Button>
                     <Button onClick={nextTurn} disabled={combatants.length === 0} className="bg-[var(--teal)] hover:bg-[var(--teal)]/90">
-                      Prossimo ▶
+                      Next ▶
                     </Button>
                     <Button variant="destructive" onClick={endCombat}>
-                      Termina
+                      End
                     </Button>
                   </div>
                 </div>
@@ -2957,11 +2957,11 @@ export default function CampaignPage() {
                                   {combatant.name}
                                 </span>
                                 <Badge variant="outline" className="text-xs">
-                                  {combatant.type === 'character' ? 'PG' : 'Mostro'}
+                                  {combatant.type === 'character' ? 'PC' : 'Monster'}
                                 </Badge>
                                 {isCurrentTurn && (
                                   <Badge className="bg-[var(--coral)] text-white text-xs animate-pulse">
-                                    TURNO
+                                    TURN
                                   </Badge>
                                 )}
                               </div>
@@ -3026,7 +3026,7 @@ export default function CampaignPage() {
                                 size="sm"
                                 variant="ghost"
                                 onClick={() => rerollInitiative(combatant.id)}
-                                title="Rilancia iniziativa"
+                                title="Reroll initiative"
                               >
                                 🎲
                               </Button>
@@ -3034,13 +3034,13 @@ export default function CampaignPage() {
                               {/* Conditions Menu */}
                               <Dialog>
                                 <DialogTrigger asChild>
-                                  <Button size="sm" variant="ghost" title="Condizioni">
+                                  <Button size="sm" variant="ghost" title="Conditions">
                                     ⚡
                                   </Button>
                                 </DialogTrigger>
                                 <DialogContent className="max-w-md">
                                   <DialogHeader>
-                                    <DialogTitle>Condizioni - {combatant.name}</DialogTitle>
+                                    <DialogTitle>Conditions - {combatant.name}</DialogTitle>
                                   </DialogHeader>
                                   <div className="grid grid-cols-2 gap-2 mt-4">
                                     {Object.entries(CONDITIONS).map(([key, cond]) => {
@@ -3067,7 +3067,7 @@ export default function CampaignPage() {
                                 variant="ghost"
                                 onClick={() => removeCombatant(combatant.id)}
                                 className="text-red-600 hover:text-red-700 hover:bg-red-50"
-                                title="Rimuovi dal combattimento"
+                                title="Remove from combat"
                               >
                                 ✕
                               </Button>
@@ -3082,9 +3082,9 @@ export default function CampaignPage() {
                 {combatants.length === 0 && (
                   <Card className="parchment-card text-center py-8">
                     <CardContent>
-                      <p className="text-[var(--ink-light)]">Nessun combattente rimasto</p>
+                      <p className="text-[var(--ink-light)]">No combatants remaining</p>
                       <Button onClick={endCombat} variant="outline" className="mt-4">
-                        Termina Combattimento
+                        End Combat
                       </Button>
                     </CardContent>
                   </Card>
@@ -3098,7 +3098,7 @@ export default function CampaignPage() {
             {/* Header with filters and add button */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Note Narrative</h2>
+                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Story Notes</h2>
 
                 {/* Act filter */}
                 <Select
@@ -3106,15 +3106,15 @@ export default function CampaignPage() {
                   onValueChange={(v) => setNoteFilter({ ...noteFilter, act: v === 'all' ? null : parseInt(v) })}
                 >
                   <SelectTrigger className="w-[120px] h-10">
-                    <SelectValue placeholder="Atto" />
+                    <SelectValue placeholder="Act" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tutti gli Atti</SelectItem>
+                    <SelectItem value="all">All Acts</SelectItem>
                     {availableActs.map(act => {
                       const title = getActTitle(act)
                       return (
                         <SelectItem key={act} value={act?.toString() || '1'}>
-                          Atto {act}{title ? `: ${title}` : ''}
+                          Act {act}{title ? `: ${title}` : ''}
                         </SelectItem>
                       )
                     })}
@@ -3127,10 +3127,10 @@ export default function CampaignPage() {
                   onValueChange={(v) => setNoteFilter({ ...noteFilter, type: v === 'all' ? null : v })}
                 >
                   <SelectTrigger className="w-[140px] h-10">
-                    <SelectValue placeholder="Tipo" />
+                    <SelectValue placeholder="Type" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tutti i Tipi</SelectItem>
+                    <SelectItem value="all">All Types</SelectItem>
                     {NOTE_TYPES.map(type => (
                       <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>
                     ))}
@@ -3144,30 +3144,30 @@ export default function CampaignPage() {
               }}>
                 <DialogTrigger asChild>
                   <Button className="btn-primary min-h-[44px]">
-                    + Nuova Nota
+                    + New Note
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="parchment-card max-w-lg max-h-[85vh] flex flex-col">
                   <DialogHeader>
-                    <DialogTitle>{editingNote ? 'Modifica Nota' : 'Nuova Nota'}</DialogTitle>
+                    <DialogTitle>{editingNote ? 'Edit Note' : 'New Note'}</DialogTitle>
                     <DialogDescription>
-                      {editingNote ? 'Modifica i dettagli della nota' : 'Aggiungi una nota alla tua campagna'}
+                      {editingNote ? "Edit the note's details" : 'Add a note to your campaign'}
                     </DialogDescription>
                   </DialogHeader>
                   <div className="flex-1 overflow-y-auto">
                   <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="note-title">Titolo *</Label>
+                        <Label htmlFor="note-title">Title *</Label>
                         <Input
                           id="note-title"
-                          placeholder="es. Il misterioso straniero"
+                          placeholder="e.g. The mysterious stranger"
                           value={newNote.title}
                           onChange={(e) => setNewNote({ ...newNote, title: e.target.value })}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label>Atto</Label>
+                        <Label>Act</Label>
                         <Select
                           value={newNote.act.toString()}
                           onValueChange={(v) => setNewNote({ ...newNote, act: parseInt(v) })}
@@ -3180,7 +3180,7 @@ export default function CampaignPage() {
                               const title = getActTitle(act)
                               return (
                                 <SelectItem key={act} value={act.toString()}>
-                                  Atto {act}{title ? `: ${title}` : ''}
+                                  Act {act}{title ? `: ${title}` : ''}
                                 </SelectItem>
                               )
                             })}
@@ -3190,7 +3190,7 @@ export default function CampaignPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label>Tipo di Nota</Label>
+                      <Label>Note Type</Label>
                       <div className="flex flex-wrap gap-2">
                         {NOTE_TYPES.map(type => (
                           <button
@@ -3210,15 +3210,15 @@ export default function CampaignPage() {
                       </div>
                     </div>
 
-                    {/* Appunti DM (privati) */}
+                    {/* DM Notes (private) */}
                     <div className="space-y-2">
                       <Label htmlFor="note-dm-notes" className="flex items-center gap-2">
                         <GameIcon name="skull" category="ui" size={14} className="text-[var(--coral)]" />
-                        Appunti DM (privati)
+                        DM Notes (private)
                       </Label>
                       <Textarea
                         id="note-dm-notes"
-                        placeholder="Note solo per il DM (non visibili ai giocatori)..."
+                        placeholder="Notes for the DM only (not visible to players)..."
                         rows={4}
                         value={newNote.dm_notes}
                         onChange={(e) => setNewNote({ ...newNote, dm_notes: e.target.value })}
@@ -3226,15 +3226,15 @@ export default function CampaignPage() {
                       />
                     </div>
 
-                    {/* Contenuto giocatori */}
+                    {/* Player content */}
                     <div className="space-y-2">
                       <Label htmlFor="note-content" className="flex items-center gap-2">
                         <GameIcon name="book" category="ui" size={14} className="text-[var(--teal)]" />
-                        Contenuto Giocatori
+                        Player Content
                       </Label>
                       <Textarea
                         id="note-content"
-                        placeholder="Contenuto visibile ai giocatori (se rivelato)..."
+                        placeholder="Content visible to players (if revealed)..."
                         rows={5}
                         value={newNote.content}
                         onChange={(e) => setNewNote({ ...newNote, content: e.target.value })}
@@ -3251,21 +3251,21 @@ export default function CampaignPage() {
                         className="w-5 h-5 rounded border-2 border-[var(--border-decorative)]"
                       />
                       <Label htmlFor="note-revealed" className="cursor-pointer">
-                        Rivelato ai giocatori
+                        Revealed to players
                       </Label>
                     </div>
                   </div>
                   </div>
                   <DialogFooter className="gap-2 sm:gap-0">
                     <Button variant="outline" onClick={resetNoteForm} className="btn-secondary min-h-[44px]">
-                      Annulla
+                      Cancel
                     </Button>
                     <Button
                       onClick={createOrUpdateNote}
                       disabled={!newNote.title.trim()}
                       className="btn-primary min-h-[44px]"
                     >
-                      {editingNote ? 'Salva Modifiche' : 'Crea Nota'}
+                      {editingNote ? 'Save Changes' : 'Create Note'}
                     </Button>
                   </DialogFooter>
                 </DialogContent>
@@ -3278,16 +3278,16 @@ export default function CampaignPage() {
                 <CardContent>
                   <div className="mb-4"><GameIcon name="book" category="ui" size={64} className="text-[var(--teal)]" /></div>
                   <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">
-                    {notes.length === 0 ? 'Nessuna nota' : 'Nessuna nota con questi filtri'}
+                    {notes.length === 0 ? 'No notes' : 'No notes match these filters'}
                   </h3>
                   <p className="text-[var(--ink-light)] mb-6">
                     {notes.length === 0
-                      ? 'Inizia a documentare la tua campagna'
-                      : 'Prova a cambiare i filtri'}
+                      ? 'Start documenting your campaign'
+                      : 'Try changing the filters'}
                   </p>
                   {notes.length === 0 && (
                     <Button onClick={() => setIsNoteDialogOpen(true)} className="btn-primary min-h-[44px]">
-                      + Crea Prima Nota
+                      + Create First Note
                     </Button>
                   )}
                 </CardContent>
@@ -3314,13 +3314,13 @@ export default function CampaignPage() {
                               <div className="flex items-center gap-2 mt-1">
                                 <Badge variant="outline" className="text-xs">
                                   {note.acts?.length === 1
-                                    ? `Atto ${note.acts[0]}${getActTitle(note.acts[0]) ? `: ${getActTitle(note.acts[0])}` : ''}`
-                                    : `Atti ${note.acts?.join(', ') || '-'}`
+                                    ? `Act ${note.acts[0]}${getActTitle(note.acts[0]) ? `: ${getActTitle(note.acts[0])}` : ''}`
+                                    : `Acts ${note.acts?.join(', ') || '-'}`
                                   }
                                 </Badge>
                                 <Badge variant="outline" className="text-xs">{noteType?.label}</Badge>
                                 {note.is_revealed && (
-                                  <Badge className="text-xs bg-[var(--teal)] text-white">Rivelato</Badge>
+                                  <Badge className="text-xs bg-[var(--teal)] text-white">Revealed</Badge>
                                 )}
                               </div>
                             </div>
@@ -3329,7 +3329,7 @@ export default function CampaignPage() {
                       </CardHeader>
                       <CardContent>
                         <p className="text-sm text-[var(--ink-light)] line-clamp-3 whitespace-pre-wrap">
-                          {note.content || 'Nessun contenuto'}
+                          {note.content || 'No content'}
                         </p>
                         <div className="flex gap-2 mt-4 pt-4 border-t border-[var(--border-decorative)]">
                           <Button
@@ -3338,17 +3338,17 @@ export default function CampaignPage() {
                             onClick={() => openEditNote(note)}
                             className="flex-1 min-h-[40px]"
                           >
-                            Modifica
+                            Edit
                           </Button>
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => {
-                              if (confirm('Eliminare questa nota?')) deleteNote(note.id)
+                              if (confirm('Delete this note?')) deleteNote(note.id)
                             }}
                             className="min-h-[40px] text-[var(--coral)] hover:bg-[var(--coral)]/10"
                           >
-                            Elimina
+                            Delete
                           </Button>
                         </div>
                       </CardContent>
@@ -3363,12 +3363,12 @@ export default function CampaignPage() {
           <TabsContent value="sessions">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Sessioni di Gioco</h2>
+                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Game Sessions</h2>
                 <Badge variant="outline" className="text-sm">
-                  {sessions.length} {sessions.length === 1 ? 'Sessione' : 'Sessioni'}
+                  {sessions.length} {sessions.length === 1 ? 'Session' : 'Sessions'}
                 </Badge>
                 <Badge variant="secondary" className="text-sm bg-amber-100 text-amber-800">
-                  {totalCampaignXP.toLocaleString()} XP Totali
+                  {totalCampaignXP.toLocaleString()} Total XP
                 </Badge>
               </div>
 
@@ -3381,21 +3381,21 @@ export default function CampaignPage() {
               }}>
                 <DialogTrigger asChild>
                   <Button className="btn-primary min-h-[44px]">
-                    + Nuova Sessione
+                    + New Session
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="parchment-card max-w-lg max-h-[85vh] overflow-hidden flex flex-col">
                   <DialogHeader>
-                    <DialogTitle>{editingSession ? 'Modifica Sessione' : 'Nuova Sessione'}</DialogTitle>
+                    <DialogTitle>{editingSession ? 'Edit Session' : 'New Session'}</DialogTitle>
                     <DialogDescription>
-                      {editingSession ? 'Modifica i dettagli della sessione' : 'Registra una nuova sessione di gioco'}
+                      {editingSession ? "Edit the session's details" : 'Log a new game session'}
                     </DialogDescription>
                   </DialogHeader>
                   <div className="flex-1 overflow-y-auto">
                   <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="session-number">Numero Sessione</Label>
+                        <Label htmlFor="session-number">Session Number</Label>
                         <Input
                           id="session-number"
                           type="number"
@@ -3417,7 +3417,7 @@ export default function CampaignPage() {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="session-xp">XP Assegnati</Label>
+                      <Label htmlFor="session-xp">XP Awarded</Label>
                       <Input
                         id="session-xp"
                         type="number"
@@ -3429,29 +3429,29 @@ export default function CampaignPage() {
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="session-act">Atto</Label>
+                      <Label htmlFor="session-act">Act</Label>
                       <Select
                         value={newSession.act_id || 'none'}
                         onValueChange={(value) => setNewSession({ ...newSession, act_id: value === 'none' ? null : value })}
                       >
                         <SelectTrigger className="min-h-[44px]">
-                          <SelectValue placeholder="Seleziona atto..." />
+                          <SelectValue placeholder="Select act..." />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="none">Nessun atto</SelectItem>
+                          <SelectItem value="none">No act</SelectItem>
                           {acts.sort((a, b) => a.act_number - b.act_number).map((act) => (
                             <SelectItem key={act.id} value={act.id}>
-                              Atto {act.act_number}: {act.title}
+                              Act {act.act_number}: {act.title}
                             </SelectItem>
                           ))}
                         </SelectContent>
                       </Select>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="session-summary">Riassunto</Label>
+                      <Label htmlFor="session-summary">Summary</Label>
                       <Textarea
                         id="session-summary"
-                        placeholder="Cosa è successo in questa sessione..."
+                        placeholder="What happened in this session..."
                         value={newSession.summary}
                         onChange={(e) => setNewSession({ ...newSession, summary: e.target.value })}
                         rows={6}
@@ -3462,10 +3462,10 @@ export default function CampaignPage() {
                   </div>
                   <DialogFooter>
                     <Button variant="outline" onClick={resetSessionForm} className="min-h-[44px]">
-                      Annulla
+                      Cancel
                     </Button>
                     <Button onClick={createOrUpdateSession} className="btn-primary min-h-[44px]">
-                      {editingSession ? 'Salva Modifiche' : 'Crea Sessione'}
+                      {editingSession ? 'Save Changes' : 'Create Session'}
                     </Button>
                   </DialogFooter>
                 </DialogContent>
@@ -3476,8 +3476,8 @@ export default function CampaignPage() {
               <Card className="parchment-card">
                 <CardContent className="py-12 text-center text-[var(--ink-light)]">
                   <GameIcon name="scroll" category="ui" size={48} className="mx-auto mb-4 opacity-50" />
-                  <p className="text-lg font-medium mb-2">Nessuna sessione registrata</p>
-                  <p className="text-sm">Clicca "Nuova Sessione" per registrare la prima sessione di gioco</p>
+                  <p className="text-lg font-medium mb-2">No sessions logged</p>
+                  <p className="text-sm">Click "New Session" to log your first game session</p>
                 </CardContent>
               </Card>
             ) : (
@@ -3488,7 +3488,7 @@ export default function CampaignPage() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <GameIcon name="scroll" category="ui" size={20} className="text-[var(--ink-light)]" />
-                          <CardTitle className="text-lg">Sessione #{session.session_number}</CardTitle>
+                          <CardTitle className="text-lg">Session #{session.session_number}</CardTitle>
                         </div>
                       </div>
                       <div className="flex flex-wrap gap-2 mt-2">
@@ -3505,7 +3505,7 @@ export default function CampaignPage() {
                           const act = acts.find(a => a.id === session.act_id)
                           return act ? (
                             <Badge variant="secondary" className="text-xs bg-[var(--teal)]/10 text-[var(--teal)]">
-                              Atto {act.act_number}
+                              Act {act.act_number}
                             </Badge>
                           ) : null
                         })()}
@@ -3535,13 +3535,13 @@ export default function CampaignPage() {
                               }}
                               className="text-xs text-[var(--teal)] hover:text-[var(--teal-dark)] mt-1 font-medium"
                             >
-                              {expandedSessions.has(session.id) ? '▲ Mostra meno' : '▼ Leggi tutto'}
+                              {expandedSessions.has(session.id) ? '▲ Show less' : '▼ Read more'}
                             </button>
                           )}
                         </div>
                       ) : (
                         <p className="text-sm text-[var(--ink-faded)] italic">
-                          Nessun riassunto
+                          No summary
                         </p>
                       )}
                       <div className="flex gap-2 mt-4 pt-3 border-t border-[var(--border)]">
@@ -3551,19 +3551,19 @@ export default function CampaignPage() {
                           className="flex-1 min-h-[36px]"
                           onClick={() => openEditSession(session)}
                         >
-                          Modifica
+                          Edit
                         </Button>
                         <Button
                           variant="outline"
                           size="sm"
                           className="text-red-600 hover:text-red-700 hover:bg-red-50 min-h-[36px]"
                           onClick={() => {
-                            if (confirm('Eliminare questa sessione?')) {
+                            if (confirm('Delete this session?')) {
                               deleteSession(session.id)
                             }
                           }}
                         >
-                          Elimina
+                          Delete
                         </Button>
                       </div>
                     </CardContent>
@@ -3578,7 +3578,7 @@ export default function CampaignPage() {
             {/* Header with filters and add button */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
               <div className="flex flex-wrap items-center gap-3">
-                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Incontri</h2>
+                <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">Encounters</h2>
 
                 {/* Act filter */}
                 <Select
@@ -3586,15 +3586,15 @@ export default function CampaignPage() {
                   onValueChange={(v) => setEncounterFilter({ ...encounterFilter, act: v === 'all' ? null : parseInt(v) })}
                 >
                   <SelectTrigger className="w-[120px] h-10">
-                    <SelectValue placeholder="Atto" />
+                    <SelectValue placeholder="Act" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tutti gli Atti</SelectItem>
+                    <SelectItem value="all">All Acts</SelectItem>
                     {availableActs.map(act => {
                       const title = getActTitle(act)
                       return (
                         <SelectItem key={act} value={act?.toString() || '1'}>
-                          Atto {act}{title ? `: ${title}` : ''}
+                          Act {act}{title ? `: ${title}` : ''}
                         </SelectItem>
                       )
                     })}
@@ -3607,10 +3607,10 @@ export default function CampaignPage() {
                   onValueChange={(v) => setEncounterFilter({ ...encounterFilter, status: v === 'all' ? null : v })}
                 >
                   <SelectTrigger className="w-[140px] h-10">
-                    <SelectValue placeholder="Stato" />
+                    <SelectValue placeholder="Status" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="all">Tutti gli Stati</SelectItem>
+                    <SelectItem value="all">All Statuses</SelectItem>
                     {STATUSES.map(status => (
                       <SelectItem key={status.value} value={status.value}>{status.label}</SelectItem>
                     ))}
@@ -3624,32 +3624,32 @@ export default function CampaignPage() {
               }}>
                 <DialogTrigger asChild>
                   <Button className="btn-primary min-h-[44px]">
-                    + Nuovo Incontro
+                    + New Encounter
                   </Button>
                 </DialogTrigger>
                 <DialogContent className="parchment-card max-w-lg">
                   <DialogHeader>
-                    <DialogTitle>{editingEncounter ? 'Modifica Incontro' : 'Nuovo Incontro'}</DialogTitle>
+                    <DialogTitle>{editingEncounter ? 'Edit Encounter' : 'New Encounter'}</DialogTitle>
                     <DialogDescription>
-                      {editingEncounter ? 'Modifica i dettagli dell\'incontro' : 'Pianifica un nuovo incontro per la campagna'}
+                      {editingEncounter ? "Edit the encounter's details" : 'Plan a new encounter for the campaign'}
                     </DialogDescription>
                   </DialogHeader>
                   <div className="grid gap-4 py-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="encounter-name">Nome *</Label>
+                        <Label htmlFor="encounter-name">Name *</Label>
                         <Input
                           id="encounter-name"
-                          placeholder="es. Agguato dei Goblin"
+                          placeholder="e.g. Goblin Ambush"
                           value={newEncounter.name}
                           onChange={(e) => setNewEncounter({ ...newEncounter, name: e.target.value })}
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="encounter-location">Luogo</Label>
+                        <Label htmlFor="encounter-location">Location</Label>
                         <Input
                           id="encounter-location"
-                          placeholder="es. Strada per Phandalin"
+                          placeholder="e.g. Road to Phandalin"
                           value={newEncounter.location}
                           onChange={(e) => setNewEncounter({ ...newEncounter, location: e.target.value })}
                         />
@@ -3658,7 +3658,7 @@ export default function CampaignPage() {
 
                     <div className="grid grid-cols-3 gap-4">
                       <div className="space-y-2">
-                        <Label>Atto</Label>
+                        <Label>Act</Label>
                         <Select
                           value={newEncounter.act.toString()}
                           onValueChange={(v) => setNewEncounter({ ...newEncounter, act: parseInt(v) })}
@@ -3671,7 +3671,7 @@ export default function CampaignPage() {
                               const title = getActTitle(act)
                               return (
                                 <SelectItem key={act} value={act.toString()}>
-                                  Atto {act}{title ? `: ${title}` : ''}
+                                  Act {act}{title ? `: ${title}` : ''}
                                 </SelectItem>
                               )
                             })}
@@ -3679,7 +3679,7 @@ export default function CampaignPage() {
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Difficoltà</Label>
+                        <Label>Difficulty</Label>
                         <Select
                           value={newEncounter.difficulty}
                           onValueChange={(v) => setNewEncounter({ ...newEncounter, difficulty: v })}
@@ -3695,7 +3695,7 @@ export default function CampaignPage() {
                         </Select>
                       </div>
                       <div className="space-y-2">
-                        <Label>Stato</Label>
+                        <Label>Status</Label>
                         <Select
                           value={newEncounter.status}
                           onValueChange={(v) => setNewEncounter({ ...newEncounter, status: v })}
@@ -3713,10 +3713,10 @@ export default function CampaignPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="encounter-description">Descrizione</Label>
+                      <Label htmlFor="encounter-description">Description</Label>
                       <Textarea
                         id="encounter-description"
-                        placeholder="Descrivi l'incontro..."
+                        placeholder="Describe the encounter..."
                         rows={3}
                         value={newEncounter.description}
                         onChange={(e) => setNewEncounter({ ...newEncounter, description: e.target.value })}
@@ -3724,10 +3724,10 @@ export default function CampaignPage() {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="encounter-notes">Note DM</Label>
+                      <Label htmlFor="encounter-notes">DM Notes</Label>
                       <Textarea
                         id="encounter-notes"
-                        placeholder="Note private per il DM..."
+                        placeholder="Private notes for the DM..."
                         rows={2}
                         value={newEncounter.notes}
                         onChange={(e) => setNewEncounter({ ...newEncounter, notes: e.target.value })}
@@ -3736,14 +3736,14 @@ export default function CampaignPage() {
                   </div>
                   <DialogFooter className="gap-2 sm:gap-0">
                     <Button variant="outline" onClick={resetEncounterForm} className="btn-secondary min-h-[44px]">
-                      Annulla
+                      Cancel
                     </Button>
                     <Button
                       onClick={createOrUpdateEncounter}
                       disabled={!newEncounter.name.trim()}
                       className="btn-primary min-h-[44px]"
                     >
-                      {editingEncounter ? 'Salva Modifiche' : 'Crea Incontro'}
+                      {editingEncounter ? 'Save Changes' : 'Create Encounter'}
                     </Button>
                   </DialogFooter>
                 </DialogContent>
@@ -3756,16 +3756,16 @@ export default function CampaignPage() {
                 <CardContent>
                   <div className="mb-4"><GameIcon name="dragon" category="ui" size={64} className="text-[var(--teal)]" /></div>
                   <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">
-                    {encounters.length === 0 ? 'Nessun incontro' : 'Nessun incontro con questi filtri'}
+                    {encounters.length === 0 ? 'No encounters' : 'No encounters match these filters'}
                   </h3>
                   <p className="text-[var(--ink-light)] mb-6">
                     {encounters.length === 0
-                      ? 'Pianifica gli incontri per la tua campagna'
-                      : 'Prova a cambiare i filtri'}
+                      ? 'Plan encounters for your campaign'
+                      : 'Try changing the filters'}
                   </p>
                   {encounters.length === 0 && (
                     <Button onClick={() => setIsEncounterDialogOpen(true)} className="btn-primary min-h-[44px]">
-                      + Crea Primo Incontro
+                      + Create First Encounter
                     </Button>
                   )}
                 </CardContent>
@@ -3788,8 +3788,8 @@ export default function CampaignPage() {
                               <div className="flex items-center gap-2 mt-1 flex-wrap">
                                 <Badge variant="outline" className="text-xs">
                                   {encounter.acts?.length === 1
-                                    ? `Atto ${encounter.acts[0]}${getActTitle(encounter.acts[0]) ? `: ${getActTitle(encounter.acts[0])}` : ''}`
-                                    : `Atti ${encounter.acts?.join(', ') || '-'}`
+                                    ? `Act ${encounter.acts[0]}${getActTitle(encounter.acts[0]) ? `: ${getActTitle(encounter.acts[0])}` : ''}`
+                                    : `Acts ${encounter.acts?.join(', ') || '-'}`
                                   }
                                 </Badge>
                                 <Badge className={`text-xs ${status?.color}`}>{status?.label}</Badge>
@@ -3807,7 +3807,7 @@ export default function CampaignPage() {
                           </p>
                         )}
                         <p className="text-sm text-[var(--ink-light)] line-clamp-2 whitespace-pre-wrap">
-                          {encounter.description || 'Nessuna descrizione'}
+                          {encounter.description || 'No description'}
                         </p>
 
                         {/* Quick status change */}
@@ -3834,17 +3834,17 @@ export default function CampaignPage() {
                             onClick={() => openEditEncounter(encounter)}
                             className="flex-1 min-h-[40px]"
                           >
-                            Modifica
+                            Edit
                           </Button>
                           <Button
                             variant="outline"
                             size="sm"
                             onClick={() => {
-                              if (confirm('Eliminare questo incontro?')) deleteEncounter(encounter.id)
+                              if (confirm('Delete this encounter?')) deleteEncounter(encounter.id)
                             }}
                             className="min-h-[40px] text-[var(--coral)] hover:bg-[var(--coral)]/10"
                           >
-                            Elimina
+                            Delete
                           </Button>
                         </div>
                       </CardContent>
@@ -3863,16 +3863,16 @@ export default function CampaignPage() {
                 <CardHeader className="pb-3">
                   <CardTitle className="text-lg text-[var(--ink)] flex items-center gap-2">
                     <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-                    Cerca Mostri (Open5e SRD)
+                    Search Monsters (Open5e SRD)
                   </CardTitle>
                   <CardDescription>
-                    Cerca mostri dal manuale base e importali nel tuo bestiario
+                    Search monsters from the core rulebook and import them into your bestiary
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex gap-3">
                     <Input
-                      placeholder="Cerca mostro... (es. Goblin, Dragon, Wolf)"
+                      placeholder="Search monster... (e.g. Goblin, Dragon, Wolf)"
                       value={monsterSearch}
                       onChange={(e) => setMonsterSearch(e.target.value)}
                       onKeyDown={(e) => {
@@ -3885,7 +3885,7 @@ export default function CampaignPage() {
                       disabled={searchingOpen5e || !monsterSearch.trim()}
                       className="btn-primary min-h-[44px]"
                     >
-                      {searchingOpen5e ? 'Cerco...' : 'Cerca'}
+                      {searchingOpen5e ? 'Searching...' : 'Search'}
                     </Button>
                   </div>
 
@@ -3905,7 +3905,7 @@ export default function CampaignPage() {
                               </p>
                               <div className="flex gap-3 mt-1 text-xs text-[var(--ink-light)]">
                                 <span>HP {monster.hit_points}</span>
-                                <span>CA {monster.armor_class}</span>
+                                <span>AC {monster.armor_class}</span>
                               </div>
                             </div>
                             <div className="flex flex-col gap-1">
@@ -3915,19 +3915,19 @@ export default function CampaignPage() {
                                 onClick={() => viewMonsterDetails(monster)}
                                 className="text-xs h-8"
                               >
-                                Dettagli
+                                Details
                               </Button>
                               <Button
                                 size="sm"
                                 onClick={async () => {
                                   const result = await importFromOpen5e(monster)
                                   if (result.data) {
-                                    alert(`${monster.name} importato!`)
+                                    alert(`${monster.name} imported!`)
                                   }
                                 }}
                                 className="btn-primary text-xs h-8"
                               >
-                                + Importa
+                                + Import
                               </Button>
                             </div>
                           </div>
@@ -3941,7 +3941,7 @@ export default function CampaignPage() {
               {/* My Monsters Section */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <h2 className="text-xl md:text-2xl font-semibold text-[var(--ink)]">
-                  Il Mio Bestiario ({monsters.length})
+                  My Bestiary ({monsters.length})
                 </h2>
                 <Dialog open={isMonsterDialogOpen} onOpenChange={(open) => {
                   setIsMonsterDialogOpen(open)
@@ -3949,29 +3949,29 @@ export default function CampaignPage() {
                 }}>
                   <DialogTrigger asChild>
                     <Button className="btn-primary min-h-[44px]">
-                      + Crea Mostro/NPC
+                      + Create Monster/NPC
                     </Button>
                   </DialogTrigger>
                   <DialogContent className="parchment-card max-w-lg">
                     <DialogHeader>
-                      <DialogTitle>Nuovo Mostro/NPC</DialogTitle>
+                      <DialogTitle>New Monster/NPC</DialogTitle>
                       <DialogDescription>
-                        Crea un mostro o NPC personalizzato
+                        Create a custom monster or NPC
                       </DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4 max-h-[60vh] overflow-y-auto">
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="monster-name">Nome *</Label>
+                          <Label htmlFor="monster-name">Name *</Label>
                           <Input
                             id="monster-name"
-                            placeholder="es. Bandito Capo"
+                            placeholder="e.g. Bandit Chief"
                             value={newMonster.name}
                             onChange={(e) => setNewMonster({ ...newMonster, name: e.target.value })}
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="monster-cr">Grado Sfida</Label>
+                          <Label htmlFor="monster-cr">Challenge Rating</Label>
                           <Select
                             value={newMonster.cr}
                             onValueChange={(v) => setNewMonster({ ...newMonster, cr: v })}
@@ -4000,7 +4000,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="monster-ac">CA</Label>
+                          <Label htmlFor="monster-ac">AC</Label>
                           <Input
                             id="monster-ac"
                             type="number"
@@ -4010,7 +4010,7 @@ export default function CampaignPage() {
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="monster-speed">Velocità</Label>
+                          <Label htmlFor="monster-speed">Speed</Label>
                           <Input
                             id="monster-speed"
                             placeholder="30 ft."
@@ -4022,7 +4022,7 @@ export default function CampaignPage() {
 
                       {/* Ability Scores */}
                       <div className="space-y-2">
-                        <Label>Caratteristiche</Label>
+                        <Label>Ability Scores</Label>
                         <div className="grid grid-cols-6 gap-2">
                           {(['str', 'dex', 'con', 'int', 'wis', 'cha'] as const).map(stat => (
                             <div key={stat} className="text-center">
@@ -4043,10 +4043,10 @@ export default function CampaignPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="monster-abilities">Abilità e Azioni</Label>
+                        <Label htmlFor="monster-abilities">Abilities and Actions</Label>
                         <Textarea
                           id="monster-abilities"
-                          placeholder="Descrivi le abilità speciali e le azioni..."
+                          placeholder="Describe special abilities and actions..."
                           rows={4}
                           value={newMonster.abilities}
                           onChange={(e) => setNewMonster({ ...newMonster, abilities: e.target.value })}
@@ -4054,10 +4054,10 @@ export default function CampaignPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="monster-source">Fonte</Label>
+                        <Label htmlFor="monster-source">Source</Label>
                         <Input
                           id="monster-source"
-                          placeholder="es. Homebrew, MM p.123"
+                          placeholder="e.g. Homebrew, MM p.123"
                           value={newMonster.source}
                           onChange={(e) => setNewMonster({ ...newMonster, source: e.target.value })}
                         />
@@ -4065,14 +4065,14 @@ export default function CampaignPage() {
                     </div>
                     <DialogFooter className="gap-2 sm:gap-0">
                       <Button variant="outline" onClick={resetMonsterForm} className="btn-secondary min-h-[44px]">
-                        Annulla
+                        Cancel
                       </Button>
                       <Button
                         onClick={createCustomMonster}
                         disabled={!newMonster.name.trim()}
                         className="btn-primary min-h-[44px]"
                       >
-                        Crea Mostro
+                        Create Monster
                       </Button>
                     </DialogFooter>
                   </DialogContent>
@@ -4084,9 +4084,9 @@ export default function CampaignPage() {
                 <Card className="parchment-card text-center py-12 px-6">
                   <CardContent>
                     <div className="mb-4"><GameIcon name="skull" category="ui" size={64} className="text-[var(--teal)]" /></div>
-                    <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">Bestiario vuoto</h3>
+                    <h3 className="text-xl font-semibold mb-2 text-[var(--ink)]">Empty bestiary</h3>
                     <p className="text-[var(--ink-light)] mb-6">
-                      Cerca mostri da Open5e o crea i tuoi NPC personalizzati
+                      Search monsters from Open5e or create your own custom NPCs
                     </p>
                   </CardContent>
                 </Card>
@@ -4119,26 +4119,26 @@ export default function CampaignPage() {
                           </div>
                           <div className="p-2 rounded bg-[var(--cream-dark)]">
                             <div className="text-sm font-bold text-[var(--ink)]">{monster.armor_class}</div>
-                            <div className="text-xs text-[var(--ink-faded)]">CA</div>
+                            <div className="text-xs text-[var(--ink-faded)]">AC</div>
                           </div>
                           <div className="p-2 rounded bg-[var(--cream-dark)] col-span-2">
                             <div className="text-sm font-bold text-[var(--ink)]">{monster.speed}</div>
-                            <div className="text-xs text-[var(--ink-faded)]">Velocità</div>
+                            <div className="text-xs text-[var(--ink-faded)]">Speed</div>
                           </div>
                         </div>
 
                         {/* Ability scores */}
                         <div className="grid grid-cols-6 gap-1 mb-3 text-center text-xs">
                           <div>
-                            <div className="font-semibold text-[var(--ink-faded)]">FOR</div>
+                            <div className="font-semibold text-[var(--ink-faded)]">STR</div>
                             <div className="text-[var(--ink)]">{monster.str} ({calcMod(monster.str || 10)})</div>
                           </div>
                           <div>
-                            <div className="font-semibold text-[var(--ink-faded)]">DES</div>
+                            <div className="font-semibold text-[var(--ink-faded)]">DEX</div>
                             <div className="text-[var(--ink)]">{monster.dex} ({calcMod(monster.dex || 10)})</div>
                           </div>
                           <div>
-                            <div className="font-semibold text-[var(--ink-faded)]">COS</div>
+                            <div className="font-semibold text-[var(--ink-faded)]">CON</div>
                             <div className="text-[var(--ink)]">{monster.con} ({calcMod(monster.con || 10)})</div>
                           </div>
                           <div>
@@ -4146,11 +4146,11 @@ export default function CampaignPage() {
                             <div className="text-[var(--ink)]">{monster.int} ({calcMod(monster.int || 10)})</div>
                           </div>
                           <div>
-                            <div className="font-semibold text-[var(--ink-faded)]">SAG</div>
+                            <div className="font-semibold text-[var(--ink-faded)]">WIS</div>
                             <div className="text-[var(--ink)]">{monster.wis} ({calcMod(monster.wis || 10)})</div>
                           </div>
                           <div>
-                            <div className="font-semibold text-[var(--ink-faded)]">CAR</div>
+                            <div className="font-semibold text-[var(--ink-faded)]">CHA</div>
                             <div className="text-[var(--ink)]">{monster.cha} ({calcMod(monster.cha || 10)})</div>
                           </div>
                         </div>
@@ -4168,7 +4168,7 @@ export default function CampaignPage() {
                             onClick={() => viewMonsterDetails(monster)}
                             className="flex-1 min-h-[40px]"
                           >
-                            Dettagli
+                            Details
                           </Button>
                           <Button
                             variant="outline"
@@ -4182,11 +4182,11 @@ export default function CampaignPage() {
                             variant="outline"
                             size="sm"
                             onClick={() => {
-                              if (confirm('Eliminare questo mostro?')) deleteMonster(monster.id)
+                              if (confirm('Delete this monster?')) deleteMonster(monster.id)
                             }}
                             className="min-h-[40px] text-[var(--coral)] hover:bg-[var(--coral)]/10"
                           >
-                            Elimina
+                            Delete
                           </Button>
                         </div>
                       </CardContent>
@@ -4205,7 +4205,7 @@ export default function CampaignPage() {
                 <div className="flex flex-col md:flex-row gap-4">
                   <div className="flex-1">
                     <Input
-                      placeholder="Cerca incantesimo..."
+                      placeholder="Search spell..."
                       value={spellSearch}
                       onChange={(e) => setSpellSearch(e.target.value)}
                       onKeyDown={(e) => e.key === 'Enter' && handleSpellSearch()}
@@ -4218,10 +4218,10 @@ export default function CampaignPage() {
                       onValueChange={(v) => setSpellFilters(f => ({ ...f, level: v === 'all' ? null : parseInt(v) }))}
                     >
                       <SelectTrigger className="w-[140px] bg-[var(--cream-light)]">
-                        <SelectValue placeholder="Livello" />
+                        <SelectValue placeholder="Level" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tutti i livelli</SelectItem>
+                        <SelectItem value="all">All levels</SelectItem>
                         {SPELL_LEVELS.map(l => (
                           <SelectItem key={l.value} value={l.value.toString()}>{l.label}</SelectItem>
                         ))}
@@ -4232,10 +4232,10 @@ export default function CampaignPage() {
                       onValueChange={(v) => setSpellFilters(f => ({ ...f, school: v === 'all' ? null : v }))}
                     >
                       <SelectTrigger className="w-[150px] bg-[var(--cream-light)]">
-                        <SelectValue placeholder="Scuola" />
+                        <SelectValue placeholder="School" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">Tutte le scuole</SelectItem>
+                        <SelectItem value="all">All schools</SelectItem>
                         {SPELL_SCHOOLS.map(s => (
                           <SelectItem key={s} value={s}>{s}</SelectItem>
                         ))}
@@ -4246,7 +4246,7 @@ export default function CampaignPage() {
                       disabled={searchingSpells}
                       className="btn-primary"
                     >
-                      {searchingSpells ? 'Cercando...' : 'Cerca'}
+                      {searchingSpells ? 'Searching...' : 'Search'}
                     </Button>
                   </div>
                 </div>
@@ -4257,10 +4257,10 @@ export default function CampaignPage() {
                 <div className="parchment-card p-12 text-center">
                   <div className="text-4xl mb-4">📜</div>
                   <p className="text-[var(--ink-light)]">
-                    Cerca un incantesimo per nome, livello o scuola di magia.
+                    Search for a spell by name, level, or school of magic.
                   </p>
                   <p className="text-sm text-[var(--ink-faded)] mt-2">
-                    I risultati vengono salvati in cache per un accesso più veloce.
+                    Results are cached for faster access.
                   </p>
                 </div>
               ) : (
@@ -4280,15 +4280,15 @@ export default function CampaignPage() {
                       <CardContent className="pt-0">
                         <div className="grid grid-cols-2 gap-2 text-xs mb-3">
                           <div>
-                            <span className="text-[var(--ink-faded)]">Tempo:</span>{' '}
+                            <span className="text-[var(--ink-faded)]">Time:</span>{' '}
                             <span className="text-[var(--ink)]">{spell.casting_time}</span>
                           </div>
                           <div>
-                            <span className="text-[var(--ink-faded)]">Gittata:</span>{' '}
+                            <span className="text-[var(--ink-faded)]">Range:</span>{' '}
                             <span className="text-[var(--ink)]">{spell.range}</span>
                           </div>
                           <div>
-                            <span className="text-[var(--ink-faded)]">Durata:</span>{' '}
+                            <span className="text-[var(--ink-faded)]">Duration:</span>{' '}
                             <span className="text-[var(--ink)]">{spell.duration}</span>
                           </div>
                           <div>
@@ -4298,7 +4298,7 @@ export default function CampaignPage() {
                         </div>
                         {spell.requires_concentration && (
                           <span className="inline-block px-2 py-1 text-xs rounded bg-[var(--amber-light)] text-[var(--amber-dark)] mb-2">
-                            Concentrazione
+                            Concentration
                           </span>
                         )}
                         <p className="text-xs text-[var(--ink-light)] line-clamp-3">
@@ -4306,7 +4306,7 @@ export default function CampaignPage() {
                         </p>
                         {spell.dnd_class && (
                           <p className="text-xs text-[var(--ink-faded)] mt-2">
-                            Classi: {spell.dnd_class}
+                            Classes: {spell.dnd_class}
                           </p>
                         )}
                       </CardContent>
@@ -4331,7 +4331,7 @@ export default function CampaignPage() {
                     }}
                     className={raceClassTab === 'races' ? 'btn-primary' : ''}
                   >
-                    Razze
+                    Races
                   </Button>
                   <Button
                     variant={raceClassTab === 'classes' ? 'default' : 'outline'}
@@ -4341,7 +4341,7 @@ export default function CampaignPage() {
                     }}
                     className={raceClassTab === 'classes' ? 'btn-primary' : ''}
                   >
-                    Classi
+                    Classes
                   </Button>
                 </div>
               </div>
@@ -4352,13 +4352,13 @@ export default function CampaignPage() {
                   {loadingRaces ? (
                     <div className="parchment-card p-12 text-center">
                       <div className="text-4xl mb-4 animate-pulse">🧝</div>
-                      <p className="text-[var(--ink-light)]">Caricamento razze...</p>
+                      <p className="text-[var(--ink-light)]">Loading races...</p>
                     </div>
                   ) : races.length === 0 ? (
                     <div className="parchment-card p-12 text-center">
                       <div className="text-4xl mb-4">🧝</div>
                       <p className="text-[var(--ink-light)]">
-                        Clicca &quot;Razze&quot; per caricare le razze da Open5e.
+                        Click "Races" to load races from Open5e.
                       </p>
                     </div>
                   ) : (
@@ -4383,7 +4383,7 @@ export default function CampaignPage() {
                             )}
                             {race.speed && (
                               <p className="text-xs text-[var(--ink-light)] mb-2">
-                                <span className="font-semibold text-[var(--ink-faded)]">Velocità:</span>{' '}
+                                <span className="font-semibold text-[var(--ink-faded)]">Speed:</span>{' '}
                                 {typeof race.speed === 'object'
                                   ? Object.entries(race.speed).map(([k, v]) => `${k}: ${v} ft`).join(', ')
                                   : race.speed}
@@ -4408,13 +4408,13 @@ export default function CampaignPage() {
                   {loadingClasses ? (
                     <div className="parchment-card p-12 text-center">
                       <div className="text-4xl mb-4 animate-pulse">⚔️</div>
-                      <p className="text-[var(--ink-light)]">Caricamento classi...</p>
+                      <p className="text-[var(--ink-light)]">Loading classes...</p>
                     </div>
                   ) : classes.length === 0 ? (
                     <div className="parchment-card p-12 text-center">
                       <div className="text-4xl mb-4">⚔️</div>
                       <p className="text-[var(--ink-light)]">
-                        Clicca &quot;Classi&quot; per caricare le classi da Open5e.
+                        Click "Classes" to load classes from Open5e.
                       </p>
                     </div>
                   ) : (
@@ -4434,22 +4434,22 @@ export default function CampaignPage() {
                           <CardContent className="pt-0">
                             {cls.prof_saving_throws && (
                               <p className="text-xs text-[var(--ink)] mb-2">
-                                <span className="font-semibold">Tiri Salvezza:</span> {cls.prof_saving_throws}
+                                <span className="font-semibold">Saving Throws:</span> {cls.prof_saving_throws}
                               </p>
                             )}
                             {cls.prof_armor && (
                               <p className="text-xs text-[var(--ink-light)] mb-1">
-                                <span className="font-semibold text-[var(--ink-faded)]">Armature:</span> {cls.prof_armor}
+                                <span className="font-semibold text-[var(--ink-faded)]">Armor:</span> {cls.prof_armor}
                               </p>
                             )}
                             {cls.prof_weapons && (
                               <p className="text-xs text-[var(--ink-light)] mb-1">
-                                <span className="font-semibold text-[var(--ink-faded)]">Armi:</span> {cls.prof_weapons}
+                                <span className="font-semibold text-[var(--ink-faded)]">Weapons:</span> {cls.prof_weapons}
                               </p>
                             )}
                             {cls.spellcasting_ability && (
                               <p className="text-xs text-[var(--teal)] mt-2">
-                                Incantatore: {cls.spellcasting_ability}
+                                Spellcaster: {cls.spellcasting_ability}
                               </p>
                             )}
                           </CardContent>
@@ -4481,7 +4481,7 @@ export default function CampaignPage() {
               {/* Speed */}
               {selectedRace.speed && (
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Velocità</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Speed</div>
                   <div className="font-semibold text-[var(--ink)]">
                     {typeof selectedRace.speed === 'object'
                       ? Object.entries(selectedRace.speed).map(([k, v]) => `${k}: ${v} ft`).join(', ')
@@ -4493,7 +4493,7 @@ export default function CampaignPage() {
               {/* Ability Score Increase */}
               {selectedRace.asi_desc && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Incremento Punteggi Caratteristica</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Ability Score Increase</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedRace.asi_desc}</p>
                 </div>
               )}
@@ -4501,7 +4501,7 @@ export default function CampaignPage() {
               {/* Traits */}
               {selectedRace.traits && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Tratti Razziali</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Racial Traits</h4>
                   <p className="text-sm text-[var(--ink-light)] whitespace-pre-wrap">{selectedRace.traits}</p>
                 </div>
               )}
@@ -4509,7 +4509,7 @@ export default function CampaignPage() {
               {/* Languages */}
               {selectedRace.languages && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Linguaggi</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Languages</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedRace.languages}</p>
                 </div>
               )}
@@ -4535,11 +4535,11 @@ export default function CampaignPage() {
               {/* Hit Points */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Dado Vita</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Hit Die</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedClass.hit_dice}</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">PF al 1° Livello</div>
+                  <div className="text-xs text-[var(--ink-faded)]">HP at 1st Level</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedClass.hp_at_1st_level}</div>
                 </div>
               </div>
@@ -4547,21 +4547,21 @@ export default function CampaignPage() {
               {/* Proficiencies */}
               {selectedClass.prof_armor && (
                 <div>
-                  <h4 className="font-semibold text-[var(--teal)] mb-2">Competenza: Armature</h4>
+                  <h4 className="font-semibold text-[var(--teal)] mb-2">Proficiency: Armor</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedClass.prof_armor}</p>
                 </div>
               )}
 
               {selectedClass.prof_weapons && (
                 <div>
-                  <h4 className="font-semibold text-[var(--teal)] mb-2">Competenza: Armi</h4>
+                  <h4 className="font-semibold text-[var(--teal)] mb-2">Proficiency: Weapons</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedClass.prof_weapons}</p>
                 </div>
               )}
 
               {selectedClass.prof_saving_throws && (
                 <div>
-                  <h4 className="font-semibold text-[var(--teal)] mb-2">Tiri Salvezza</h4>
+                  <h4 className="font-semibold text-[var(--teal)] mb-2">Saving Throws</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedClass.prof_saving_throws}</p>
                 </div>
               )}
@@ -4569,7 +4569,7 @@ export default function CampaignPage() {
               {/* Spellcasting */}
               {selectedClass.spellcasting_ability && (
                 <div className="p-3 rounded-lg bg-[var(--amber-light)]">
-                  <div className="text-xs text-[var(--amber-dark)]">Caratteristica da Incantatore</div>
+                  <div className="text-xs text-[var(--amber-dark)]">Spellcasting Ability</div>
                   <div className="font-semibold text-[var(--amber-dark)]">{selectedClass.spellcasting_ability}</div>
                 </div>
               )}
@@ -4577,7 +4577,7 @@ export default function CampaignPage() {
               {/* Archetypes */}
               {selectedClass.archetypes && selectedClass.archetypes.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Archetipi/Sottoclassi</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Archetypes/Subclasses</h4>
                   <div className="space-y-2">
                     {selectedClass.archetypes.map((arch: any, i: number) => (
                       <div key={i} className="text-sm">
@@ -4604,7 +4604,7 @@ export default function CampaignPage() {
             </DialogTitle>
             <DialogDescription>
               {selectedSpell && formatSpellLevel(selectedSpell.level_int)} • {selectedSpell?.school}
-              {selectedSpell?.requires_concentration && ' • Concentrazione'}
+              {selectedSpell?.requires_concentration && ' • Concentration'}
             </DialogDescription>
           </DialogHeader>
 
@@ -4613,26 +4613,26 @@ export default function CampaignPage() {
               {/* Spell Info Grid */}
               <div className="grid grid-cols-2 gap-3">
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Tempo di Lancio</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Casting Time</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedSpell.casting_time}</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Gittata</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Range</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedSpell.range}</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Componenti</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Components</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedSpell.components}</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)]">
-                  <div className="text-xs text-[var(--ink-faded)]">Durata</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Duration</div>
                   <div className="font-semibold text-[var(--ink)]">{selectedSpell.duration}</div>
                 </div>
               </div>
 
               {/* Description */}
               <div>
-                <h4 className="font-semibold text-[var(--coral)] mb-2">Descrizione</h4>
+                <h4 className="font-semibold text-[var(--coral)] mb-2">Description</h4>
                 <p className="text-sm text-[var(--ink-light)] whitespace-pre-wrap">
                   {selectedSpell.description}
                 </p>
@@ -4641,7 +4641,7 @@ export default function CampaignPage() {
               {/* At Higher Levels */}
               {selectedSpell.higher_level && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">A Livelli Superiori</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">At Higher Levels</h4>
                   <p className="text-sm text-[var(--ink-light)] whitespace-pre-wrap">
                     {selectedSpell.higher_level}
                   </p>
@@ -4651,7 +4651,7 @@ export default function CampaignPage() {
               {/* Classes */}
               {selectedSpell.dnd_class && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Classi</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Classes</h4>
                   <p className="text-sm text-[var(--ink-light)]">{selectedSpell.dnd_class}</p>
                 </div>
               )}
@@ -4659,7 +4659,7 @@ export default function CampaignPage() {
               {/* Source */}
               {selectedSpell.document_title && (
                 <p className="text-xs text-[var(--ink-faded)] pt-2 border-t border-[var(--border-decorative)]">
-                  Fonte: {selectedSpell.document_title}
+                  Source: {selectedSpell.document_title}
                 </p>
               )}
             </div>
@@ -4687,31 +4687,31 @@ export default function CampaignPage() {
                   <div className="text-xl font-bold text-[var(--coral)]">
                     {selectedMonster.hit_points || selectedMonster.max_hp}
                   </div>
-                  <div className="text-xs text-[var(--ink-faded)]">Punti Ferita</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Hit Points</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)] text-center">
                   <div className="text-xl font-bold text-[var(--teal)]">
                     {selectedMonster.armor_class}
                   </div>
-                  <div className="text-xs text-[var(--ink-faded)]">Classe Armatura</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Armor Class</div>
                 </div>
                 <div className="p-3 rounded-lg bg-[var(--cream-dark)] text-center">
                   <div className="text-xl font-bold text-[var(--ink)]">
                     {selectedMonster.speed?.walk || selectedMonster.speed}
                   </div>
-                  <div className="text-xs text-[var(--ink-faded)]">Velocità</div>
+                  <div className="text-xs text-[var(--ink-faded)]">Speed</div>
                 </div>
               </div>
 
               {/* Ability scores */}
               <div className="grid grid-cols-6 gap-2 text-center">
                 {[
-                  { key: 'str', label: 'FOR', value: selectedMonster.strength || selectedMonster.str },
-                  { key: 'dex', label: 'DES', value: selectedMonster.dexterity || selectedMonster.dex },
-                  { key: 'con', label: 'COS', value: selectedMonster.constitution || selectedMonster.con },
+                  { key: 'str', label: 'STR', value: selectedMonster.strength || selectedMonster.str },
+                  { key: 'dex', label: 'DEX', value: selectedMonster.dexterity || selectedMonster.dex },
+                  { key: 'con', label: 'CON', value: selectedMonster.constitution || selectedMonster.con },
                   { key: 'int', label: 'INT', value: selectedMonster.intelligence || selectedMonster.int },
-                  { key: 'wis', label: 'SAG', value: selectedMonster.wisdom || selectedMonster.wis },
-                  { key: 'cha', label: 'CAR', value: selectedMonster.charisma || selectedMonster.cha },
+                  { key: 'wis', label: 'WIS', value: selectedMonster.wisdom || selectedMonster.wis },
+                  { key: 'cha', label: 'CHA', value: selectedMonster.charisma || selectedMonster.cha },
                 ].map(stat => (
                   <div key={stat.key} className="p-2 rounded bg-[var(--cream-dark)]">
                     <div className="text-xs font-semibold text-[var(--ink-faded)]">{stat.label}</div>
@@ -4724,7 +4724,7 @@ export default function CampaignPage() {
               {/* Special abilities (Open5e format) */}
               {selectedMonster.special_abilities?.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Abilità Speciali</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Special Abilities</h4>
                   <div className="space-y-2">
                     {selectedMonster.special_abilities.map((ability: any, i: number) => (
                       <div key={i} className="text-sm">
@@ -4739,7 +4739,7 @@ export default function CampaignPage() {
               {/* Actions (Open5e format) */}
               {selectedMonster.actions?.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Azioni</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Actions</h4>
                   <div className="space-y-2">
                     {selectedMonster.actions.map((action: any, i: number) => (
                       <div key={i} className="text-sm">
@@ -4754,7 +4754,7 @@ export default function CampaignPage() {
               {/* Abilities (local DB format) */}
               {selectedMonster.abilities && !selectedMonster.actions && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Abilità e Azioni</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Abilities and Actions</h4>
                   <p className="text-sm text-[var(--ink-light)] whitespace-pre-wrap">
                     {selectedMonster.abilities}
                   </p>
@@ -4764,7 +4764,7 @@ export default function CampaignPage() {
               {/* Legendary Actions */}
               {selectedMonster.legendary_actions?.length > 0 && (
                 <div>
-                  <h4 className="font-semibold text-[var(--coral)] mb-2">Azioni Leggendarie</h4>
+                  <h4 className="font-semibold text-[var(--coral)] mb-2">Legendary Actions</h4>
                   <div className="space-y-2">
                     {selectedMonster.legendary_actions.map((action: any, i: number) => (
                       <div key={i} className="text-sm">
@@ -4779,7 +4779,7 @@ export default function CampaignPage() {
               {/* Source */}
               <div className="pt-3 border-t border-[var(--border-decorative)]">
                 <p className="text-xs text-[var(--ink-faded)]">
-                  Fonte: {selectedMonster.source || selectedMonster.document__title || 'Sconosciuta'}
+                  Source: {selectedMonster.source || selectedMonster.document__title || 'Unknown'}
                 </p>
               </div>
             </div>
@@ -4797,9 +4797,9 @@ export default function CampaignPage() {
       }}>
         <DialogContent className="parchment-card max-w-sm">
           <DialogHeader>
-            <DialogTitle>Avatar di {selectedCharacter?.name}</DialogTitle>
+            <DialogTitle>Avatar for {selectedCharacter?.name}</DialogTitle>
             <DialogDescription>
-              Carica un&apos;immagine personalizzata per il tuo personaggio
+              Upload a custom image for your character
             </DialogDescription>
           </DialogHeader>
 
@@ -4844,7 +4844,7 @@ export default function CampaignPage() {
             >
               <GameIcon name="masks" category="ui" size={32} className="mx-auto mb-2 text-[var(--teal)]" />
               <p className="text-sm text-[var(--ink)]">
-                Clicca per scegliere un&apos;immagine
+                Click to choose an image
               </p>
               <p className="text-xs text-[var(--ink-faded)] mt-1">
                 JPG, PNG, WebP - Max 2MB
@@ -4867,7 +4867,7 @@ export default function CampaignPage() {
                 disabled={uploadingAvatar}
                 className="btn-secondary min-h-[44px] text-[var(--coral)]"
               >
-                Rimuovi
+                Remove
               </Button>
             )}
             <Button
@@ -4875,14 +4875,14 @@ export default function CampaignPage() {
               onClick={() => setAvatarDialogOpen(false)}
               className="btn-secondary min-h-[44px]"
             >
-              Annulla
+              Cancel
             </Button>
             <Button
               onClick={saveAvatar}
               disabled={!avatarPreview || uploadingAvatar || avatarPreview === selectedCharacter?.avatar_url}
               className="btn-primary min-h-[44px]"
             >
-              {uploadingAvatar ? 'Salvataggio...' : 'Salva Avatar'}
+              {uploadingAvatar ? 'Saving...' : 'Save Avatar'}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -4949,7 +4949,7 @@ export default function CampaignPage() {
                             value={editedCharacter.name}
                             onChange={(e) => setEditedCharacter({ ...editedCharacter, name: e.target.value })}
                             className="text-xl font-bold mb-2"
-                            placeholder="Nome personaggio"
+                            placeholder="Character name"
                           />
                           <div className="grid grid-cols-3 gap-2 mb-2">
                             <Select
@@ -4957,7 +4957,7 @@ export default function CampaignPage() {
                               onValueChange={(value) => setEditedCharacter({ ...editedCharacter, race: value })}
                             >
                               <SelectTrigger className="h-9">
-                                <SelectValue placeholder="Razza" />
+                                <SelectValue placeholder="Race" />
                               </SelectTrigger>
                               <SelectContent className="max-h-60">
                                 {Object.entries(DND_RACES).map(([key, race]) => (
@@ -4972,7 +4972,7 @@ export default function CampaignPage() {
                               onValueChange={(value) => setEditedCharacter({ ...editedCharacter, class: value })}
                             >
                               <SelectTrigger className="h-9">
-                                <SelectValue placeholder="Classe" />
+                                <SelectValue placeholder="Class" />
                               </SelectTrigger>
                               <SelectContent>
                                 {Object.entries(DND_CLASSES).map(([key, cls]) => (
@@ -4996,7 +4996,7 @@ export default function CampaignPage() {
                             value={editedCharacter.player_name || ''}
                             onChange={(e) => setEditedCharacter({ ...editedCharacter, player_name: e.target.value })}
                             className="h-9 text-sm"
-                            placeholder="Nome giocatore"
+                            placeholder="Player name"
                           />
                         </>
                       ) : (
@@ -5008,7 +5008,7 @@ export default function CampaignPage() {
                             {char.race} {classInfo?.name || char.class} Lv.{char.level}
                             {char.player_name && (
                               <span className="block text-sm mt-1 text-[var(--ink-light)]">
-                                Giocatore: {char.player_name}
+                                Player: {char.player_name}
                               </span>
                             )}
                           </DialogDescription>
@@ -5029,12 +5029,12 @@ export default function CampaignPage() {
                           onChange={(e) => setEditedCharacter({ ...editedCharacter, armor_class: parseInt(e.target.value) || 10 })}
                           className="text-center h-10 text-lg font-bold"
                         />
-                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">CA</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">AC</div>
                       </>
                     ) : (
                       <>
                         <div className="text-2xl font-bold text-[var(--ink)]">{char.armor_class}</div>
-                        <div className="text-xs text-[var(--ink-light)] uppercase">CA</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase">AC</div>
                       </>
                     )}
                   </div>
@@ -5047,7 +5047,7 @@ export default function CampaignPage() {
                           onChange={(e) => setEditedCharacter({ ...editedCharacter, max_hp: parseInt(e.target.value) || 1 })}
                           className="text-center h-10 text-lg font-bold"
                         />
-                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">PF Max</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">Max HP</div>
                       </>
                     ) : (
                       <>
@@ -5058,7 +5058,7 @@ export default function CampaignPage() {
                         }`}>
                           {char.current_hp}/{char.max_hp}
                         </div>
-                        <div className="text-xs text-[var(--ink-light)] uppercase">PF</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase">HP</div>
                       </>
                     )}
                   </div>
@@ -5091,12 +5091,12 @@ export default function CampaignPage() {
                           onChange={(e) => setEditedCharacter({ ...editedCharacter, speed: parseInt(e.target.value) || 30 })}
                           className="text-center h-10 text-lg font-bold"
                         />
-                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">Vel</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase mt-1">Spd</div>
                       </>
                     ) : (
                       <>
                         <div className="text-2xl font-bold text-[var(--ink)]">{char.speed || 30}ft</div>
-                        <div className="text-xs text-[var(--ink-light)] uppercase">Velocità</div>
+                        <div className="text-xs text-[var(--ink-light)] uppercase">Speed</div>
                       </>
                     )}
                   </div>
@@ -5105,16 +5105,16 @@ export default function CampaignPage() {
                 {/* Ability Scores */}
                 <div className="mt-6">
                   <h4 className="text-sm font-semibold text-[var(--ink)] mb-3 uppercase tracking-wide">
-                    Caratteristiche
+                    Ability Scores
                   </h4>
                   <div className="grid grid-cols-6 gap-2">
                     {[
-                      { key: 'str' as const, label: 'FOR', value: char.str },
-                      { key: 'dex' as const, label: 'DES', value: char.dex },
-                      { key: 'con' as const, label: 'COS', value: char.con },
+                      { key: 'str' as const, label: 'STR', value: char.str },
+                      { key: 'dex' as const, label: 'DEX', value: char.dex },
+                      { key: 'con' as const, label: 'CON', value: char.con },
                       { key: 'int' as const, label: 'INT', value: char.int },
-                      { key: 'wis' as const, label: 'SAG', value: char.wis },
-                      { key: 'cha' as const, label: 'CAR', value: char.cha },
+                      { key: 'wis' as const, label: 'WIS', value: char.wis },
+                      { key: 'cha' as const, label: 'CHA', value: char.cha },
                     ].map((stat) => (
                       <div
                         key={stat.key}
@@ -5146,12 +5146,12 @@ export default function CampaignPage() {
                 {/* Proficiency & Spell Save DC */}
                 <div className="mt-4 flex gap-4">
                   <div className="flex-1 p-3 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)] text-center">
-                    <div className="text-xs text-[var(--ink-light)] uppercase">Bonus Competenza</div>
+                    <div className="text-xs text-[var(--ink-light)] uppercase">Proficiency Bonus</div>
                     <div className="text-xl font-bold text-[var(--teal)]">+{profBonus}</div>
                   </div>
                   {(editingCharacter || char.spell_save_dc) && (
                     <div className="flex-1 p-3 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)] text-center">
-                      <div className="text-xs text-[var(--ink-light)] uppercase">CD Incantesimi</div>
+                      <div className="text-xs text-[var(--ink-light)] uppercase">Spell DC</div>
                       {editingCharacter && editedCharacter ? (
                         <Input
                           type="number"
@@ -5166,7 +5166,7 @@ export default function CampaignPage() {
                     </div>
                   )}
                   <div className="flex-1 p-3 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)] text-center">
-                    <div className="text-xs text-[var(--ink-light)] uppercase">Perc. Passiva</div>
+                    <div className="text-xs text-[var(--ink-light)] uppercase">Passive Perc.</div>
                     {editingCharacter && editedCharacter ? (
                       <Input
                         type="number"
@@ -5185,7 +5185,7 @@ export default function CampaignPage() {
                   <div className="mt-4 p-3 bg-purple-50 rounded-lg border border-purple-200">
                     <div className="flex items-center gap-2 text-[var(--purple-dark)]">
                       <GameIcon name="concentration" category="ui" size={20} />
-                      <span className="font-semibold">Concentrazione:</span>
+                      <span className="font-semibold">Concentration:</span>
                       <span>{char.concentration_spell}</span>
                     </div>
                   </div>
@@ -5196,7 +5196,7 @@ export default function CampaignPage() {
                   <div className="mt-4 p-3 bg-amber-50 rounded-lg border border-amber-200">
                     <h4 className="text-sm font-semibold text-amber-800 mb-2 flex items-center gap-2">
                       <GameIcon name="alert" category="ui" size={18} />
-                      Condizioni Attive
+                      Active Conditions
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {char.conditions?.map((condition: string) => {
@@ -5224,11 +5224,11 @@ export default function CampaignPage() {
                   <div className="mt-4 p-4 bg-red-50 rounded-lg border border-red-200">
                     <h4 className="text-sm font-semibold text-[var(--coral)] mb-3 text-center flex items-center justify-center gap-2">
                       <GameIcon name="skull" category="ui" size={18} />
-                      Tiri Salvezza vs Morte
+                      Death Saving Throws
                     </h4>
                     <div className="flex justify-center gap-8">
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-[var(--teal)]">Successi:</span>
+                        <span className="text-sm text-[var(--teal)]">Successes:</span>
                         {[0, 1, 2].map((i) => (
                           <div
                             key={`success-${i}`}
@@ -5241,7 +5241,7 @@ export default function CampaignPage() {
                         ))}
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm text-[var(--coral)]">Fallimenti:</span>
+                        <span className="text-sm text-[var(--coral)]">Failures:</span>
                         {[0, 1, 2].map((i) => (
                           <div
                             key={`failure-${i}`}
@@ -5268,40 +5268,40 @@ export default function CampaignPage() {
                     <div className="mt-6">
                       <h4 className="text-sm font-semibold text-[var(--ink)] mb-3 uppercase tracking-wide flex items-center gap-2">
                         <GameIcon name="races" category="ui" size={18} className="text-[var(--teal)]" />
-                        Tratti Razziali ({raceData.name})
+                        Racial Traits ({raceData.name})
                       </h4>
                       <div className="p-4 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)] space-y-3">
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Taglia:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Size:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{raceData.size}</span>
                         </div>
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Velocità:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Speed:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{raceData.speed}ft</span>
                         </div>
                         {raceData.darkvision && (
                           <div>
-                            <span className="text-xs text-[var(--ink-light)] uppercase">Scurovisione:</span>
+                            <span className="text-xs text-[var(--ink-light)] uppercase">Darkvision:</span>
                             <span className="ml-2 text-sm text-[var(--ink)]">{raceData.darkvision}ft</span>
                           </div>
                         )}
                         {asiBonuses && (
                           <div>
-                            <span className="text-xs text-[var(--ink-light)] uppercase">Incremento Caratteristiche:</span>
+                            <span className="text-xs text-[var(--ink-light)] uppercase">Ability Score Increase:</span>
                             <span className="ml-2 text-sm text-[var(--ink)]">{asiBonuses}</span>
                             {raceData.asiChoice && (
                               <span className="ml-2 text-xs text-amber-600">
-                                (+{raceData.asiChoice.count}×{raceData.asiChoice.bonus} a scelta)
+                                (+{raceData.asiChoice.count}×{raceData.asiChoice.bonus} of choice)
                               </span>
                             )}
                           </div>
                         )}
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Linguaggi:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Languages:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{raceData.languages.join(', ')}</span>
                         </div>
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase block mb-1">Tratti:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase block mb-1">Traits:</span>
                           <p className="text-sm text-[var(--ink)]">{raceData.traits.join(', ')}</p>
                         </div>
                       </div>
@@ -5314,12 +5314,12 @@ export default function CampaignPage() {
                   <div className="mt-6">
                     <h4 className="text-sm font-semibold text-[var(--ink)] mb-3 uppercase tracking-wide flex items-center gap-2">
                       <GameIcon name={classInfo?.icon || 'classes'} category="classes" size={18} className="text-[var(--coral)]" />
-                      Feature di Classe ({characterClassData.name})
+                      Class Features ({characterClassData.name})
                     </h4>
                     <div className="p-4 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)] space-y-3">
                       {characterClassData.hit_dice && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Dado Vita:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Hit Die:</span>
                           <span className="ml-2 text-sm font-semibold text-[var(--ink)]">
                             {char.level}{characterClassData.hit_dice}
                           </span>
@@ -5327,31 +5327,31 @@ export default function CampaignPage() {
                       )}
                       {characterClassData.hp_at_1st_level && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">PF al 1° Livello:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">HP at 1st Level:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{characterClassData.hp_at_1st_level}</span>
                         </div>
                       )}
                       {characterClassData.prof_armor && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Armature:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Armor:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{characterClassData.prof_armor}</span>
                         </div>
                       )}
                       {characterClassData.prof_weapons && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Armi:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Weapons:</span>
                           <span className="ml-2 text-sm text-[var(--ink)]">{characterClassData.prof_weapons}</span>
                         </div>
                       )}
                       {characterClassData.prof_saving_throws && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Tiri Salvezza:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Saving Throws:</span>
                           <span className="ml-2 text-sm font-semibold text-[var(--teal)]">{characterClassData.prof_saving_throws}</span>
                         </div>
                       )}
                       {characterClassData.spellcasting_ability && (
                         <div>
-                          <span className="text-xs text-[var(--ink-light)] uppercase">Caratteristica da Incantatore:</span>
+                          <span className="text-xs text-[var(--ink-light)] uppercase">Spellcasting Ability:</span>
                           <span className="ml-2 text-sm font-semibold text-[var(--purple-dark)]">{characterClassData.spellcasting_ability}</span>
                         </div>
                       )}
@@ -5364,7 +5364,7 @@ export default function CampaignPage() {
                   <div className="mt-6">
                     <h4 className="text-sm font-semibold text-[var(--ink)] mb-3 uppercase tracking-wide flex items-center gap-2">
                       <GameIcon name={classInfo?.icon || 'classes'} category="classes" size={18} className="text-amber-500" />
-                      Risorse di Classe
+                      Class Resources
                     </h4>
                     <div className="p-4 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)]">
                       {(() => {
@@ -5374,13 +5374,13 @@ export default function CampaignPage() {
                           return (
                             <div className="text-center py-4">
                               <p className="text-sm text-[var(--ink-light)] mb-3">
-                                Nessuna risorsa inizializzata
+                                No resources initialized
                               </p>
                               <Button
                                 onClick={() => initializeResources(char)}
                                 className="btn-secondary text-sm"
                               >
-                                Inizializza Risorse
+                                Initialize Resources
                               </Button>
                             </div>
                           )
@@ -5446,7 +5446,7 @@ export default function CampaignPage() {
                                 style={{ borderColor: '#f59e0b', color: '#d97706' }}
                               >
                                 <GameIcon name="hourglass" category="ui" size={16} className="mr-2" />
-                                Riposo Breve
+                                Short Rest
                               </Button>
                               <Button
                                 variant="outline"
@@ -5455,7 +5455,7 @@ export default function CampaignPage() {
                                 style={{ borderColor: '#3b82f6', color: '#2563eb' }}
                               >
                                 <GameIcon name="rest" category="ui" size={16} className="mr-2" />
-                                Riposo Lungo
+                                Long Rest
                               </Button>
                             </div>
                           </div>
@@ -5470,7 +5470,7 @@ export default function CampaignPage() {
                   <div className="flex items-center justify-between mb-3">
                     <h4 className="text-sm font-semibold text-[var(--ink)] uppercase tracking-wide flex items-center gap-2">
                       <GameIcon name="magic" category="ui" size={18} className="text-[var(--purple-dark)]" />
-                      Incantesimi
+                      Spells
                     </h4>
                     <Button
                       variant="outline"
@@ -5478,15 +5478,15 @@ export default function CampaignPage() {
                       onClick={() => setAddSpellDialogOpen(true)}
                       className="text-xs"
                     >
-                      + Aggiungi
+                      + Add
                     </Button>
                   </div>
                   <div className="p-4 bg-[var(--parchment-light)] rounded-lg border border-[var(--border-decorative)]">
                     {loadingCharacterSpells ? (
-                      <p className="text-sm text-[var(--ink-light)] text-center py-4">Caricamento...</p>
+                      <p className="text-sm text-[var(--ink-light)] text-center py-4">Loading...</p>
                     ) : characterSpells.length === 0 ? (
                       <p className="text-sm text-[var(--ink-light)] text-center py-4">
-                        Nessun incantesimo assegnato
+                        No spells assigned
                       </p>
                     ) : (
                       <div className="space-y-3">
@@ -5497,7 +5497,7 @@ export default function CampaignPage() {
                           return (
                             <div key={level}>
                               <h5 className="text-xs font-semibold text-[var(--ink-light)] uppercase mb-2">
-                                {level === 0 ? 'Trucchetti' : `${level}° Livello`}
+                                {level === 0 ? 'Cantrips' : `${level}° Level`}
                               </h5>
                               <div className="flex flex-wrap gap-2">
                                 {spellsAtLevel.map(spell => (
@@ -5537,21 +5537,21 @@ export default function CampaignPage() {
                 <Dialog open={addSpellDialogOpen} onOpenChange={setAddSpellDialogOpen}>
                   <DialogContent className="max-w-lg max-h-[80vh] overflow-y-auto">
                     <DialogHeader>
-                      <DialogTitle>Aggiungi Incantesimo</DialogTitle>
+                      <DialogTitle>Add Spell</DialogTitle>
                       <DialogDescription>
-                        Cerca un incantesimo da aggiungere a {char.name}
+                        Search for a spell to add to {char.name}
                       </DialogDescription>
                     </DialogHeader>
                     <div className="space-y-4">
                       <div className="flex gap-2">
                         <Input
-                          placeholder="Cerca incantesimo..."
+                          placeholder="Search spell..."
                           value={spellSearch}
                           onChange={(e) => setSpellSearch(e.target.value)}
                           onKeyDown={(e) => e.key === 'Enter' && handleSpellSearch()}
                         />
                         <Button onClick={handleSpellSearch} disabled={searchingSpells}>
-                          {searchingSpells ? '...' : 'Cerca'}
+                          {searchingSpells ? '...' : 'Search'}
                         </Button>
                       </div>
                       <div className="flex gap-2">
@@ -5560,10 +5560,10 @@ export default function CampaignPage() {
                           onValueChange={(v) => setSpellFilters({ ...spellFilters, level: v === 'all' ? null : parseInt(v) })}
                         >
                           <SelectTrigger className="w-[120px]">
-                            <SelectValue placeholder="Livello" />
+                            <SelectValue placeholder="Level" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="all">Tutti</SelectItem>
+                            <SelectItem value="all">All</SelectItem>
                             {SPELL_LEVELS.map(l => (
                               <SelectItem key={l.value} value={l.value.toString()}>{l.label}</SelectItem>
                             ))}
@@ -5574,10 +5574,10 @@ export default function CampaignPage() {
                           onValueChange={(v) => setSpellFilters({ ...spellFilters, school: v === 'all' ? null : v })}
                         >
                           <SelectTrigger className="w-[140px]">
-                            <SelectValue placeholder="Scuola" />
+                            <SelectValue placeholder="School" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="all">Tutte</SelectItem>
+                            <SelectItem value="all">All</SelectItem>
                             {SPELL_SCHOOLS.map(s => (
                               <SelectItem key={s} value={s}>{s}</SelectItem>
                             ))}
@@ -5598,14 +5598,14 @@ export default function CampaignPage() {
                                   <div>
                                     <p className="font-medium text-sm">{spell.name}</p>
                                     <p className="text-xs text-gray-500">
-                                      {spell.level_int === 0 ? 'Trucchetto' : `${spell.level_int}° livello`} • {spell.school}
+                                      {spell.level_int === 0 ? 'Cantrip' : `Level ${spell.level_int}`} • {spell.school}
                                     </p>
                                   </div>
                                   {alreadyAdded ? (
-                                    <span className="text-xs text-gray-400">Già aggiunto</span>
+                                    <span className="text-xs text-gray-400">Already added</span>
                                   ) : (
                                     <Button size="sm" variant="outline" disabled={addingSpellToCharacter}>
-                                      {addingSpellToCharacter ? '...' : 'Aggiungi'}
+                                      {addingSpellToCharacter ? '...' : 'Add'}
                                     </Button>
                                   )}
                                 </div>
@@ -5631,7 +5631,7 @@ export default function CampaignPage() {
                           value={editedCharacter.notes || ''}
                           onChange={(e) => setEditedCharacter({ ...editedCharacter, notes: e.target.value })}
                           className="w-full min-h-[100px] p-2 border border-[var(--border-decorative)] rounded bg-white text-sm resize-none focus:outline-none focus:ring-2 focus:ring-[var(--teal)]"
-                          placeholder="Note sul personaggio..."
+                          placeholder="Notes about the character..."
                         />
                       ) : (
                         <p className="text-sm text-[var(--ink)] whitespace-pre-wrap">{char.notes}</p>
@@ -5652,13 +5652,13 @@ export default function CampaignPage() {
                         onClick={cancelEditingCharacter}
                         className="btn-secondary min-h-[44px]"
                       >
-                        Annulla
+                        Cancel
                       </Button>
                       <Button
                         onClick={updateCharacter}
                         className="btn-primary min-h-[44px]"
                       >
-                        Salva Modifiche
+                        Save Changes
                       </Button>
                     </>
                   ) : (
@@ -5668,7 +5668,7 @@ export default function CampaignPage() {
                         onClick={() => setViewingCharacterDetails(false)}
                         className="btn-secondary min-h-[44px]"
                       >
-                        Chiudi
+                        Close
                       </Button>
                       <Button
                         variant="outline"
@@ -5684,7 +5684,7 @@ export default function CampaignPage() {
                         className="btn-primary min-h-[44px]"
                       >
                         <GameIcon name="quill" category="ui" size={18} className="mr-2" />
-                        Modifica
+                        Edit
                       </Button>
                     </>
                   )}
@@ -5711,10 +5711,10 @@ export default function CampaignPage() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <GameIcon name="scroll" category="ui" size={20} className="text-[var(--teal)]" />
-              Vista Giocatore
+              Player View
             </DialogTitle>
             <DialogDescription>
-              Questa è la scheda come la vede il giocatore
+              This is the character sheet as the player sees it
             </DialogDescription>
           </DialogHeader>
           {viewingCharacterSheet && (

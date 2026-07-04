@@ -36,7 +36,7 @@ export function UseDots({ current, max, className, size = 'md' }: UseDotsProps) 
               ? 'bg-current shadow-sm' // Filled dot (available)
               : 'border-2 border-current bg-transparent' // Empty dot (used)
           )}
-          aria-label={i < current ? 'Uso disponibile' : 'Uso consumato'}
+          aria-label={i < current ? 'Use available' : 'Use consumed'}
         />
       ))}
     </div>

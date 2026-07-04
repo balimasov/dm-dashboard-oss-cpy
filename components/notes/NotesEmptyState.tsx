@@ -11,7 +11,7 @@ interface NotesEmptyStateProps {
 
 export function NotesEmptyState({
   onCreateNote,
-  message = 'Seleziona una nota dalla sidebar o creane una nuova'
+  message = 'Select a note from the sidebar or create a new one'
 }: NotesEmptyStateProps) {
   return (
     <div className="h-full flex flex-col items-center justify-center p-8 text-center">
@@ -19,7 +19,7 @@ export function NotesEmptyState({
         <GameIcon name="book" category="ui" size={32} className="text-[var(--ink-light)]" />
       </div>
       <h3 className="text-lg font-display text-[var(--ink)] mb-2">
-        Nessuna nota selezionata
+        No note selected
       </h3>
       <p className="text-sm text-[var(--ink-light)] max-w-xs mb-6">
         {message}
@@ -27,7 +27,7 @@ export function NotesEmptyState({
       {onCreateNote && (
         <Button onClick={onCreateNote} className="gap-2">
           <Plus size={16} />
-          Crea Nota
+          Create Note
         </Button>
       )}
     </div>

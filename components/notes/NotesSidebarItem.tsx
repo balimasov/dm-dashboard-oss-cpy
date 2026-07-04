@@ -66,11 +66,11 @@ export function NotesSidebarItem({ note, isSelected, onClick, onUnlink }: NotesS
         {/* Reveal badge */}
         {note.is_revealed ? (
           <Badge variant="outline" className="shrink-0 text-[10px] px-1.5 py-0 h-5 bg-[var(--teal)]/10 text-[var(--teal)] border-[var(--teal)]/30">
-            Rivelato
+            Revealed
           </Badge>
         ) : (
           <Badge variant="outline" className="shrink-0 text-[10px] px-1.5 py-0 h-5 bg-[var(--paper)] text-[var(--ink-light)] border-[var(--border)]">
-            Nascosto
+            Hidden
           </Badge>
         )}
       </button>
@@ -83,7 +83,7 @@ export function NotesSidebarItem({ note, isSelected, onClick, onUnlink }: NotesS
             onUnlink()
           }}
           className="opacity-0 group-hover:opacity-100 p-1.5 rounded-md text-[var(--ink-light)] hover:bg-red-50 hover:text-red-500 transition-all"
-          title="Scollega da questo atto"
+          title="Unlink from this act"
         >
           <Unlink size={14} />
         </button>

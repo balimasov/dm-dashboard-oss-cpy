@@ -282,7 +282,7 @@ export default function CharacterHeader({ character, onUpdate, readOnly = false 
         {character.is_concentrating && character.concentration_spell && (
           <div className="flex items-center gap-2 text-sm bg-purple-600/10 p-2 rounded-lg">
             <GameIcon name="book" category="ui" size={14} className="text-purple-600" />
-            <span className="text-[var(--ink-faded)]">Concentrazione:</span>
+            <span className="text-[var(--ink-faded)]">Concentration:</span>
             <span className="text-purple-600 font-medium">{character.concentration_spell}</span>
           </div>
         )}

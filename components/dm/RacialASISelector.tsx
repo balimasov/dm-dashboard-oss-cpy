@@ -58,7 +58,7 @@ export default function RacialASISelector({
   return (
     <div className="space-y-3">
       <div className="text-sm text-[var(--ink-light)]">
-        Scegli {count} attribut{count === 1 ? 'o' : 'i'} per +{bonus} ciascuno:
+        Choose {count} abilit{count === 1 ? 'y' : 'ies'} for +{bonus} each:
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -69,7 +69,7 @@ export default function RacialASISelector({
               onChange={(e) => handleSelectionChange(index, e.target.value as AbilityName | '')}
               className="px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-[var(--ink)] text-sm focus:outline-none focus:ring-1 focus:ring-[var(--teal)]"
             >
-              <option value="">Scegli...</option>
+              <option value="">Choose...</option>
               {getOptionsForIndex(index).map(ability => (
                 <option key={ability} value={ability}>
                   {ABILITY_LABELS[ability].full} ({ABILITY_LABELS[ability].short})
@@ -84,7 +84,7 @@ export default function RacialASISelector({
       {/* Validation message */}
       {selections.filter(s => s !== '').length < count && (
         <div className="text-xs text-[var(--health-mid)]">
-          Seleziona {count - selections.filter(s => s !== '').length} altr{count - selections.filter(s => s !== '').length === 1 ? 'o attributo' : 'i attributi'}
+          Select {count - selections.filter(s => s !== '').length} more abilit{count - selections.filter(s => s !== '').length === 1 ? 'y' : 'ies'}
         </div>
       )}
     </div>

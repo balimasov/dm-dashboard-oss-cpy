@@ -57,7 +57,7 @@ function FeatureCard({
                 onClick={() => setExpanded(!expanded)}
                 className="text-xs text-[var(--teal)] hover:underline mt-1"
               >
-                {expanded ? 'Mostra meno' : 'Mostra tutto'}
+                {expanded ? 'Show less' : 'Show all'}
               </button>
             )}
           </div>
@@ -70,9 +70,9 @@ function FeatureCard({
               {uses.current}/{uses.max}
             </div>
             <div className="text-xs text-[var(--ink-faded)]">
-              {uses.recharge === 'short' && 'Riposo breve'}
-              {uses.recharge === 'long' && 'Riposo lungo'}
-              {uses.recharge === 'dawn' && 'Alba'}
+              {uses.recharge === 'short' && 'Short rest'}
+              {uses.recharge === 'long' && 'Long rest'}
+              {uses.recharge === 'dawn' && 'Dawn'}
             </div>
           </div>
         )}
@@ -101,22 +101,22 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
     // Common features for specific classes
     if (charClass === 'rogue') {
       features.push({
-        title: 'Attacco Furtivo',
-        description: `Una volta per turno, puoi infliggere 1d6 danni extra a una creatura che colpisci con un attacco se hai vantaggio al tiro. Il bersaglio deve essere colpito da un'arma con accuratezza o da lancio. Non hai bisogno di vantaggio se un altro nemico del bersaglio si trova entro 1,5 metri da esso.`,
+        title: 'Sneak Attack',
+        description: `Once per turn, you can deal an extra 1d6 damage to a creature you hit with an attack if you have advantage on the attack roll. The attack must use a finesse or ranged weapon. You don't need advantage if another enemy of the target is within 5 feet of it.`,
         icon: 'dagger',
       })
       features.push({
-        title: 'Gergo dei Ladri',
+        title: "Thieves' Cant",
         description:
-          'Conosci il gergo dei ladri, un misto segreto di dialetto, slang e codici che ti permette di nascondere messaggi in conversazioni apparentemente normali. Comprendi anche segnali e simboli segreti usati dai ladri.',
+          "You know thieves' cant, a secret mix of dialect, jargon, and code that lets you hide messages in seemingly normal conversation. You also understand a set of secret signs and symbols used by thieves.",
         icon: 'scroll',
       })
 
       if (level >= 2) {
         features.push({
-          title: 'Azione Astuta',
+          title: 'Cunning Action',
           description:
-            'Puoi usare un\'azione bonus ad ogni turno in combattimento per Scattare, Disimpegnarsi o Nascondersi.',
+            'You can use a bonus action on each of your turns in combat to Dash, Disengage, or Hide.',
           icon: 'running',
         })
       }
@@ -124,9 +124,9 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
 
     if (charClass === 'paladin') {
       features.push({
-        title: 'Percezione del Divino',
+        title: 'Divine Sense',
         description:
-          'Come azione, percepisci celestiali, immondi e non morti entro 18 metri. Puoi usare questa abilità un numero di volte pari a 1 + il tuo modificatore di Carisma.',
+          'As an action, you can sense celestials, fiends, and undead within 60 feet of you. You can use this ability a number of times equal to 1 + your Charisma modifier.',
         icon: 'eye',
       })
     }
@@ -134,9 +134,9 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
     if (charClass === 'barbarian') {
       if (level >= 1) {
         features.push({
-          title: 'Ira',
+          title: 'Rage',
           description:
-            'In battaglia, combatti con ferocia primordiale. Durante il tuo turno, puoi entrare in ira come azione bonus. In ira, ottieni vantaggio ai tiri per colpire di Forza, bonus ai danni di Forza e resistenza ai danni fisici.',
+            'In battle, you fight with primal ferocity. On your turn, you can enter a rage as a bonus action. While raging, you gain advantage on Strength-based attack rolls, a bonus to Strength damage, and resistance to physical damage.',
           icon: 'fire',
         })
       }
@@ -147,7 +147,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         features.push({
           title: 'Second Wind',
           description:
-            'Hai una riserva limitata di stamina. Durante il tuo turno, puoi usare un\'azione bonus per recuperare PF pari a 1d10 + il tuo livello da guerriero. Puoi usare questa abilità una volta per riposo breve o lungo.',
+            'You have a limited well of stamina. On your turn, you can use a bonus action to regain HP equal to 1d10 + your fighter level. You can use this feature once per short or long rest.',
           icon: 'heart',
         })
       }
@@ -163,92 +163,92 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
 
     if (race?.includes('elf')) {
       features.push({
-        title: 'Scurovisione',
+        title: 'Darkvision',
         description:
-          'Puoi vedere in condizioni di luce fioca entro 18 metri come se fosse luce intensa, e al buio come se fosse luce fioca. Non puoi discernere i colori al buio, solo sfumature di grigio.',
+          "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
         icon: 'eye',
       })
       features.push({
-        title: 'Ascendenza Fatata',
+        title: 'Fey Ancestry',
         description:
-          'Hai vantaggio ai tiri salvezza contro charme e non puoi essere addormentato magicamente.',
+          "You have advantage on saving throws against being charmed, and magic can't put you to sleep.",
         icon: 'sparkles',
       })
       features.push({
         title: 'Trance',
         description:
-          'Gli elfi non dormono. Meditano in trance per 4 ore al giorno, ottenendo gli stessi benefici di 8 ore di sonno per un umano.',
+          "Elves don't sleep. Instead, they meditate in a trance for 4 hours a day, gaining the same benefit a human gets from 8 hours of sleep.",
         icon: 'moon',
       })
     }
 
     if (race?.includes('dwarf')) {
       features.push({
-        title: 'Scurovisione',
+        title: 'Darkvision',
         description:
-          'Puoi vedere in condizioni di luce fioca entro 18 metri come se fosse luce intensa, e al buio come se fosse luce fioca. Non puoi discernere i colori al buio, solo sfumature di grigio.',
+          "You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.",
         icon: 'eye',
       })
       features.push({
-        title: 'Resilienza Nanica',
-        description: 'Hai vantaggio ai tiri salvezza contro veleno e resistenza ai danni da veleno.',
+        title: 'Dwarven Resilience',
+        description: 'You have advantage on saving throws against poison, and resistance to poison damage.',
         icon: 'shield',
       })
     }
 
     if (race?.includes('halfling')) {
       features.push({
-        title: 'Fortunato',
+        title: 'Lucky',
         description:
-          'Quando ottieni un 1 naturale in un tiro per colpire, tiro abilità o tiro salvezza, puoi ritirare il dado. Devi usare il nuovo risultato.',
+          'When you roll a 1 on an attack roll, ability check, or saving throw, you can reroll the die. You must use the new roll.',
         icon: 'dice',
       })
       features.push({
-        title: 'Coraggioso',
-        description: 'Hai vantaggio ai tiri salvezza contro paura.',
+        title: 'Brave',
+        description: 'You have advantage on saving throws against being frightened.',
         icon: 'shield',
       })
       features.push({
-        title: 'Agilità Halfling',
+        title: 'Halfling Nimbleness',
         description:
-          'Puoi muoverti attraverso lo spazio di qualsiasi creatura di taglia superiore alla tua.',
+          'You can move through the space of any creature that is of a size larger than yours.',
         icon: 'running',
       })
     }
 
     if (race?.includes('human')) {
       features.push({
-        title: 'Versatilità Umana',
+        title: 'Human Versatility',
         description:
-          'Gli umani sono adattabili e diversificati. Ottieni competenza in un\'abilità a tua scelta.',
+          'Humans are adaptable and diverse. You gain proficiency in one skill of your choice.',
         icon: 'star',
       })
     }
 
     if (race?.includes('dragonborn')) {
       features.push({
-        title: 'Arma a Soffio',
+        title: 'Breath Weapon',
         description:
-          'Puoi usare la tua azione per esalare energia distruttiva. La forma, la dimensione e il tipo di danno dipendono dal tipo di drago da cui discendi.',
+          'You can use your action to exhale destructive energy. The shape, size, and damage type depend on the type of dragon you descend from.',
         icon: 'fire',
       })
       features.push({
-        title: 'Resistenza ai Danni',
-        description: 'Hai resistenza al tipo di danno associato alla tua discendenza dracomica.',
+        title: 'Damage Resistance',
+        description: 'You have resistance to the damage type associated with your draconic ancestry.',
         icon: 'shield',
       })
     }
 
     if (race?.includes('tiefling')) {
       features.push({
-        title: 'Scurovisione',
+        title: 'Darkvision',
         description:
-          'Grazie alla tua eredità infernale, puoi vedere al buio entro 18 metri.',
+          'Thanks to your infernal heritage, you can see in the dark within 60 feet.',
         icon: 'eye',
       })
       features.push({
-        title: 'Resistenza Infernale',
-        description: 'Hai resistenza ai danni da fuoco.',
+        title: 'Hellish Resistance',
+        description: 'You have resistance to fire damage.',
         icon: 'fire',
       })
     }
@@ -268,7 +268,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="energy" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Risorse di Classe</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Class Resources</h3>
           </div>
           <div className="space-y-3">
             {classResources.map((resource) => (
@@ -294,7 +294,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="scroll" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Privilegi di Classe</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Class Features</h3>
           </div>
           <div className="space-y-3">
             {classFeatures.map((feature, index) => (
@@ -302,7 +302,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
                 key={index}
                 title={feature.title}
                 description={feature.description}
-                source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Classe'}
+                source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Class'}
                 icon={feature.icon}
               />
             ))}
@@ -315,12 +315,12 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="sword" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Stile di Combattimento</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Fighting Style</h3>
           </div>
           <FeatureCard
             title={hasFightingStyle}
-            description="Hai adottato uno stile di combattimento particolare che ti garantisce benefici specifici."
-            source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Classe'}
+            description="You have adopted a particular fighting style that grants you specific benefits."
+            source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Class'}
             icon="sword"
           />
         </div>
@@ -331,12 +331,12 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="book" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Sottoclasse</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Subclass</h3>
           </div>
           <FeatureCard
             title={hasSubclass}
-            description={`Hai scelto la sottoclasse ${hasSubclass}.`}
-            source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Classe'}
+            description={`You have chosen the ${hasSubclass} subclass.`}
+            source={character.class ? character.class.charAt(0).toUpperCase() + character.class.slice(1) : 'Class'}
             icon="book"
           />
         </div>
@@ -347,14 +347,14 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="sparkles" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Invocazioni Arcane</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Eldritch Invocations</h3>
           </div>
           <div className="space-y-3">
             {eldritchInvocations.map((invocation, index) => (
               <FeatureCard
                 key={index}
                 title={invocation}
-                description="Invocazione arcana ottenuta dal tuo patrono."
+                description="Eldritch invocation obtained from your patron."
                 source="Warlock"
                 icon="sparkles"
               />
@@ -368,7 +368,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
         <div>
           <div className="flex items-center gap-2 mb-4">
             <GameIcon name="user" category="ui" size={24} className="text-[var(--teal)]" />
-            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Tratti Razziali</h3>
+            <h3 className="text-lg font-display font-bold text-[var(--ink)]">Racial Traits</h3>
           </div>
           <div className="space-y-3">
             {raceFeatures.map((feature, index) => (
@@ -376,7 +376,7 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
                 key={index}
                 title={feature.title}
                 description={feature.description}
-                source={character.race?.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'Razza'}
+                source={character.race?.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') || 'Race'}
                 icon={feature.icon}
               />
             ))}
@@ -394,10 +394,10 @@ export default function FeaturesPanel({ character, readOnly = false }: FeaturesP
           <div className="parchment-card p-8 text-center">
             <GameIcon name="book" category="ui" size={48} className="text-[var(--ink-faded)] mx-auto mb-4" />
             <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-2">
-              Nessun Privilegio Disponibile
+              No Features Available
             </h3>
             <p className="text-[var(--ink-light)] text-sm">
-              I privilegi di classe e razza verranno visualizzati qui quando disponibili.
+              Class and race features will be displayed here when available.
             </p>
           </div>
         )}

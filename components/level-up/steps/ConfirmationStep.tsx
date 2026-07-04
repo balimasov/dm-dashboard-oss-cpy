@@ -49,9 +49,9 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
       <Card className="bg-gradient-to-r from-primary/10 to-primary/5">
         <CardContent className="pt-6">
           <div className="flex items-center justify-center gap-4 text-2xl font-bold">
-            <span>Livello {character.level}</span>
+            <span>Level {character.level}</span>
             <ArrowRight className="w-6 h-6 text-primary" />
-            <span className="text-primary">Livello {state.targetLevel}</span>
+            <span className="text-primary">Level {state.targetLevel}</span>
           </div>
         </CardContent>
       </Card>
@@ -61,14 +61,14 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
         <CardHeader className="pb-2">
           <CardTitle className="text-base flex items-center gap-2">
             <Heart className="w-5 h-5 text-red-500" />
-            Punti Ferita
+            Hit Points
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex items-center justify-between">
             <div className="text-sm">
               <p className="text-muted-foreground">
-                {hpRoll} (d{hitDie}{state.useAverage ? ' media' : ''}) + {conModifier} (COS)
+                {hpRoll} (d{hitDie}{state.useAverage ? ' average' : ''}) + {conModifier} (CON)
               </p>
             </div>
             <div className="text-right">
@@ -87,7 +87,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-yellow-500" />
-              Abilità
+              Features
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -103,7 +103,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
             {state.selectedFightingStyle && (
               <div className="flex items-center gap-2">
                 <Swords className="w-4 h-4 text-slate-500" />
-                <span className="font-medium">Stile di Combattimento:</span>
+                <span className="font-medium">Fighting Style:</span>
                 <Badge>{getChoiceName('fighting_style', state.selectedFightingStyle)}</Badge>
               </div>
             )}
@@ -112,7 +112,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
             {state.selectedSubclass && (
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-blue-500" />
-                <span className="font-medium">Sottoclasse:</span>
+                <span className="font-medium">Subclass:</span>
                 <Badge variant="outline">{state.selectedSubclass}</Badge>
               </div>
             )}
@@ -122,7 +122,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   <Wand2 className="w-4 h-4 text-purple-500" />
-                  <span className="font-medium">Invocazioni Occulte:</span>
+                  <span className="font-medium">Eldritch Invocations:</span>
                 </div>
                 <div className="flex flex-wrap gap-1 ml-6">
                   {state.selectedInvocations.map(inv => (
@@ -143,7 +143,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
           <CardHeader className="pb-2">
             <CardTitle className="text-base flex items-center gap-2">
               <Wand2 className="w-5 h-5 text-purple-500" />
-              Nuovi Incantesimi
+              New Spells
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -168,9 +168,9 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
           onCheckedChange={(checked) => updateState({ fullHeal: checked as boolean })}
         />
         <Label htmlFor="full-heal" className="flex-1 cursor-pointer">
-          <span className="font-medium">Ripristina tutti i PF</span>
+          <span className="font-medium">Restore all HP</span>
           <p className="text-sm text-muted-foreground">
-            Porta i PF attuali al nuovo massimo ({newMaxHP})
+            Bring current HP to the new maximum ({newMaxHP})
           </p>
         </Label>
       </div>
@@ -184,7 +184,7 @@ export function ConfirmationStep({ character, state, updateState }: Confirmation
               <p className="text-2xl font-bold text-primary">{newMaxHP}</p>
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">HP Attuali</p>
+              <p className="text-sm text-muted-foreground">Current HP</p>
               <p className="text-2xl font-bold">
                 {state.fullHeal ? newMaxHP : (character.current_hp ?? 10) + hpIncrease}
               </p>

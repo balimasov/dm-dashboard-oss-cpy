@@ -16,42 +16,42 @@ interface GlossaryProps {
 
 const terms: GlossaryTerm[] = [
   // Combat
-  { term: 'AC (Classe Armatura)', definition: 'Il numero che un attacco deve raggiungere o superare per colpirti.', category: 'combat' },
-  { term: 'Attacco Opportunità', definition: 'Reazione per attaccare un nemico che esce dalla tua portata senza Disimpegno.', category: 'combat' },
-  { term: 'Copertura', definition: 'Mezza copertura (+2 AC), tre quarti (+5 AC), totale (non puoi essere bersagliato).', category: 'combat' },
-  { term: 'Iniziativa', definition: 'Tiro all\'inizio del combattimento per determinare l\'ordine dei turni.', category: 'combat' },
-  { term: 'Round', definition: 'Un ciclo completo di turni di tutti i partecipanti al combattimento (~6 secondi).', category: 'combat' },
+  { term: 'AC (Armor Class)', definition: 'The number an attack must reach or exceed to hit you.', category: 'combat' },
+  { term: 'Attack of Opportunity', definition: 'A reaction to attack an enemy that leaves your reach without Disengaging.', category: 'combat' },
+  { term: 'Cover', definition: 'Half cover (+2 AC), three-quarters cover (+5 AC), total cover (you can\'t be targeted).', category: 'combat' },
+  { term: 'Initiative', definition: 'Roll at the start of combat to determine turn order.', category: 'combat' },
+  { term: 'Round', definition: 'A complete cycle of turns for all combat participants (~6 seconds).', category: 'combat' },
 
   // Magic
-  { term: 'Concentrazione', definition: 'Alcuni incantesimi richiedono concentrazione. Puoi concentrarti su un solo incantesimo alla volta.', category: 'magic' },
-  { term: 'Componenti', definition: 'V = Verbale, S = Somatica (gesti), M = Materiale. Necessari per lanciare.', category: 'magic' },
-  { term: 'Cantrip', definition: 'Incantesimo di livello 0, lanciabile a volontà senza consumare slot.', category: 'magic' },
-  { term: 'Spell Save DC', definition: 'La difficoltà che i nemici devono superare per resistere ai tuoi incantesimi.', category: 'magic' },
-  { term: 'Slot Incantesimo', definition: 'Risorse limitate per lanciare incantesimi di livello 1+. Si ricaricano con riposo lungo.', category: 'magic' },
+  { term: 'Concentration', definition: 'Some spells require concentration. You can only concentrate on one spell at a time.', category: 'magic' },
+  { term: 'Components', definition: 'V = Verbal, S = Somatic (gestures), M = Material. Required to cast.', category: 'magic' },
+  { term: 'Cantrip', definition: 'A level 0 spell, castable at will without using a spell slot.', category: 'magic' },
+  { term: 'Spell Save DC', definition: 'The difficulty enemies must beat to resist your spells.', category: 'magic' },
+  { term: 'Spell Slot', definition: 'Limited resources for casting level 1+ spells. They recharge on a long rest.', category: 'magic' },
 
   // General
-  { term: 'Tiro Salvezza', definition: 'Tiro per evitare o ridurre effetti negativi (veleni, trappole, incantesimi).', category: 'general' },
-  { term: 'Prova di Abilità', definition: 'd20 + modificatore abilità. Usato per azioni fuori dal combattimento.', category: 'general' },
-  { term: 'Competenza', definition: 'Bonus che aggiungi a tiri in cui sei addestrato. Aumenta con il livello.', category: 'general' },
-  { term: 'Ispirazione', definition: 'Risorsa speciale data dal DM. Puoi usarla per ritirare un dado.', category: 'general' },
-  { term: 'CD (Classe Difficoltà)', definition: 'Il numero da raggiungere o superare per avere successo in un\'azione.', category: 'general' },
+  { term: 'Saving Throw', definition: 'A roll to avoid or reduce negative effects (poisons, traps, spells).', category: 'general' },
+  { term: 'Ability Check', definition: 'd20 + ability modifier. Used for actions outside of combat.', category: 'general' },
+  { term: 'Proficiency', definition: 'Bonus you add to rolls you are trained in. Increases with level.', category: 'general' },
+  { term: 'Inspiration', definition: 'A special resource granted by the DM. You can use it to reroll a die.', category: 'general' },
+  { term: 'DC (Difficulty Class)', definition: 'The number to reach or exceed to succeed at an action.', category: 'general' },
 
   // Formulas & Calculations
-  { term: 'Modificatore di Abilità', definition: 'Formula: (Punteggio - 10) ÷ 2. Esempio: Forza 16 → (16-10)÷2 = +3. Questo modificatore si aggiunge ai tiri che usano quella caratteristica.', category: 'formulas' },
-  { term: 'Bonus di Competenza', definition: 'Lv. 1-4: +2 | Lv. 5-8: +3 | Lv. 9-12: +4 | Lv. 13-16: +5 | Lv. 17-20: +6. Si aggiunge a abilità, armi e TS in cui sei competente.', category: 'formulas' },
-  { term: 'Tiro di Attacco con Arma', definition: 'Formula: d20 + modificatore FOR/DES + competenza (se competente). Le armi Accurate ti permettono di usare DES invece di FOR.', category: 'formulas' },
-  { term: 'Tiro di Attacco con Incantesimo', definition: 'Formula: d20 + modificatore caratteristica incantatore + competenza. La caratteristica dipende dalla classe (INT/SAG/CAR).', category: 'formulas' },
-  { term: 'CD Incantesimi', definition: 'Formula: 8 + modificatore incantatore + competenza. I nemici devono superare questa CD con un tiro salvezza per resistere.', category: 'formulas' },
-  { term: 'Calcolo Abilità', definition: 'Formula: d20 + modificatore caratteristica + competenza (se competente) + expertise (se hai expertise). Passa il mouse sulle abilità per vedere i dettagli.', category: 'formulas' },
-  { term: 'Expertise', definition: 'Privilegi di Ladro/Bardo. Aggiungi il bonus di competenza DUE VOLTE invece di una. Esempio: Lv.5 con expertise = +6 invece di +3.', category: 'formulas' },
-  { term: 'Caratteristica Incantatore', definition: 'Ogni classe usa una caratteristica specifica: Mago (INT), Chierico/Druido (SAG), Bardo/Stregone/Warlock/Paladino (CAR).', category: 'formulas' },
+  { term: 'Ability Modifier', definition: 'Formula: (Score - 10) ÷ 2. Example: Strength 16 → (16-10)÷2 = +3. This modifier is added to rolls that use that ability.', category: 'formulas' },
+  { term: 'Proficiency Bonus', definition: 'Lv. 1-4: +2 | Lv. 5-8: +3 | Lv. 9-12: +4 | Lv. 13-16: +5 | Lv. 17-20: +6. Added to skills, weapons, and saving throws you are proficient in.', category: 'formulas' },
+  { term: 'Weapon Attack Roll', definition: 'Formula: d20 + STR/DEX modifier + proficiency (if proficient). Finesse weapons let you use DEX instead of STR.', category: 'formulas' },
+  { term: 'Spell Attack Roll', definition: 'Formula: d20 + spellcasting ability modifier + proficiency. The ability depends on your class (INT/WIS/CHA).', category: 'formulas' },
+  { term: 'Spell Save DC Calculation', definition: 'Formula: 8 + spellcasting modifier + proficiency. Enemies must beat this DC with a saving throw to resist.', category: 'formulas' },
+  { term: 'Skill Check Calculation', definition: 'Formula: d20 + ability modifier + proficiency (if proficient) + expertise (if you have expertise). Hover over skills to see the details.', category: 'formulas' },
+  { term: 'Expertise', definition: 'Rogue/Bard feature. Add your proficiency bonus TWICE instead of once. Example: Lv.5 with expertise = +6 instead of +3.', category: 'formulas' },
+  { term: 'Spellcasting Ability', definition: 'Each class uses a specific ability: Wizard (INT), Cleric/Druid (WIS), Bard/Sorcerer/Warlock/Paladin (CHA).', category: 'formulas' },
 ]
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
-  combat: { label: 'Combattimento', color: 'text-[var(--coral)]' },
-  magic: { label: 'Magia', color: 'text-purple-600' },
-  general: { label: 'Generale', color: 'text-blue-600' },
-  formulas: { label: 'Calcoli e Formule', color: 'text-[var(--teal)]' },
+  combat: { label: 'Combat', color: 'text-[var(--coral)]' },
+  magic: { label: 'Magic', color: 'text-purple-600' },
+  general: { label: 'General', color: 'text-blue-600' },
+  formulas: { label: 'Calculations & Formulas', color: 'text-[var(--teal)]' },
 }
 
 export default function Glossary({ defaultCollapsed = false }: GlossaryProps) {
@@ -75,11 +75,11 @@ export default function Glossary({ defaultCollapsed = false }: GlossaryProps) {
       >
         <h3 className="text-lg font-display font-semibold text-[var(--ink)] flex items-center gap-2">
           <GameIcon name="book" category="ui" size={20} className="text-[var(--teal)]" />
-          Glossario D&D
+          D&D Glossary
         </h3>
         <div className="flex items-center gap-2">
           <span className="text-xs text-[var(--ink-faded)]">
-            {isCollapsed ? 'Espandi' : 'Comprimi'}
+            {isCollapsed ? 'Expand' : 'Collapse'}
           </span>
           <ChevronDown
             className={`w-5 h-5 text-[var(--ink-light)] transition-transform duration-200 ${
@@ -100,7 +100,7 @@ export default function Glossary({ defaultCollapsed = false }: GlossaryProps) {
           <div className="space-y-2 mb-4">
             <input
               type="text"
-              placeholder="Cerca termine..."
+              placeholder="Search term..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-[var(--ink)] placeholder-[var(--ink-faded)] text-sm focus:outline-none focus:ring-1 focus:ring-[var(--teal)]"
@@ -116,7 +116,7 @@ export default function Glossary({ defaultCollapsed = false }: GlossaryProps) {
                       : 'bg-[var(--cream-dark)] text-[var(--ink-light)] hover:bg-[var(--ink)]/10'
                   }`}
                 >
-                  {cat === 'all' ? 'Tutti' : categoryLabels[cat].label}
+                  {cat === 'all' ? 'All' : categoryLabels[cat].label}
                 </button>
               ))}
             </div>
@@ -136,7 +136,7 @@ export default function Glossary({ defaultCollapsed = false }: GlossaryProps) {
             ))}
             {filteredTerms.length === 0 && (
               <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-                Nessun termine trovato
+                No terms found
               </p>
             )}
           </div>

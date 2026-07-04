@@ -81,12 +81,12 @@ export default function CharacterPreview() {
         .eq('id', characterId)
         .single()
 
-      if (charError) throw new Error('Personaggio non trovato')
-      if (!charData) throw new Error('Personaggio non trovato')
+      if (charError) throw new Error('Character not found')
+      if (!charData) throw new Error('Character not found')
 
       // Verify character belongs to this campaign
       if (charData.campaign_id !== campaignId) {
-        throw new Error('Personaggio non appartiene a questa campagna')
+        throw new Error('Character does not belong to this campaign')
       }
 
       setCharacter(charData)
@@ -182,7 +182,7 @@ export default function CharacterPreview() {
       }
     } catch (err) {
       console.error('Error loading data:', err)
-      setError(err instanceof Error ? err.message : 'Errore nel caricamento')
+      setError(err instanceof Error ? err.message : 'Error loading data')
     } finally {
       setLoading(false)
     }
@@ -240,7 +240,7 @@ export default function CharacterPreview() {
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <GameIcon name="d20" category="ui" size={40} className="text-[var(--teal)] animate-pulse" />
-          <span className="text-[var(--ink-light)]">Caricamento...</span>
+          <span className="text-[var(--ink-light)]">Loading...</span>
         </div>
       </div>
     )
@@ -250,13 +250,13 @@ export default function CharacterPreview() {
     return (
       <div className="min-h-screen bg-[var(--cream)] flex items-center justify-center">
         <div className="text-center space-y-4">
-          <div className="text-[var(--coral)] text-lg">{error || 'Personaggio non trovato'}</div>
+          <div className="text-[var(--coral)] text-lg">{error || 'Character not found'}</div>
           <Link
             href={`/campaigns/${campaignId}?tab=party`}
             className="inline-flex items-center gap-2 text-[var(--teal)] hover:underline"
           >
             <ArrowLeft size={16} />
-            Torna alla campagna
+            Back to campaign
           </Link>
         </div>
       </div>
@@ -312,14 +312,14 @@ export default function CharacterPreview() {
           <Link
             href={`/campaigns/${campaignId}?tab=party`}
             className="p-2 -ml-2 rounded-lg hover:bg-[var(--cream-dark)] transition-colors"
-            title="Torna alla campagna"
+            title="Back to campaign"
           >
             <ArrowLeft size={20} className="text-[var(--ink-light)]" />
           </Link>
           <div className="text-center flex-1">
             <h1 className="text-lg font-display font-bold text-[var(--ink)]">{character.name}</h1>
             <p className="text-xs text-[var(--ink-light)]">
-              {campaign?.name || 'Campagna'} • <span className="text-[var(--teal)]">Preview DM</span>
+              {campaign?.name || 'Campaign'} • <span className="text-[var(--teal)]">DM Preview</span>
             </p>
           </div>
           <div className="text-xs text-[var(--ink-faded)] bg-[var(--teal)]/10 px-2 py-1 rounded">
@@ -338,43 +338,43 @@ export default function CharacterPreview() {
                 value="stats"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Statistiche
+                Stats
               </TabsTrigger>
               <TabsTrigger
                 value="actions"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Azioni
+                Actions
               </TabsTrigger>
               <TabsTrigger
                 value="spells"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Incantesimi
+                Spells
               </TabsTrigger>
               <TabsTrigger
                 value="inventory"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Inventario
+                Inventory
               </TabsTrigger>
               <TabsTrigger
                 value="features"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Privilegi
+                Features
               </TabsTrigger>
               <TabsTrigger
                 value="notes"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Note
+                Notes
               </TabsTrigger>
               <TabsTrigger
                 value="campaign"
                 className="min-h-[44px] rounded-none border-b-2 border-transparent data-[state=active]:border-[var(--teal)] data-[state=active]:bg-transparent data-[state=active]:text-[var(--teal)] px-3 sm:px-4 text-sm sm:text-base whitespace-nowrap flex-shrink-0"
               >
-                Campagna
+                Campaign
               </TabsTrigger>
             </TabsList>
           </div>
@@ -385,7 +385,7 @@ export default function CharacterPreview() {
             <TabsContent value="stats" className="space-y-4 mt-0">
               {/* Ability Scores Grid */}
               <div className="parchment-card p-4">
-                <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-3">Punteggi di Caratteristica</h3>
+                <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-3">Ability Scores</h3>
                 <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
                   {abilities.map((abilityData) => (
                     <TooltipProvider key={abilityData.ability}>
@@ -411,7 +411,7 @@ export default function CharacterPreview() {
 
                             {/* Formula */}
                             <div className="bg-white/10 p-2 rounded text-xs font-mono mb-3 text-[var(--cream)]">
-                              (Punteggio - 10) ÷ 2 = Modificatore
+                              (Score - 10) ÷ 2 = Modifier
                             </div>
 
                             {/* Calculation */}
@@ -425,7 +425,7 @@ export default function CharacterPreview() {
                             {/* Related skills */}
                             <div className="pt-3 border-t border-[var(--cream)]/30">
                               <div className="font-semibold text-xs mb-1 text-[var(--cream)]">
-                                Abilità {abilityData.color.name}:
+                                {abilityData.color.name} Skills:
                               </div>
                               <div className="space-y-0.5 text-xs text-[var(--cream)]/80">
                                 {getSkillsForAbility(abilityData.ability).map((skillName) => (
@@ -446,10 +446,10 @@ export default function CharacterPreview() {
 
               {/* Combat Stats */}
               <div className="parchment-card p-4">
-                <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-3">Statistiche di Combattimento</h3>
+                <h3 className="text-lg font-display font-bold text-[var(--ink)] mb-3">Combat Stats</h3>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                   <div className="text-sm">
-                    <span className="text-[var(--ink-faded)]">Percezione Passiva</span>
+                    <span className="text-[var(--ink-faded)]">Passive Perception</span>
                     <div className="text-xl font-bold text-[var(--ink)]">{character.passive_perception}</div>
                   </div>
                   {character.spell_save_dc && spellcastingAbility && (
@@ -457,22 +457,22 @@ export default function CharacterPreview() {
                       <Tooltip delayDuration={300}>
                         <TooltipTrigger asChild>
                           <div className="text-sm cursor-help">
-                            <span className="text-[var(--ink-faded)]">CD Tiro Salvezza</span>
+                            <span className="text-[var(--ink-faded)]">Spell Save DC</span>
                             <div className="text-xl font-bold text-[var(--ink)]">{character.spell_save_dc}</div>
                           </div>
                         </TooltipTrigger>
                         <TooltipContent side="bottom" align="center">
                           <FormulaBreakdown
-                            title="CD Tiro Salvezza Incantesimi"
-                            formula="8 + mod. Incantatore + Competenza"
+                            title="Spell Save DC"
+                            formula="8 + Spellcasting mod. + Proficiency"
                             breakdown={[
                               { label: 'Base', value: 8 },
                               {
-                                label: `Mod. ${getAbilityColor(spellcastingAbility).name}`,
+                                label: `${getAbilityColor(spellcastingAbility).name} mod.`,
                                 value: spellcastingMod,
                                 color: getAbilityColor(spellcastingAbility),
                               },
-                              { label: 'Competenza', value: proficiencyBonus },
+                              { label: 'Proficiency', value: proficiencyBonus },
                             ]}
                             total={character.spell_save_dc}
                             characterClass={character.class || ''}
@@ -486,7 +486,7 @@ export default function CharacterPreview() {
                       <Tooltip delayDuration={300}>
                         <TooltipTrigger asChild>
                           <div className="text-sm cursor-help">
-                            <span className="text-[var(--ink-faded)]">Attacco Incantesimi</span>
+                            <span className="text-[var(--ink-faded)]">Spell Attack</span>
                             <div className="text-xl font-bold text-[var(--ink)]">
                               {spellAttackBonus >= 0 ? '+' : ''}
                               {spellAttackBonus}
@@ -495,15 +495,15 @@ export default function CharacterPreview() {
                         </TooltipTrigger>
                         <TooltipContent side="bottom" align="center">
                           <FormulaBreakdown
-                            title="Bonus Attacco con Incantesimo"
-                            formula="mod. Incantatore + Competenza"
+                            title="Spell Attack Bonus"
+                            formula="Spellcasting mod. + Proficiency"
                             breakdown={[
                               {
-                                label: `Mod. ${getAbilityColor(spellcastingAbility).name}`,
+                                label: `${getAbilityColor(spellcastingAbility).name} mod.`,
                                 value: spellcastingMod,
                                 color: getAbilityColor(spellcastingAbility),
                               },
-                              { label: 'Competenza', value: proficiencyBonus },
+                              { label: 'Proficiency', value: proficiencyBonus },
                             ]}
                             total={spellAttackBonus}
                             characterClass={character.class || ''}

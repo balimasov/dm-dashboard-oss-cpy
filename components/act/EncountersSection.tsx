@@ -96,7 +96,7 @@ export function EncountersSection({
           <div className="flex items-center justify-between">
             <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center gap-2">
               <GameIcon name="dragon" category="ui" size={20} className="text-[var(--coral)]" />
-              Incontri
+              Encounters
               <span className="text-sm font-normal text-[var(--ink-light)]">
                 ({encounters.length})
               </span>
@@ -106,7 +106,7 @@ export function EncountersSection({
               size="sm"
               className="bg-[var(--coral)] hover:bg-[var(--coral)]/90"
             >
-              + Incontro
+              + Encounter
             </Button>
           </div>
         </CardHeader>
@@ -118,7 +118,7 @@ export function EncountersSection({
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium text-[var(--coral)] flex items-center gap-2">
                     <span className="w-2 h-2 bg-[var(--coral)] rounded-full animate-pulse" />
-                    In Corso ({activeEncounters.length})
+                    In Progress ({activeEncounters.length})
                   </h4>
                   {activeEncounters.map(encounter => (
                     <EncounterCard
@@ -139,7 +139,7 @@ export function EncountersSection({
               {plannedEncounters.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium text-[var(--teal)]">
-                    Pianificati ({plannedEncounters.length})
+                    Planned ({plannedEncounters.length})
                   </h4>
                   {plannedEncounters.map(encounter => (
                     <EncounterCard
@@ -160,7 +160,7 @@ export function EncountersSection({
               {completedEncounters.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-sm font-medium text-green-600">
-                    Completati ({completedEncounters.length})
+                    Completed ({completedEncounters.length})
                   </h4>
                   {completedEncounters.map(encounter => (
                     <EncounterCard
@@ -181,10 +181,10 @@ export function EncountersSection({
             <div className="text-center py-8">
               <GameIcon name="dragon" category="ui" size={40} className="text-[var(--ink-faded)] mx-auto mb-3" />
               <p className="text-[var(--ink-light)]">
-                Nessun incontro per questo atto.
+                No encounters for this act.
               </p>
               <p className="text-sm text-[var(--ink-faded)]">
-                Clicca "+ Incontro" per aggiungerne uno.
+                Click "+ Encounter" to add one.
               </p>
             </div>
           )}
@@ -197,35 +197,35 @@ export function EncountersSection({
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <GameIcon name="dragon" category="ui" size={20} />
-              Nuovo Incontro
+              New Encounter
             </DialogTitle>
             <DialogDescription>
-              Crea un nuovo incontro per questo atto.
+              Create a new encounter for this act.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Nome *</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Name *</label>
               <Input
                 value={newEncounter.name}
                 onChange={(e) => setNewEncounter(prev => ({ ...prev, name: e.target.value }))}
-                placeholder="Nome dell'incontro"
+                placeholder="Encounter name"
                 autoFocus
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-sm text-[var(--ink-light)] mb-1 block">Luogo</label>
+                <label className="text-sm text-[var(--ink-light)] mb-1 block">Location</label>
                 <Input
                   value={newEncounter.location}
                   onChange={(e) => setNewEncounter(prev => ({ ...prev, location: e.target.value }))}
-                  placeholder="Dove avviene l'incontro"
+                  placeholder="Where the encounter takes place"
                 />
               </div>
               <div>
-                <label className="text-sm text-[var(--ink-light)] mb-1 block">Difficoltà</label>
+                <label className="text-sm text-[var(--ink-light)] mb-1 block">Difficulty</label>
                 <Select
                   value={newEncounter.difficulty}
                   onValueChange={(value) => setNewEncounter(prev => ({ ...prev, difficulty: value }))}
@@ -245,21 +245,21 @@ export function EncountersSection({
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Descrizione</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Description</label>
               <Textarea
                 value={newEncounter.description}
                 onChange={(e) => setNewEncounter(prev => ({ ...prev, description: e.target.value }))}
-                placeholder="Descrizione dell'incontro..."
+                placeholder="Encounter description..."
                 rows={4}
               />
             </div>
 
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Note DM</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">DM Notes</label>
               <Textarea
                 value={newEncounter.notes}
                 onChange={(e) => setNewEncounter(prev => ({ ...prev, notes: e.target.value }))}
-                placeholder="Note per il DM..."
+                placeholder="Notes for the DM..."
                 rows={3}
               />
             </div>
@@ -267,10 +267,10 @@ export function EncountersSection({
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleCreate} disabled={creating || !newEncounter.name.trim()}>
-              {creating ? 'Creazione...' : 'Crea Incontro'}
+              {creating ? 'Creating...' : 'Create Encounter'}
             </Button>
           </DialogFooter>
         </DialogContent>

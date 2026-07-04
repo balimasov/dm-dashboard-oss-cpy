@@ -27,11 +27,11 @@ export default function PlayerLoginPage() {
         router.push('/player/dashboard')
         router.refresh()
       } else {
-        setError(data.error || 'Codice non valido')
+        setError(data.error || 'Invalid code')
         setLoading(false)
       }
     } catch {
-      setError('Errore di connessione')
+      setError('Connection error')
       setLoading(false)
     }
   }
@@ -48,9 +48,9 @@ export default function PlayerLoginPage() {
         <div className="bg-stone-900 border border-stone-800 rounded-lg p-8 shadow-xl">
           <div className="text-center mb-8">
             <div className="text-5xl mb-4">🎭</div>
-            <h1 className="text-2xl font-bold text-emerald-500 mb-2">Portale Giocatore</h1>
+            <h1 className="text-2xl font-bold text-emerald-500 mb-2">Player Portal</h1>
             <p className="text-stone-400 text-sm">
-              Inserisci il codice fornito dal tuo Dungeon Master
+              Enter the code provided by your Dungeon Master
             </p>
           </div>
 
@@ -60,7 +60,7 @@ export default function PlayerLoginPage() {
                 type="text"
                 value={accessCode}
                 onChange={(e) => handleCodeChange(e.target.value)}
-                placeholder="CODICE ACCESSO"
+                placeholder="ACCESS CODE"
                 className="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-center text-xl tracking-widest font-mono"
                 autoFocus
                 maxLength={8}
@@ -68,7 +68,7 @@ export default function PlayerLoginPage() {
                 autoCapitalize="characters"
               />
               <p className="text-stone-500 text-xs text-center mt-2">
-                8 caratteri alfanumerici
+                8 alphanumeric characters
               </p>
             </div>
 
@@ -81,13 +81,13 @@ export default function PlayerLoginPage() {
               disabled={loading || accessCode.length !== 8}
               className="w-full py-3 bg-emerald-600 hover:bg-emerald-500 disabled:bg-stone-700 disabled:text-stone-500 text-white font-medium rounded-lg transition-colors"
             >
-              {loading ? 'Accesso...' : 'Entra nella campagna'}
+              {loading ? 'Signing in...' : 'Enter Campaign'}
             </button>
           </form>
 
           <div className="mt-6 pt-6 border-t border-stone-800">
             <p className="text-stone-500 text-xs text-center">
-              Non hai un codice? Chiedilo al tuo DM!
+              Don't have a code? Ask your DM!
             </p>
           </div>
         </div>

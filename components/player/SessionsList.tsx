@@ -22,10 +22,10 @@ export default function SessionsList({ sessions }: SessionsListProps) {
       <div className="parchment-card p-4">
         <h3 className="text-lg font-display font-semibold text-[var(--ink)] mb-4 flex items-center gap-2">
           <GameIcon name="scroll" category="ui" size={20} className="text-[var(--teal)]" />
-          Sessioni
+          Sessions
         </h3>
         <p className="text-[var(--ink-faded)] text-sm text-center py-4">
-          Nessuna sessione registrata ancora
+          No sessions recorded yet
         </p>
       </div>
     )
@@ -40,10 +40,10 @@ export default function SessionsList({ sessions }: SessionsListProps) {
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-lg font-display font-semibold text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="scroll" category="ui" size={20} className="text-[var(--teal)]" />
-            Sessioni
+            Sessions
           </h3>
           <span className="text-xs text-[var(--health-mid)] bg-amber-100 px-2 py-1 rounded font-medium">
-            {totalXP} XP totali
+            {totalXP} total XP
           </span>
         </div>
 
@@ -62,7 +62,7 @@ export default function SessionsList({ sessions }: SessionsListProps) {
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-[var(--ink)] font-medium">
-                      Sessione #{session.session_number}
+                      Session #{session.session_number}
                     </span>
                     {(session.xp_awarded ?? 0) > 0 && (
                       <span className="text-xs text-[var(--health-mid)] font-medium">+{session.xp_awarded} XP</span>
@@ -70,7 +70,7 @@ export default function SessionsList({ sessions }: SessionsListProps) {
                   </div>
                   {session.play_date && (
                     <div className="text-xs text-[var(--ink-faded)] mt-1">
-                      {new Date(session.play_date).toLocaleDateString('it-IT', {
+                      {new Date(session.play_date).toLocaleDateString('en-US', {
                         weekday: 'short',
                         day: 'numeric',
                         month: 'short',
@@ -99,7 +99,7 @@ export default function SessionsList({ sessions }: SessionsListProps) {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <GameIcon name="scroll" category="ui" size={20} className="text-[var(--teal)]" />
-              Sessione #{selectedSession?.session_number}
+              Session #{selectedSession?.session_number}
             </DialogTitle>
           </DialogHeader>
 
@@ -109,7 +109,7 @@ export default function SessionsList({ sessions }: SessionsListProps) {
             <div className="flex items-center justify-between text-sm">
               {selectedSession?.play_date && (
                 <span className="text-[var(--ink-light)]">
-                  {new Date(selectedSession.play_date).toLocaleDateString('it-IT', {
+                  {new Date(selectedSession.play_date).toLocaleDateString('en-US', {
                     weekday: 'long',
                     day: 'numeric',
                     month: 'long',
@@ -129,7 +129,7 @@ export default function SessionsList({ sessions }: SessionsListProps) {
               <div className="bg-[var(--cream-dark)] rounded-lg p-4">
                 <h4 className="text-sm font-medium text-[var(--ink)] mb-2 flex items-center gap-2">
                   <GameIcon name="quill" category="ui" size={14} className="text-[var(--teal)]" />
-                  Resoconto della Sessione
+                  Session Summary
                 </h4>
                 <p className="text-[var(--ink-light)] text-sm whitespace-pre-wrap leading-relaxed">
                   {selectedSession.summary}

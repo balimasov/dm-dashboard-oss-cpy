@@ -94,7 +94,7 @@ export function NotesByTypeSection({
         <CardHeader className="pb-3">
           <CardTitle className="text-lg font-display text-[var(--ink)] flex items-center gap-2">
             <GameIcon name="quill" category="ui" size={20} className="text-[var(--teal)]" />
-            Note
+            Notes
             <span className="text-sm font-normal text-[var(--ink-light)]">
               ({totalNotes})
             </span>
@@ -145,7 +145,7 @@ export function NotesByTypeSection({
                       }}
                       className="mr-2 text-[var(--teal)] hover:text-[var(--teal)] hover:bg-[var(--teal)]/10"
                     >
-                      + Nota
+                      + Note
                     </Button>
                   </div>
 
@@ -164,7 +164,7 @@ export function NotesByTypeSection({
                         ))
                       ) : (
                         <p className="text-[var(--ink-light)] italic text-sm py-2 text-center">
-                          Nessuna nota di tipo {type.label.toLowerCase()}.
+                          No notes of type {type.label.toLowerCase()}.
                         </p>
                       )}
                     </div>
@@ -186,20 +186,20 @@ export function NotesByTypeSection({
                 category="ui"
                 size={20}
               />
-              Nuova Nota
+              New Note
             </DialogTitle>
             <DialogDescription>
-              Tipo: {noteTypes.find(t => t.value === createForType)?.label}
+              Type: {noteTypes.find(t => t.value === createForType)?.label}
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-4 py-4">
             <div>
-              <label className="text-sm text-[var(--ink-light)] mb-1 block">Titolo *</label>
+              <label className="text-sm text-[var(--ink-light)] mb-1 block">Title *</label>
               <Input
                 value={newNote.title}
                 onChange={(e) => setNewNote(prev => ({ ...prev, title: e.target.value }))}
-                placeholder="Titolo della nota"
+                placeholder="Note title"
                 autoFocus
               />
             </div>
@@ -208,12 +208,12 @@ export function NotesByTypeSection({
             <div>
               <label className="text-sm text-[var(--ink-light)] mb-1 flex items-center gap-2">
                 <GameIcon name="skull" category="ui" size={14} className="text-[var(--coral)]" />
-                Appunti DM (privati)
+                DM Notes (private)
               </label>
               <Textarea
                 value={newNote.dm_notes}
                 onChange={(e) => setNewNote(prev => ({ ...prev, dm_notes: e.target.value }))}
-                placeholder="Note solo per il DM (non visibili ai giocatori)..."
+                placeholder="Notes for the DM only (not visible to players)..."
                 rows={4}
                 className="resize-none border-[var(--coral)]/30"
               />
@@ -223,27 +223,27 @@ export function NotesByTypeSection({
             <div>
               <label className="text-sm text-[var(--ink-light)] mb-1 flex items-center gap-2">
                 <GameIcon name="book" category="ui" size={14} className="text-[var(--teal)]" />
-                Contenuto Giocatori
+                Player Content
               </label>
               <Textarea
                 value={newNote.content}
                 onChange={(e) => setNewNote(prev => ({ ...prev, content: e.target.value }))}
-                placeholder="Contenuto visibile ai giocatori (se rivelato)..."
+                placeholder="Content visible to players (if revealed)..."
                 rows={5}
                 className="resize-none border-[var(--teal)]/30"
               />
               <p className="text-xs text-[var(--ink-light)] mt-1">
-                Potrai caricare un&apos;immagine dopo aver creato la nota (tramite Modifica)
+                You'll be able to upload an image after creating the note (via Edit)
               </p>
             </div>
           </div>
 
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateDialogOpen(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button onClick={handleCreate} disabled={creating || !newNote.title.trim()}>
-              {creating ? 'Creazione...' : 'Crea Nota'}
+              {creating ? 'Creating...' : 'Create Note'}
             </Button>
           </DialogFooter>
         </DialogContent>

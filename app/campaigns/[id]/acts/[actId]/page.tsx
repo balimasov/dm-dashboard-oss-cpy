@@ -19,27 +19,27 @@ import { GameIcon } from '@/components/icons/GameIcon'
 
 // Note types - same as in campaign page
 export const NOTE_TYPES = [
-  { value: 'general', label: 'Generale', icon: 'book' },
-  { value: 'npc', label: 'PNG', icon: 'masks' },
-  { value: 'location', label: 'Luogo', icon: 'scroll' },
+  { value: 'general', label: 'General', icon: 'book' },
+  { value: 'npc', label: 'NPC', icon: 'masks' },
+  { value: 'location', label: 'Location', icon: 'scroll' },
   { value: 'quest', label: 'Quest', icon: 'combat' },
-  { value: 'secret', label: 'Segreto', icon: 'skull' },
+  { value: 'secret', label: 'Secret', icon: 'skull' },
   { value: 'lore', label: 'Lore', icon: 'dragon' },
 ] as const
 
 // Encounter difficulties
 export const DIFFICULTIES = [
-  { value: 'easy', label: 'Facile', color: 'text-green-600' },
-  { value: 'medium', label: 'Medio', color: 'text-yellow-600' },
-  { value: 'hard', label: 'Difficile', color: 'text-orange-600' },
-  { value: 'deadly', label: 'Mortale', color: 'text-red-600' },
+  { value: 'easy', label: 'Easy', color: 'text-green-600' },
+  { value: 'medium', label: 'Medium', color: 'text-yellow-600' },
+  { value: 'hard', label: 'Hard', color: 'text-orange-600' },
+  { value: 'deadly', label: 'Deadly', color: 'text-red-600' },
 ] as const
 
 // Encounter statuses
 export const STATUSES = [
-  { value: 'planned', label: 'Pianificato', color: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
-  { value: 'active', label: 'In Corso', color: 'bg-[var(--coral)]/10 text-[var(--coral)]' },
-  { value: 'completed', label: 'Completato', color: 'bg-green-100 text-green-700' },
+  { value: 'planned', label: 'Planned', color: 'bg-[var(--teal)]/10 text-[var(--teal)]' },
+  { value: 'active', label: 'In Progress', color: 'bg-[var(--coral)]/10 text-[var(--coral)]' },
+  { value: 'completed', label: 'Completed', color: 'bg-green-100 text-green-700' },
 ] as const
 
 export default function ActDetailPage() {
@@ -106,7 +106,7 @@ export default function ActDetailPage() {
         .single()
 
       if (actError) throw actError
-      if (!actData) throw new Error('Atto non trovato')
+      if (!actData) throw new Error('Act not found')
 
       setAct(actData)
 
@@ -182,7 +182,7 @@ export default function ActDetailPage() {
 
     } catch (err) {
       console.error('Error fetching act data:', err)
-      setError(err instanceof Error ? err.message : 'Errore nel caricamento')
+      setError(err instanceof Error ? err.message : 'Error loading data')
     } finally {
       setLoading(false)
     }
@@ -229,7 +229,7 @@ export default function ActDetailPage() {
       .insert({
         campaign_id: campaignId,
         act: act.act_number,
-        title: noteData.title || 'Nuova Nota',
+        title: noteData.title || 'New Note',
         content: noteData.content || '',
         dm_notes: noteData.dm_notes || null,
         note_type: noteData.note_type || 'general',
@@ -324,7 +324,7 @@ export default function ActDetailPage() {
       .insert({
         campaign_id: campaignId,
         act: act.act_number,
-        name: encounterData.name || 'Nuovo Incontro',
+        name: encounterData.name || 'New Encounter',
         description: encounterData.description || '',
         location: encounterData.location || '',
         difficulty: encounterData.difficulty || 'medium',
@@ -378,7 +378,7 @@ export default function ActDetailPage() {
       <div className="min-h-screen p-8 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
           <GameIcon name="d20" category="ui" size={48} className="text-[var(--coral)] animate-spin" />
-          <p className="text-[var(--ink-light)]">Caricamento atto...</p>
+          <p className="text-[var(--ink-light)]">Loading act...</p>
         </div>
       </div>
     )
@@ -390,10 +390,10 @@ export default function ActDetailPage() {
       <div className="min-h-screen p-8 flex items-center justify-center">
         <div className="text-center space-y-4">
           <GameIcon name="skull" category="ui" size={48} className="text-[var(--coral)] mx-auto" />
-          <h2 className="text-xl font-display text-[var(--ink)]">Atto non trovato</h2>
-          <p className="text-[var(--ink-light)]">{error || 'L\'atto richiesto non esiste.'}</p>
+          <h2 className="text-xl font-display text-[var(--ink)]">Act not found</h2>
+          <p className="text-[var(--ink-light)]">{error || 'The requested act does not exist.'}</p>
           <Link href={`/campaigns/${campaignId}`}>
-            <Button variant="outline">Torna alla Campagna</Button>
+            <Button variant="outline">Back to Campaign</Button>
           </Link>
         </div>
       </div>
@@ -428,7 +428,7 @@ export default function ActDetailPage() {
         <section className="space-y-4">
           <div className="flex items-center gap-2">
             <GameIcon name="path" category="ui" size={24} className="text-[var(--teal)]" />
-            <h2 className="text-xl font-display text-[var(--ink)]">Narrativa</h2>
+            <h2 className="text-xl font-display text-[var(--ink)]">Narrative</h2>
           </div>
           <NarrativeView
             actId={actId}

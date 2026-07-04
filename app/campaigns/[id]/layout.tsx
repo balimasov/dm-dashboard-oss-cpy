@@ -85,7 +85,7 @@ export default function CampaignLayout({ children }: CampaignLayoutProps) {
             <Link href={`/campaigns/${campaignId}`}>
               <Button variant="ghost" size="sm" className="text-[var(--ink-light)] hover:text-[var(--ink)]">
                 <span className="mr-1">←</span>
-                {campaign?.name || 'Campagna'}
+                {campaign?.name || 'Campaign'}
               </Button>
             </Link>
 
@@ -112,7 +112,7 @@ export default function CampaignLayout({ children }: CampaignLayoutProps) {
                           isCurrent && !isActive && 'ring-1 ring-[var(--coral)]/50'
                         )}
                       >
-                        Atto {act.act_number}
+                        Act {act.act_number}
                         {isCurrent && !isActive && (
                           <span className="ml-1 text-[var(--coral)]">•</span>
                         )}

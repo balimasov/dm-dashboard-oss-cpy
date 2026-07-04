@@ -15,12 +15,12 @@ function getModifier(score: number): string {
 
 export default function CharacterSheet({ character }: CharacterSheetProps) {
   const abilities = [
-    { name: 'FOR', key: 'str', score: character.str ?? 10 },
-    { name: 'DES', key: 'dex', score: character.dex ?? 10 },
-    { name: 'COS', key: 'con', score: character.con ?? 10 },
+    { name: 'STR', key: 'str', score: character.str ?? 10 },
+    { name: 'DEX', key: 'dex', score: character.dex ?? 10 },
+    { name: 'CON', key: 'con', score: character.con ?? 10 },
     { name: 'INT', key: 'int', score: character.int ?? 10 },
-    { name: 'SAG', key: 'wis', score: character.wis ?? 10 },
-    { name: 'CAR', key: 'cha', score: character.cha ?? 10 },
+    { name: 'WIS', key: 'wis', score: character.wis ?? 10 },
+    { name: 'CHA', key: 'cha', score: character.cha ?? 10 },
   ]
 
   // Get class icon name
@@ -66,7 +66,7 @@ export default function CharacterSheet({ character }: CharacterSheetProps) {
             </span>
             <span className="text-[var(--ink-faded)]">|</span>
             <span className="text-sm text-[var(--ink-light)]">
-              CA <span className="font-bold text-[var(--ink)]">{character.armor_class}</span>
+              AC <span className="font-bold text-[var(--ink)]">{character.armor_class}</span>
             </span>
           </div>
         </div>
@@ -86,10 +86,10 @@ export default function CharacterSheet({ character }: CharacterSheetProps) {
       {/* Combat Stats - Inline row */}
       <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-[var(--ink-light)] border-t border-[var(--border-decorative)] pt-3">
         <span>
-          Velocità: <span className="text-[var(--ink)] font-medium">{character.speed} ft</span>
+          Speed: <span className="text-[var(--ink)] font-medium">{character.speed} ft</span>
         </span>
         <span>
-          Iniziativa: <span className="text-[var(--ink)] font-medium">{(character.initiative_bonus ?? 0) >= 0 ? '+' : ''}{character.initiative_bonus ?? 0}</span>
+          Initiative: <span className="text-[var(--ink)] font-medium">{(character.initiative_bonus ?? 0) >= 0 ? '+' : ''}{character.initiative_bonus ?? 0}</span>
         </span>
         <span>
           PP: <span className="text-[var(--ink)] font-medium">{character.passive_perception}</span>
@@ -123,7 +123,7 @@ export default function CharacterSheet({ character }: CharacterSheetProps) {
         <div className="mt-3 pt-3 border-t border-[var(--border-decorative)]">
           <div className="flex items-center gap-2 text-sm">
             <GameIcon name="book" category="ui" size={14} className="text-purple-600" />
-            <span className="text-[var(--ink-faded)]">Concentrazione:</span>
+            <span className="text-[var(--ink-faded)]">Concentration:</span>
             <span className="text-purple-600 font-medium">{character.concentration_spell}</span>
           </div>
         </div>

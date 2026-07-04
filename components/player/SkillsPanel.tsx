@@ -61,13 +61,13 @@ function ProficiencyCircle({
   const getAriaLabel = () => {
     switch (level) {
       case 'none':
-        return 'Nessuna competenza. Clicca per impostare proficiency.'
+        return 'No proficiency. Click to set proficiency.'
       case 'proficient':
-        return 'Competente. Bonus competenza applicato. Clicca per impostare expertise.'
+        return 'Proficient. Proficiency bonus applied. Click to set expertise.'
       case 'expertise':
-        return 'Expertise. Doppio bonus competenza. Clicca per rimuovere competenza.'
+        return 'Expertise. Double proficiency bonus. Click to remove proficiency.'
       default:
-        return 'Nessuna competenza'
+        return 'No proficiency'
     }
   }
 
@@ -77,8 +77,8 @@ function ProficiencyCircle({
       onClick={onClick}
       disabled={readOnly}
       className={`text-lg font-bold ${getColor()} ${!readOnly ? 'cursor-pointer hover:scale-110 transition-transform' : 'cursor-default'}`}
-      aria-label={readOnly ? `Competenza: ${level === 'none' ? 'nessuna' : level === 'proficient' ? 'normale' : 'expertise'}` : getAriaLabel()}
-      title={level === 'none' ? 'Nessuna competenza' : level === 'proficient' ? 'Competente (+bonus competenza)' : 'Expertise (doppio bonus competenza)'}
+      aria-label={readOnly ? `Proficiency: ${level === 'none' ? 'none' : level === 'proficient' ? 'normal' : 'expertise'}` : getAriaLabel()}
+      title={level === 'none' ? 'No proficiency' : level === 'proficient' ? 'Proficient (+proficiency bonus)' : 'Expertise (double proficiency bonus)'}
     >
       {getCircleChar()}
     </button>
@@ -253,7 +253,7 @@ export default function SkillsPanel({ character, onUpdate, readOnly = false, def
       onUpdate?.()
     } catch (error) {
       console.error('Error updating skill proficiencies:', error)
-      alert('Errore nell\'aggiornamento delle proficienze. Riprova.')
+      alert('Error updating proficiencies. Please try again.')
     } finally {
       setUpdating(false)
     }
@@ -271,12 +271,12 @@ export default function SkillsPanel({ character, onUpdate, readOnly = false, def
             <BookOpen size={18} className="text-[var(--teal)]" />
           </div>
           <div className="flex flex-col items-start gap-0.5">
-            <h3 className="text-base font-display font-bold leading-tight text-[var(--ink)]">Abilità</h3>
+            <h3 className="text-base font-display font-bold leading-tight text-[var(--ink)]">Skills</h3>
             <TooltipProvider>
               <Tooltip delayDuration={300}>
                 <TooltipTrigger asChild>
                   <span className="text-xs text-[var(--ink-light)] cursor-help">
-                    Competenza{' '}
+                    Proficiency{' '}
                     <span className="font-bold text-[var(--teal)]">+{proficiencyBonus}</span>
                   </span>
                 </TooltipTrigger>
@@ -289,7 +289,7 @@ export default function SkillsPanel({ character, onUpdate, readOnly = false, def
         </div>
         <div className="flex items-center gap-2">
           <span className="text-xs text-[var(--ink-light)] hidden sm:inline">
-            {expanded ? 'Chiudi' : 'Mostra tutte'}
+            {expanded ? 'Close' : 'Show all'}
           </span>
           <div className="text-[var(--teal)] group-hover:scale-110 transition-transform">
             {expanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -318,8 +318,8 @@ export default function SkillsPanel({ character, onUpdate, readOnly = false, def
           {!readOnly && (
             <div className="mt-4 p-4 bg-blue-50 rounded-lg">
               <p className="text-xs leading-relaxed text-[var(--ink-light)]">
-                <span className="font-semibold text-[var(--ink)]">Click sui pallini per cambiare proficiency:</span>
-                <br />○ Nessuna → ◐ Proficient (+{proficiencyBonus}) → ● Expertise (+
+                <span className="font-semibold text-[var(--ink)]">Click the dots to change proficiency:</span>
+                <br />○ None → ◐ Proficient (+{proficiencyBonus}) → ● Expertise (+
                 {proficiencyBonus * 2})
               </p>
             </div>

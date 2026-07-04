@@ -76,11 +76,11 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
           </span>
           {note.is_revealed ? (
             <Badge className="bg-[var(--teal)]/10 text-[var(--teal)] border-[var(--teal)]/30">
-              Rivelato
+              Revealed
             </Badge>
           ) : (
             <Badge variant="outline" className="text-[var(--ink-light)]">
-              Nascosto
+              Hidden
             </Badge>
           )}
         </div>
@@ -140,7 +140,7 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
             <div className="rounded-lg border border-[var(--coral)]/30 bg-[var(--coral)]/5 p-4">
               <div className="flex items-center gap-2 text-sm font-medium text-[var(--coral)] mb-2">
                 <GameIcon name="skull" category="ui" size={16} />
-                Note DM (private)
+                DM Notes (private)
               </div>
               <div className="text-sm text-[var(--ink)] whitespace-pre-wrap">
                 {note.dm_notes}
@@ -153,10 +153,10 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
             <div className="rounded-lg border border-[var(--teal)]/30 bg-[var(--teal)]/5 p-4">
               <div className="flex items-center gap-2 text-sm font-medium text-[var(--teal)] mb-2">
                 <GameIcon name="book" category="ui" size={16} />
-                Contenuto Giocatori
+                Player Content
                 {note.is_revealed && (
                   <Badge className="text-[10px] bg-[var(--teal)] text-white ml-auto">
-                    Visibile
+                    Visible
                   </Badge>
                 )}
               </div>
@@ -169,7 +169,7 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
           {/* Empty content message */}
           {!note.dm_notes && !note.content && !isNpc && (
             <div className="text-center py-8 text-[var(--ink-light)]">
-              <p className="text-sm">Questa nota non ha ancora contenuto.</p>
+              <p className="text-sm">This note has no content yet.</p>
               <Button
                 variant="outline"
                 size="sm"
@@ -177,7 +177,7 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
                 onClick={() => setIsEditing(true)}
               >
                 <Pencil size={14} className="mr-2" />
-                Aggiungi contenuto
+                Add content
               </Button>
             </div>
           )}
@@ -196,12 +196,12 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
           {note.is_revealed ? (
             <>
               <EyeOff size={14} />
-              Nascondi
+              Hide
             </>
           ) : (
             <>
               <Eye size={14} />
-              Rivela ai Giocatori
+              Reveal to Players
             </>
           )}
         </Button>
@@ -233,17 +233,17 @@ export function NoteDetail({ note, monster, onClose }: NoteDetailProps) {
       <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Elimina nota</DialogTitle>
+            <DialogTitle>Delete note</DialogTitle>
             <DialogDescription>
-              Sei sicuro di voler eliminare "{note.title}"? Questa azione non puo essere annullata.
+              Are you sure you want to delete "{note.title}"? This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
             <Button variant="outline" onClick={() => setConfirmDelete(false)}>
-              Annulla
+              Cancel
             </Button>
             <Button variant="destructive" onClick={handleDelete} disabled={saving}>
-              {saving ? 'Eliminazione...' : 'Elimina'}
+              {saving ? 'Deleting...' : 'Delete'}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -197,14 +197,14 @@ export function NarrativeNodeDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <GameIcon name="path" category="ui" size={20} />
-            {isEditing ? 'Modifica Nodo' : 'Nuovo Nodo Narrativo'}
+            {isEditing ? 'Edit Node' : 'New Narrative Node'}
           </DialogTitle>
           <DialogDescription>
             {isEditing
-              ? 'Modifica il contenuto e i collegamenti del nodo.'
+              ? 'Edit the content and links of the node.'
               : parentNodeId
-                ? 'Crea un nuovo nodo collegato al precedente.'
-                : 'Crea il nodo iniziale della storia.'}
+                ? 'Create a new node linked to the previous one.'
+                : 'Create the initial node of the story.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -215,7 +215,7 @@ export function NarrativeNodeDialog({
             size="sm"
             onClick={() => setActiveTab('content')}
           >
-            Contenuto
+            Content
           </Button>
           {isEditing && (
             <>
@@ -224,7 +224,7 @@ export function NarrativeNodeDialog({
                 size="sm"
                 onClick={() => setActiveTab('links')}
               >
-                Collegamenti ({linkedNoteIds.length + linkedEncounterIds.length + linkedMonsterIds.length})
+                Links ({linkedNoteIds.length + linkedEncounterIds.length + linkedMonsterIds.length})
               </Button>
               <Button
                 variant={activeTab === 'checks' ? 'default' : 'ghost'}
@@ -246,15 +246,15 @@ export function NarrativeNodeDialog({
               {parentNodeId && !isEditing && (
                 <div>
                   <label className="text-sm text-[var(--ink-light)] mb-1 block">
-                    Etichetta percorso (opzionale)
+                    Path label (optional)
                   </label>
                   <Input
                     value={edgeLabel}
                     onChange={(e) => setEdgeLabel(e.target.value)}
-                    placeholder="es. 'Se accettano la missione', 'Vittoria in combattimento'"
+                    placeholder="e.g. 'If they accept the quest', 'Victory in combat'"
                   />
                   <p className="text-xs text-[var(--ink-light)] mt-1">
-                    Descrive la condizione o azione che porta a questo nodo
+                    Describes the condition or action that leads to this node
                   </p>
                 </div>
               )}
@@ -262,12 +262,12 @@ export function NarrativeNodeDialog({
               {/* Title */}
               <div>
                 <label className="text-sm text-[var(--ink-light)] mb-1 block">
-                  Titolo *
+                  Title *
                 </label>
                 <Input
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="es. 'Il party arriva al villaggio'"
+                  placeholder="e.g. 'The party arrives at the village'"
                   autoFocus
                 />
               </div>
@@ -275,12 +275,12 @@ export function NarrativeNodeDialog({
               {/* Description */}
               <div>
                 <label className="text-sm text-[var(--ink-light)] mb-1 block">
-                  Descrizione
+                  Description
                 </label>
                 <Textarea
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Descrizione dettagliata della scena, cosa succede, cosa i giocatori vedono..."
+                  placeholder="Detailed description of the scene, what happens, what the players see..."
                   rows={6}
                   className="resize-none"
                 />
@@ -294,11 +294,11 @@ export function NarrativeNodeDialog({
               <div>
                 <h4 className="text-sm font-medium text-[var(--ink)] mb-2 flex items-center gap-2">
                   <GameIcon name="scroll" category="ui" size={14} />
-                  Note ({linkedNoteIds.length})
+                  Notes ({linkedNoteIds.length})
                 </h4>
                 {availableNotes.length === 0 ? (
                   <p className="text-sm text-[var(--ink-light)] italic">
-                    Nessuna nota disponibile in questo atto.
+                    No notes available in this act.
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -328,7 +328,7 @@ export function NarrativeNodeDialog({
                 </h4>
                 {availableEncounters.length === 0 ? (
                   <p className="text-sm text-[var(--ink-light)] italic">
-                    Nessun encounter disponibile in questo atto.
+                    No encounters available in this act.
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -358,7 +358,7 @@ export function NarrativeNodeDialog({
                 </h4>
                 {availableMonsters.length === 0 ? (
                   <p className="text-sm text-[var(--ink-light)] italic">
-                    Nessun mostro/NPC disponibile.
+                    No monsters/NPCs available.
                   </p>
                 ) : (
                   <div className="flex flex-wrap gap-2">
@@ -394,7 +394,7 @@ export function NarrativeNodeDialog({
                   className="w-full border-dashed"
                 >
                   <Plus size={14} className="mr-1" />
-                  Aggiungi Check
+                  Add Check
                 </Button>
               )}
 
@@ -404,7 +404,7 @@ export function NarrativeNodeDialog({
                   <div className="flex items-center justify-between">
                     <h4 className="text-sm font-medium text-[var(--ink)] flex items-center gap-2">
                       <Dices size={16} className="text-[var(--teal)]" />
-                      Nuovo Check
+                      New Check
                     </h4>
                     <Button
                       variant="ghost"
@@ -414,13 +414,13 @@ export function NarrativeNodeDialog({
                         setCheckForm(EMPTY_CHECK_FORM)
                       }}
                     >
-                      Annulla
+                      Cancel
                     </Button>
                   </div>
 
                   {/* Check Type */}
                   <div>
-                    <label className="text-sm text-[var(--ink-light)] mb-1 block">Tipo</label>
+                    <label className="text-sm text-[var(--ink-light)] mb-1 block">Type</label>
                     <div className="flex gap-2">
                       <Button
                         variant={checkForm.check_type === 'ability' ? 'default' : 'outline'}
@@ -438,7 +438,7 @@ export function NarrativeNodeDialog({
                         className="flex-1"
                       >
                         <Shield size={14} className="mr-1" />
-                        Tiro Salvezza
+                        Saving Throw
                       </Button>
                       <Button
                         variant={checkForm.check_type === 'condition' ? 'default' : 'outline'}
@@ -447,7 +447,7 @@ export function NarrativeNodeDialog({
                         className="flex-1"
                       >
                         <HelpCircle size={14} className="mr-1" />
-                        Condizione
+                        Condition
                       </Button>
                     </div>
                   </div>
@@ -462,7 +462,7 @@ export function NarrativeNodeDialog({
                           onValueChange={(v) => setCheckForm(prev => ({ ...prev, skill: v }))}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Seleziona skill" />
+                            <SelectValue placeholder="Select skill" />
                           </SelectTrigger>
                           <SelectContent>
                             {DND_SKILLS.map(skill => (
@@ -472,7 +472,7 @@ export function NarrativeNodeDialog({
                         </Select>
                       </div>
                       <div className="w-24">
-                        <label className="text-sm text-[var(--ink-light)] mb-1 block">CD</label>
+                        <label className="text-sm text-[var(--ink-light)] mb-1 block">DC</label>
                         <Input
                           type="number"
                           min={1}
@@ -488,13 +488,13 @@ export function NarrativeNodeDialog({
                   {checkForm.check_type === 'save' && (
                     <div className="flex gap-2">
                       <div className="flex-1">
-                        <label className="text-sm text-[var(--ink-light)] mb-1 block">Caratteristica</label>
+                        <label className="text-sm text-[var(--ink-light)] mb-1 block">Ability</label>
                         <Select
                           value={checkForm.ability}
                           onValueChange={(v) => setCheckForm(prev => ({ ...prev, ability: v as typeof prev.ability }))}
                         >
                           <SelectTrigger>
-                            <SelectValue placeholder="Seleziona" />
+                            <SelectValue placeholder="Select" />
                           </SelectTrigger>
                           <SelectContent>
                             {DND_ABILITIES.map(ab => (
@@ -504,7 +504,7 @@ export function NarrativeNodeDialog({
                         </Select>
                       </div>
                       <div className="w-24">
-                        <label className="text-sm text-[var(--ink-light)] mb-1 block">CD</label>
+                        <label className="text-sm text-[var(--ink-light)] mb-1 block">DC</label>
                         <Input
                           type="number"
                           min={1}
@@ -519,11 +519,11 @@ export function NarrativeNodeDialog({
                   {/* Condition text */}
                   {checkForm.check_type === 'condition' && (
                     <div>
-                      <label className="text-sm text-[var(--ink-light)] mb-1 block">Condizione</label>
+                      <label className="text-sm text-[var(--ink-light)] mb-1 block">Condition</label>
                       <Input
                         value={checkForm.condition_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, condition_text: e.target.value }))}
-                        placeholder="es. 'Se hanno l'anello della Faglia'"
+                        placeholder="e.g. 'If they have the Rift ring'"
                       />
                     </div>
                   )}
@@ -533,12 +533,12 @@ export function NarrativeNodeDialog({
                     <div>
                       <label className="text-sm text-green-600 mb-1 block flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-green-500" />
-                        Successo *
+                        Success *
                       </label>
                       <Textarea
                         value={checkForm.success_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, success_text: e.target.value }))}
-                        placeholder="Cosa succede se passa..."
+                        placeholder="What happens if they pass..."
                         rows={2}
                         className="resize-none text-sm"
                       />
@@ -546,12 +546,12 @@ export function NarrativeNodeDialog({
                     <div>
                       <label className="text-sm text-red-600 mb-1 block flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-red-500" />
-                        Fallimento *
+                        Failure *
                       </label>
                       <Textarea
                         value={checkForm.failure_text}
                         onChange={(e) => setCheckForm(prev => ({ ...prev, failure_text: e.target.value }))}
-                        placeholder="Cosa succede se fallisce..."
+                        placeholder="What happens if they fail..."
                         rows={2}
                         className="resize-none text-sm"
                       />
@@ -560,11 +560,11 @@ export function NarrativeNodeDialog({
 
                   {/* Critical text (optional) */}
                   <div>
-                    <label className="text-sm text-purple-600 mb-1 block">Critico (opz.)</label>
+                    <label className="text-sm text-purple-600 mb-1 block">Critical (opt.)</label>
                     <Input
                       value={checkForm.critical_text}
                       onChange={(e) => setCheckForm(prev => ({ ...prev, critical_text: e.target.value }))}
-                      placeholder="Bonus per nat 20..."
+                      placeholder="Bonus for nat 20..."
                     />
                   </div>
 
@@ -572,14 +572,14 @@ export function NarrativeNodeDialog({
                   <div className="flex items-center justify-between">
                     <label className="text-sm text-[var(--ink-light)] flex items-center gap-2">
                       {checkForm.is_hidden ? <EyeOff size={14} /> : <Eye size={14} />}
-                      Visibile solo al DM
+                      Visible only to the DM
                     </label>
                     <Button
                       variant={checkForm.is_hidden ? 'default' : 'outline'}
                       size="sm"
                       onClick={() => setCheckForm(prev => ({ ...prev, is_hidden: !prev.is_hidden }))}
                     >
-                      {checkForm.is_hidden ? 'Nascosto' : 'Visibile'}
+                      {checkForm.is_hidden ? 'Hidden' : 'Visible'}
                     </Button>
                   </div>
 
@@ -589,7 +589,7 @@ export function NarrativeNodeDialog({
                     disabled={savingCheck || !checkForm.success_text.trim() || !checkForm.failure_text.trim()}
                     className="w-full"
                   >
-                    {savingCheck ? 'Salvataggio...' : 'Aggiungi Check'}
+                    {savingCheck ? 'Saving...' : 'Add Check'}
                   </Button>
                 </div>
               )}
@@ -597,7 +597,7 @@ export function NarrativeNodeDialog({
               {/* Existing checks list */}
               {checks.length === 0 && !showCheckForm ? (
                 <p className="text-sm text-[var(--ink-light)] italic text-center py-4">
-                  Nessun check configurato per questo nodo.
+                  No checks configured for this node.
                 </p>
               ) : (
                 <div className="space-y-3">
@@ -619,15 +619,15 @@ export function NarrativeNodeDialog({
                               <span className="font-medium text-sm">
                                 {check.skill}
                                 <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>
-                                  CD {check.dc}
+                                  DC {check.dc}
                                 </Badge>
                               </span>
                             )}
                             {check.check_type === 'save' && (
                               <span className="font-medium text-sm">
-                                TS {check.ability ? DND_ABILITY_LABELS[check.ability as DndAbility] : '?'}
+                                Save {check.ability ? DND_ABILITY_LABELS[check.ability as DndAbility] : '?'}
                                 <Badge className={`ml-2 ${getDCBadgeClass(check.dc)}`}>
-                                  CD {check.dc}
+                                  DC {check.dc}
                                 </Badge>
                               </span>
                             )}
@@ -684,10 +684,10 @@ export function NarrativeNodeDialog({
 
         <DialogFooter>
           <Button variant="outline" onClick={handleClose}>
-            Annulla
+            Cancel
           </Button>
           <Button onClick={handleSave} disabled={saving || !title.trim()}>
-            {saving ? 'Salvataggio...' : isEditing ? 'Salva' : 'Crea'}
+            {saving ? 'Saving...' : isEditing ? 'Save' : 'Create'}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -724,34 +724,34 @@ export function QuickBranchDialog({ open, onClose, onSave }: QuickBranchDialogPr
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <GameIcon name="lightning" category="ui" size={20} className="text-[var(--coral)]" />
-            Nuovo Branch Rapido
+            New Quick Branch
           </DialogTitle>
           <DialogDescription>
-            Crea velocemente un nuovo percorso dalla posizione attuale.
+            Quickly create a new path from the current position.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           <div>
             <label className="text-sm text-[var(--ink-light)] mb-1 block">
-              Cosa succede?
+              What happens?
             </label>
             <Input
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="es. 'I giocatori decidono di fuggire'"
+              placeholder="e.g. 'The players decide to flee'"
               autoFocus
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             />
           </div>
           <div>
             <label className="text-sm text-[var(--ink-light)] mb-1 block">
-              Perché? (opzionale)
+              Why? (optional)
             </label>
             <Input
               value={edgeLabel}
               onChange={(e) => setEdgeLabel(e.target.value)}
-              placeholder="es. 'Falliscono il tiro salvezza'"
+              placeholder="e.g. 'They fail the saving throw'"
               onKeyDown={(e) => e.key === 'Enter' && handleSave()}
             />
           </div>
@@ -759,10 +759,10 @@ export function QuickBranchDialog({ open, onClose, onSave }: QuickBranchDialogPr
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Annulla
+            Cancel
           </Button>
           <Button onClick={handleSave} disabled={saving || !title.trim()}>
-            {saving ? '...' : 'Crea e Vai'}
+            {saving ? '...' : 'Create and Go'}
           </Button>
         </DialogFooter>
       </DialogContent>

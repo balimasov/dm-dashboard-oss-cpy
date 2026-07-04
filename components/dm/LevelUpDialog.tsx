@@ -91,12 +91,12 @@ export default function LevelUpDialog({
   function validateForm(): { valid: boolean; error?: string } {
     // Check HP roll
     if (hpRoll === '' || hpRoll < 1 || hpRoll > hitDie) {
-      return { valid: false, error: `Il tiro del dado vita deve essere tra 1 e ${hitDie}` }
+      return { valid: false, error: `The hit die roll must be between 1 and ${hitDie}` }
     }
 
     // Check level cap
     if (newLevel > 20) {
-      return { valid: false, error: 'Il livello massimo è 20' }
+      return { valid: false, error: 'The maximum level is 20' }
     }
 
     // Check ASI if applicable
@@ -119,7 +119,7 @@ export default function LevelUpDialog({
       const capCheck = wouldExceedCap(currentStats, asiChoices)
       if (capCheck.exceeds) {
         const abilityNames = capCheck.abilities.map(a => ABILITY_LABELS[a].full).join(', ')
-        return { valid: false, error: `${abilityNames} supererebbe il massimo di 20` }
+        return { valid: false, error: `${abilityNames} would exceed the maximum of 20` }
       }
     }
 
@@ -130,7 +130,7 @@ export default function LevelUpDialog({
   async function handleSubmit() {
     const validation = validateForm()
     if (!validation.valid) {
-      setError(validation.error || 'Errore di validazione')
+      setError(validation.error || 'Validation error')
       return
     }
 
@@ -152,7 +152,7 @@ export default function LevelUpDialog({
       await onLevelUp(levelUpData)
       onOpenChange(false)
     } catch (err) {
-      setError('Errore durante il level-up')
+      setError('Error during level-up')
       console.error(err)
     } finally {
       setLoading(false)
@@ -206,7 +206,7 @@ export default function LevelUpDialog({
         <div className="flex-1 overflow-y-auto">
         {/* Level Display */}
         <div className="text-center mb-6 py-4 bg-[var(--cream-dark)] rounded-lg">
-          <div className="text-[var(--ink-light)] text-sm mb-1">Livello</div>
+          <div className="text-[var(--ink-light)] text-sm mb-1">Level</div>
           <div className="flex items-center justify-center gap-3">
             <span className="text-3xl font-display text-[var(--ink)]">{character.level}</span>
             <span className="text-2xl text-[var(--ink-light)]">→</span>
@@ -218,20 +218,20 @@ export default function LevelUpDialog({
         <div className="mb-6">
           <h3 className="font-display text-lg text-[var(--ink)] mb-3 flex items-center gap-2">
             <GameIcon name="heart" category="ui" size={20} className="text-[var(--coral)]" />
-            Punti Ferita
+            Hit Points
           </h3>
 
           <div className="bg-[var(--cream-dark)] rounded-lg p-4 space-y-3">
             {/* Hit Die Info */}
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[var(--ink-light)]">Dado Vita ({character.class}):</span>
+              <span className="text-[var(--ink-light)]">Hit Die ({character.class}):</span>
               <span className="font-semibold text-[var(--ink)]">d{hitDie}</span>
             </div>
 
             {/* HP Roll Input */}
             <div>
               <label className="block text-sm text-[var(--ink-light)] mb-1">
-                Risultato del tiro:
+                Roll result:
               </label>
               <div className="flex items-center gap-2">
                 <input
@@ -245,7 +245,7 @@ export default function LevelUpDialog({
                 />
                 <span className="text-[var(--ink-light)]">+</span>
                 <span className="px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-[var(--ink)]">
-                  {conMod >= 0 ? `+${conMod}` : conMod} COS
+                  {conMod >= 0 ? `+${conMod}` : conMod} CON
                 </span>
                 <span className="text-[var(--ink-light)]">=</span>
                 <span className={`px-3 py-2 font-semibold rounded ${
@@ -255,7 +255,7 @@ export default function LevelUpDialog({
                 </span>
               </div>
               <p className="text-xs text-[var(--ink-faded)] mt-1">
-                HP attuali: {character.max_hp} → {hpGain ? character.max_hp + hpGain.total : '?'}
+                Current HP: {character.max_hp} → {hpGain ? character.max_hp + hpGain.total : '?'}
               </p>
             </div>
           </div>
@@ -266,7 +266,7 @@ export default function LevelUpDialog({
           <div className="mb-6">
             <h3 className="font-display text-lg text-[var(--ink)] mb-3 flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-[var(--teal)]" />
-              Aumento Caratteristiche (ASI)
+              Ability Score Increase (ASI)
             </h3>
 
             <div className="bg-[var(--cream-dark)] rounded-lg p-4 space-y-4">
@@ -280,7 +280,7 @@ export default function LevelUpDialog({
                       : 'bg-[var(--paper)] text-[var(--ink-light)] hover:bg-[var(--ink)]/5'
                   }`}
                 >
-                  +1 a due attributi
+                  +1 to two abilities
                 </button>
                 <button
                   onClick={() => { setAsiMode('one'); setAsiChoice2('') }}
@@ -290,7 +290,7 @@ export default function LevelUpDialog({
                       : 'bg-[var(--paper)] text-[var(--ink-light)] hover:bg-[var(--ink)]/5'
                   }`}
                 >
-                  +2 a un attributo
+                  +2 to one ability
                 </button>
               </div>
 
@@ -302,7 +302,7 @@ export default function LevelUpDialog({
                     onChange={(e) => setAsiChoice1(e.target.value as AbilityName | '')}
                     className="flex-1 px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--teal)]"
                   >
-                    <option value="">Scegli attributo...</option>
+                    <option value="">Choose ability...</option>
                     {getAvailableAbilities(asiMode === 'two' ? asiChoice2 || undefined : undefined).map(ability => (
                       <option key={ability} value={ability}>
                         {ABILITY_LABELS[ability].full} ({character[ability]})
@@ -321,7 +321,7 @@ export default function LevelUpDialog({
                       onChange={(e) => setAsiChoice2(e.target.value as AbilityName | '')}
                       className="flex-1 px-3 py-2 bg-[var(--paper)] border border-[var(--border-decorative)] rounded text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[var(--teal)]"
                     >
-                      <option value="">Scegli attributo...</option>
+                      <option value="">Choose ability...</option>
                       {getAvailableAbilities(asiChoice1 || undefined).map(ability => (
                         <option key={ability} value={ability}>
                           {ABILITY_LABELS[ability].full} ({character[ability]})
@@ -336,7 +336,7 @@ export default function LevelUpDialog({
               {/* Preview */}
               {(asiChoice1 || asiChoice2) && (
                 <div className="text-xs text-[var(--ink-light)] pt-2 border-t border-[var(--border-decorative)]">
-                  <span className="font-medium">Anteprima:</span>
+                  <span className="font-medium">Preview:</span>
                   {asiChoice1 && (
                     <span className="ml-2">
                       {ABILITY_LABELS[asiChoice1].short}: {character[asiChoice1]} → {getPreviewStats()[asiChoice1]}
@@ -367,7 +367,7 @@ export default function LevelUpDialog({
             onClick={() => onOpenChange(false)}
             className="flex-1 py-2 px-4 bg-[var(--cream)] hover:bg-[var(--ink)]/5 text-[var(--ink)] rounded border border-[var(--border-decorative)] transition-colors"
           >
-            Annulla
+            Cancel
           </button>
           <button
             onClick={handleSubmit}
@@ -375,11 +375,11 @@ export default function LevelUpDialog({
             className="flex-1 py-2 px-4 bg-[var(--teal)] hover:bg-[var(--teal-dark)] disabled:bg-[var(--ink-faded)] text-white rounded transition-colors flex items-center justify-center gap-2"
           >
             {loading ? (
-              'Salvataggio...'
+              'Saving...'
             ) : (
               <>
                 <ChevronUp className="w-4 h-4" />
-                Conferma Level Up
+                Confirm Level Up
               </>
             )}
           </button>

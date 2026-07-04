@@ -18,6 +18,14 @@ import {
 import { formatSchool, formatSpellLevel, SPELL_SCHOOLS_2024 } from '@/lib/spells-2024'
 import type { Spell2024 } from '@/lib/spells-2024'
 
+// Helper: format a number as an English ordinal (1st, 2nd, 3rd, 4th, ...)
+function ordinal(n: number): string {
+  if (n === 1) return '1st'
+  if (n === 2) return '2nd'
+  if (n === 3) return '3rd'
+  return `${n}th`
+}
+
 interface SpellPickerProps {
   open: boolean
   onClose: () => void
@@ -60,7 +68,7 @@ export function SpellPicker({
     for (let i = 0; i <= maxSpellLevel; i++) {
       levels.push({
         value: i.toString(),
-        label: i === 0 ? 'Trucchetti' : `${i}° livello`
+        label: i === 0 ? 'Cantrips' : `${ordinal(i)} level`
       })
     }
     return levels
@@ -151,7 +159,7 @@ export function SpellPicker({
   function canAddSpell(spell: Spell2024): { allowed: boolean; reason?: string } {
     // Already have this spell
     if (existingSpellSlugs.includes(spell.slug)) {
-      return { allowed: false, reason: 'Incantesimo gi\u00e0 conosciuto' }
+      return { allowed: false, reason: 'Spell already known' }
     }
 
     return canLearnSpell(
@@ -170,7 +178,7 @@ export function SpellPicker({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <GameIcon name="book" category="ui" size={20} className="text-purple-500" />
-            Aggiungi Incantesimo
+            Add Spell
           </DialogTitle>
           <DialogDescription>
             {summary.description}
@@ -181,16 +189,16 @@ export function SpellPicker({
         <div className="flex flex-wrap gap-2 py-2 border-b">
           {summary.maxKnown !== null && (
             <Badge variant={currentSpellCount >= summary.maxKnown ? 'destructive' : 'secondary'}>
-              Incantesimi: {currentSpellCount}/{summary.maxKnown}
+              Spells: {currentSpellCount}/{summary.maxKnown}
             </Badge>
           )}
           {summary.cantripsKnown > 0 && (
             <Badge variant={currentCantripCount >= summary.cantripsKnown ? 'destructive' : 'secondary'}>
-              Trucchetti: {currentCantripCount}/{summary.cantripsKnown}
+              Cantrips: {currentCantripCount}/{summary.cantripsKnown}
             </Badge>
           )}
           <Badge variant="outline">
-            Max livello: {maxSpellLevel}°
+            Max level: {ordinal(maxSpellLevel)}
           </Badge>
         </div>
 
@@ -198,7 +206,7 @@ export function SpellPicker({
         <div className="flex gap-2 flex-wrap">
           <div className="flex-1 min-w-[200px]">
             <Input
-              placeholder="Cerca incantesimo..."
+              placeholder="Search spell..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full"
@@ -206,10 +214,10 @@ export function SpellPicker({
           </div>
           <Select value={selectedLevel} onValueChange={setSelectedLevel}>
             <SelectTrigger className="w-[140px]">
-              <SelectValue placeholder="Livello" />
+              <SelectValue placeholder="Level" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Tutti i livelli</SelectItem>
+              <SelectItem value="all">All levels</SelectItem>
               {availableLevels.map(lvl => (
                 <SelectItem key={lvl.value} value={lvl.value}>
                   {lvl.label}
@@ -219,10 +227,10 @@ export function SpellPicker({
           </Select>
           <Select value={selectedSchool} onValueChange={setSelectedSchool}>
             <SelectTrigger className="w-[150px]">
-              <SelectValue placeholder="Scuola" />
+              <SelectValue placeholder="School" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Tutte le scuole</SelectItem>
+              <SelectItem value="all">All schools</SelectItem>
               {SPELL_SCHOOLS_2024.map(school => (
                 <SelectItem key={school.value} value={school.value}>
                   {school.label}
@@ -236,12 +244,12 @@ export function SpellPicker({
         <ScrollArea className="flex-1 min-h-0 border rounded-lg">
           {isLoading ? (
             <div className="flex items-center justify-center py-12">
-              <div className="text-[var(--ink-light)]">Caricamento...</div>
+              <div className="text-[var(--ink-light)]">Loading...</div>
             </div>
           ) : spells.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-[var(--ink-light)]">
               <GameIcon name="book" category="ui" size={32} className="mb-2 opacity-50" />
-              <p>Nessun incantesimo trovato</p>
+              <p>No spells found</p>
             </div>
           ) : (
             <div className="p-2 space-y-1">
@@ -280,12 +288,12 @@ export function SpellPicker({
                           </Badge>
                         )}
                         {spell.saving_throw && (
-                          <Badge variant="outline" className="text-xs text-orange-600 border-orange-300" title={`TS: ${spell.saving_throw}`}>
-                            TS
+                          <Badge variant="outline" className="text-xs text-orange-600 border-orange-300" title={`Save: ${spell.saving_throw}`}>
+                            ST
                           </Badge>
                         )}
                         {spell.attack_roll && (
-                          <Badge variant="outline" className="text-xs text-red-600 border-red-300" title="Tiro per colpire">
+                          <Badge variant="outline" className="text-xs text-red-600 border-red-300" title="Attack roll">
                             ATK
                           </Badge>
                         )}
@@ -321,7 +329,7 @@ export function SpellPicker({
                       ) : (
                         <>
                           <GameIcon name="plus" category="ui" size={14} className="mr-1" />
-                          Aggiungi
+                          Add
                         </>
                       )}
                     </Button>
@@ -335,7 +343,7 @@ export function SpellPicker({
         {/* Footer */}
         <div className="flex justify-end pt-2 border-t">
           <Button variant="outline" onClick={onClose}>
-            Chiudi
+            Close
           </Button>
         </div>
       </DialogContent>

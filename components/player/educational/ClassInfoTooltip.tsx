@@ -22,7 +22,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
   if (!mechanics) {
     return (
       <div className="class-info-tooltip p-3 text-xs text-[var(--ink-light)]">
-        Informazioni non disponibili per questa classe.
+        Information not available for this class.
       </div>
     )
   }
@@ -39,7 +39,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
     <div className="class-info-tooltip p-3 min-w-[280px]">
       {/* Header */}
       <div className="font-semibold text-sm mb-3 text-[var(--cream)]">
-        {mechanics.className} - Cosa Usa
+        {mechanics.className} - What It Uses
       </div>
 
       {/* Description */}
@@ -52,7 +52,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
         {/* Spellcasting ability */}
         {hasSpellcasting && spellAbility && spellColor && (
           <div className="col-span-2 p-2 bg-purple-500/20 border border-purple-400/30 rounded">
-            <div className="text-xs text-purple-300 font-semibold mb-1">Incantesimi</div>
+            <div className="text-xs text-purple-300 font-semibold mb-1">Spellcasting</div>
             <div className="flex items-center gap-1">
               <span className="bg-[var(--teal)]/30 text-[var(--teal-light)] border border-[var(--teal-light)]/30 px-1.5 py-0.5 rounded text-xs font-bold">
                 {spellColor.name}
@@ -64,7 +64,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
 
         {/* Saving throw proficiencies */}
         <div className="col-span-2 p-2 bg-blue-500/20 border border-blue-400/30 rounded">
-          <div className="text-xs text-blue-300 font-semibold mb-1">Tiri Salvezza Competenti</div>
+          <div className="text-xs text-blue-300 font-semibold mb-1">Proficient Saving Throws</div>
           <div className="flex gap-1">
             <span className="bg-[var(--teal)]/30 text-[var(--teal-light)] border border-[var(--teal-light)]/30 px-1.5 py-0.5 rounded text-xs font-bold">
               {save1Color.name}
@@ -77,7 +77,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
 
         {/* Melee attack ability */}
         <div className="p-2 bg-red-500/20 border border-red-400/30 rounded">
-          <div className="text-xs text-red-300 font-semibold mb-1">Attacco Mischia</div>
+          <div className="text-xs text-red-300 font-semibold mb-1">Melee Attack</div>
           {Array.isArray(mechanics.meleeAttackAbility) ? (
             <div className="flex gap-1 flex-wrap">
               {mechanics.meleeAttackAbility.map((ability) => {
@@ -102,7 +102,7 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
 
         {/* Ranged attack ability */}
         <div className="p-2 bg-green-500/20 border border-green-400/30 rounded">
-          <div className="text-xs text-green-300 font-semibold mb-1">Attacco Distanza</div>
+          <div className="text-xs text-green-300 font-semibold mb-1">Ranged Attack</div>
           <span className="bg-[var(--teal)]/30 text-[var(--teal-light)] border border-[var(--teal-light)]/30 px-1.5 py-0.5 rounded text-xs font-bold inline-block">
             {getAbilityColor(mechanics.rangedAttackAbility).name}
           </span>
@@ -112,26 +112,26 @@ export default function ClassInfoTooltip({ className }: ClassInfoTooltipProps) {
       {/* Finesse weapons note */}
       {Array.isArray(mechanics.meleeAttackAbility) && (
         <div className="text-xs text-[var(--cream)]/60 italic mt-2">
-          * Con armi Accurate puoi scegliere Destrezza invece di Forza
+          * With Finesse weapons you can choose Dexterity instead of Strength
         </div>
       )}
 
       {/* Formulas section */}
       <div className="mt-3 pt-3 border-t border-[var(--cream)]/30">
-        <div className="text-xs font-semibold text-[var(--cream)] mb-2">Formule chiave:</div>
+        <div className="text-xs font-semibold text-[var(--cream)] mb-2">Key formulas:</div>
         <div className="space-y-1 text-xs text-[var(--cream)]/80">
           {hasSpellcasting && spellAbility && (
             <>
               <div className="bg-white/10 p-1.5 rounded font-mono">
-                CD Incantesimi = 8 + {getAbilityColor(spellAbility).name} + Competenza
+                Spell Save DC = 8 + {getAbilityColor(spellAbility).name} + Proficiency
               </div>
               <div className="bg-white/10 p-1.5 rounded font-mono">
-                Attacco Incantesimi = {getAbilityColor(spellAbility).name} + Competenza
+                Spell Attack = {getAbilityColor(spellAbility).name} + Proficiency
               </div>
             </>
           )}
           <div className="bg-white/10 p-1.5 rounded font-mono">
-            Tiro Salvezza = d20 + mod. + Competenza (se competente)
+            Saving Throw = d20 + mod. + Proficiency (if proficient)
           </div>
         </div>
       </div>

@@ -42,15 +42,15 @@ export default function FormulaBreakdown({
       {/* Header */}
       <div className="font-semibold text-sm mb-2 text-[var(--cream)]">{title}</div>
 
-      {/* Formula generale */}
+      {/* General formula */}
       <div className="formula bg-white/10 p-2 rounded text-xs font-mono mb-3 text-[var(--cream)]">
         {formula}
       </div>
 
-      {/* Breakdown valori reali */}
+      {/* Breakdown of actual values */}
       <div className="breakdown space-y-2">
         <div className="text-xs font-semibold text-[var(--cream)]/80 mb-2">
-          Con il tuo personaggio:
+          With your character:
         </div>
 
         {breakdown.map((item, index) => (
@@ -65,7 +65,7 @@ export default function FormulaBreakdown({
 
         {/* Total */}
         <div className="border-t border-[var(--cream)]/30 pt-2 mt-2 flex justify-between items-center font-bold">
-          <span className="text-[var(--cream)]">TOTALE</span>
+          <span className="text-[var(--cream)]">TOTAL</span>
           <span className="text-[var(--teal-light)] font-mono text-base">{total}</span>
         </div>
       </div>
@@ -73,7 +73,7 @@ export default function FormulaBreakdown({
       {/* Class info */}
       {characterClass && (
         <div className="mt-3 pt-3 border-t border-[var(--cream)]/30 text-xs text-[var(--cream)]/80">
-          <div className="font-semibold text-[var(--cream)]">Classe: {characterClass}</div>
+          <div className="font-semibold text-[var(--cream)]">Class: {characterClass}</div>
         </div>
       )}
 
@@ -105,31 +105,31 @@ interface FormulaConfig {
 
 export const FORMULA_CONFIGS: Record<string, FormulaConfig> = {
   spellSaveDC: {
-    title: 'CD Tiro Salvezza Incantesimi',
-    formula: '8 + mod. Incantatore + Competenza',
+    title: 'Spell Save DC',
+    formula: '8 + Spellcasting mod. + Proficiency',
   },
   spellAttack: {
-    title: 'Bonus Attacco con Incantesimo',
-    formula: 'mod. Incantatore + Competenza',
+    title: 'Spell Attack Bonus',
+    formula: 'Spellcasting mod. + Proficiency',
   },
   weaponAttack: {
-    title: 'Bonus Attacco con Arma',
-    formula: 'mod. FOR/DES + Competenza (se competente)',
+    title: 'Weapon Attack Bonus',
+    formula: 'STR/DEX mod. + Proficiency (if proficient)',
   },
   savingThrow: {
-    title: 'Tiro Salvezza',
-    formula: 'd20 + mod. Caratteristica + Competenza (se competente)',
+    title: 'Saving Throw',
+    formula: 'd20 + Ability mod. + Proficiency (if proficient)',
   },
   abilityCheck: {
-    title: 'Prova di Abilità',
-    formula: 'd20 + mod. Caratteristica + Competenza (se competente)',
+    title: 'Ability Check',
+    formula: 'd20 + Ability mod. + Proficiency (if proficient)',
   },
   initiative: {
-    title: 'Iniziativa',
-    formula: 'd20 + mod. DES',
+    title: 'Initiative',
+    formula: 'd20 + DEX mod.',
   },
   armorClass: {
-    title: 'Classe Armatura',
-    formula: '10 + mod. DES + bonus armatura',
+    title: 'Armor Class',
+    formula: '10 + DEX mod. + armor bonus',
   },
 }

@@ -28,70 +28,70 @@ interface ClassMagicInfo {
 
 const CLASS_MAGIC_INFO: Record<string, ClassMagicInfo> = {
   wizard: {
-    name: 'Mago',
-    characteristic: 'Intelligenza',
-    type: 'Prepara dal libro',
-    swapFrequency: 'Riposo lungo: qualsiasi numero',
-    special: 'Libro degli incantesimi - copia pergamene (2h + 50mo/livello)',
-    focus: 'Bacchetta, bastone, globo arcano',
+    name: 'Wizard',
+    characteristic: 'Intelligence',
+    type: 'Prepares from spellbook',
+    swapFrequency: 'Long rest: any number',
+    special: 'Spellbook - copy scrolls (2h + 50gp/level)',
+    focus: 'Wand, staff, arcane orb',
   },
   cleric: {
-    name: 'Chierico',
-    characteristic: 'Saggezza',
-    type: 'Prepara dalla lista completa',
-    swapFrequency: 'Riposo lungo: qualsiasi numero',
-    special: 'Dominio fornisce incantesimi bonus sempre preparati',
-    focus: 'Simbolo sacro',
+    name: 'Cleric',
+    characteristic: 'Wisdom',
+    type: 'Prepares from full list',
+    swapFrequency: 'Long rest: any number',
+    special: 'Domain grants bonus spells always prepared',
+    focus: 'Holy symbol',
   },
   druid: {
-    name: 'Druido',
-    characteristic: 'Saggezza',
-    type: 'Prepara dalla lista completa',
-    swapFrequency: 'Riposo lungo: qualsiasi numero',
-    special: 'Circolo può fornire incantesimi bonus',
-    focus: 'Focus druidico',
+    name: 'Druid',
+    characteristic: 'Wisdom',
+    type: 'Prepares from full list',
+    swapFrequency: 'Long rest: any number',
+    special: 'Circle may grant bonus spells',
+    focus: 'Druidic focus',
   },
   paladin: {
-    name: 'Paladino',
-    characteristic: 'Carisma',
-    type: 'Prepara (lista limitata)',
-    swapFrequency: 'Riposo lungo: uno solo',
-    special: 'Giuramento fornisce bonus. Punizione Divina 1x senza slot',
-    focus: 'Simbolo sacro',
+    name: 'Paladin',
+    characteristic: 'Charisma',
+    type: 'Prepares (limited list)',
+    swapFrequency: 'Long rest: one only',
+    special: 'Oath grants bonuses. Divine Smite 1x without a slot',
+    focus: 'Holy symbol',
     startLevel: 2,
   },
   ranger: {
     name: 'Ranger',
-    characteristic: 'Saggezza',
-    type: 'Prepara (lista limitata)',
-    swapFrequency: 'Riposo lungo: uno solo',
+    characteristic: 'Wisdom',
+    type: 'Prepares (limited list)',
+    swapFrequency: 'Long rest: one only',
     special: null,
-    focus: 'Nessuno (componenti materiali)',
+    focus: 'None (material components)',
     startLevel: 2,
   },
   bard: {
-    name: 'Bardo',
-    characteristic: 'Carisma',
-    type: 'Conosce incantesimi fissi',
-    swapFrequency: 'Solo salendo di livello: uno',
-    special: 'Segreti Magici - impara da qualsiasi lista',
-    focus: 'Strumento musicale',
+    name: 'Bard',
+    characteristic: 'Charisma',
+    type: 'Knows fixed spells',
+    swapFrequency: 'Only on level up: one',
+    special: 'Magical Secrets - learn from any list',
+    focus: 'Musical instrument',
   },
   sorcerer: {
-    name: 'Stregone',
-    characteristic: 'Carisma',
-    type: 'Conosce incantesimi fissi',
-    swapFrequency: 'Solo salendo di livello: uno',
-    special: 'Punti Stregoneria + Metamagia',
-    focus: 'Focus arcano',
+    name: 'Sorcerer',
+    characteristic: 'Charisma',
+    type: 'Knows fixed spells',
+    swapFrequency: 'Only on level up: one',
+    special: 'Sorcery Points + Metamagic',
+    focus: 'Arcane focus',
   },
   warlock: {
     name: 'Warlock',
-    characteristic: 'Carisma',
-    type: 'Conosce incantesimi fissi',
-    swapFrequency: 'Solo salendo di livello: uno',
-    special: 'Magia del Patto: pochi slot (max 4) al livello massimo, recupero con RIPOSO BREVE',
-    focus: 'Focus arcano',
+    characteristic: 'Charisma',
+    type: 'Knows fixed spells',
+    swapFrequency: 'Only on level up: one',
+    special: 'Pact Magic: few slots (max 4) at max level, recharges on SHORT REST',
+    focus: 'Arcane focus',
   },
 }
 
@@ -102,77 +102,77 @@ export default function QuickGuide({ defaultCollapsed = false, characterClass }:
   const sections: GuideSection[] = [
     {
       id: 'dice',
-      title: 'Come funzionano i tiri',
+      title: 'How rolls work',
       icon: 'd20',
       content: (
         <div className="space-y-3 text-sm text-[var(--ink-light)]">
           <div>
-            <strong className="text-[var(--ink)]">Tiro base:</strong> d20 + modificatore vs DC (Difficoltà)
+            <strong className="text-[var(--ink)]">Basic roll:</strong> d20 + modifier vs DC (Difficulty)
           </div>
           <div>
-            <strong className="text-[var(--ink)]">Vantaggio:</strong> Tira 2d20, prendi il risultato più alto
+            <strong className="text-[var(--ink)]">Advantage:</strong> Roll 2d20, take the higher result
           </div>
           <div>
-            <strong className="text-[var(--ink)]">Svantaggio:</strong> Tira 2d20, prendi il risultato più basso
+            <strong className="text-[var(--ink)]">Disadvantage:</strong> Roll 2d20, take the lower result
           </div>
           <div className="bg-[var(--cream-dark)] p-2 rounded border border-[var(--border-decorative)]">
-            <strong className="text-[var(--teal)]">20 naturale =</strong> Successo critico (attacchi)
+            <strong className="text-[var(--teal)]">Natural 20 =</strong> Critical success (attacks)
             <br />
-            <strong className="text-[var(--coral)]">1 naturale =</strong> Fallimento automatico
+            <strong className="text-[var(--coral)]">Natural 1 =</strong> Automatic failure
           </div>
         </div>
       ),
     },
     {
       id: 'combat',
-      title: 'Azioni in combattimento',
+      title: 'Actions in combat',
       icon: 'combat',
       content: (
         <div className="space-y-3 text-sm text-[var(--ink-light)]">
           <div>
-            <strong className="text-[var(--health-mid)]">Azione:</strong>
+            <strong className="text-[var(--health-mid)]">Action:</strong>
             <ul className="list-disc list-inside ml-2 text-[var(--ink-light)]">
-              <li>Attaccare</li>
-              <li>Lanciare un incantesimo</li>
-              <li>Scatto (movimento extra)</li>
-              <li>Disimpegno (niente attacchi opportunità)</li>
-              <li>Schivare (+svantaggio per chi ti attacca)</li>
-              <li>Aiutare (dare vantaggio a un alleato)</li>
-              <li>Nascondersi</li>
+              <li>Attack</li>
+              <li>Cast a spell</li>
+              <li>Dash (extra movement)</li>
+              <li>Disengage (no attacks of opportunity)</li>
+              <li>Dodge (attackers have disadvantage)</li>
+              <li>Help (give an ally advantage)</li>
+              <li>Hide</li>
             </ul>
           </div>
           <div>
-            <strong className="text-blue-600">Azione Bonus:</strong> Dipende da classe/abilità
+            <strong className="text-blue-600">Bonus Action:</strong> Depends on class/ability
           </div>
           <div>
-            <strong className="text-purple-600">Reazione:</strong> 1 per round (es. Attacco opportunità)
+            <strong className="text-purple-600">Reaction:</strong> 1 per round (e.g. Attack of opportunity)
           </div>
           <div>
-            <strong className="text-[var(--teal)]">Movimento:</strong> Usa la tua velocità, può essere spezzato
+            <strong className="text-[var(--teal)]">Movement:</strong> Use your speed, can be split up
           </div>
         </div>
       ),
     },
     {
       id: 'rests',
-      title: 'Riposi',
+      title: 'Rests',
       icon: 'rest',
       content: (
         <div className="space-y-3 text-sm text-[var(--ink-light)]">
           <div className="bg-[var(--cream-dark)] p-2 rounded border border-[var(--border-decorative)]">
-            <strong className="text-[var(--health-mid)]">Riposo Breve</strong> (1 ora)
+            <strong className="text-[var(--health-mid)]">Short Rest</strong> (1 hour)
             <ul className="list-disc list-inside ml-2 text-[var(--ink-light)]">
-              <li>Usa Dadi Vita per recuperare HP</li>
-              <li>Alcune abilità si ricaricano</li>
+              <li>Use Hit Dice to recover HP</li>
+              <li>Some abilities recharge</li>
             </ul>
           </div>
           <div className="bg-[var(--cream-dark)] p-2 rounded border border-[var(--border-decorative)]">
-            <strong className="text-[var(--teal)]">Riposo Lungo</strong> (8 ore)
+            <strong className="text-[var(--teal)]">Long Rest</strong> (8 hours)
             <ul className="list-disc list-inside ml-2 text-[var(--ink-light)]">
-              <li>Recupera tutti gli HP</li>
-              <li>Recupera metà dei Dadi Vita (minimo 1)</li>
-              <li>Tutte le risorse si ricaricano</li>
-              <li>Slot incantesimi ripristinati</li>
+              <li>Recover all HP</li>
+              <li>Recover half your Hit Dice (minimum 1)</li>
+              <li>All resources recharge</li>
+              <li>Spell slots restored</li>
             </ul>
           </div>
         </div>
@@ -180,82 +180,82 @@ export default function QuickGuide({ defaultCollapsed = false, characterClass }:
     },
     {
       id: 'magic',
-      title: 'Guida alla Magia',
+      title: 'Magic Guide',
       icon: 'book',
       content: (() => {
         const classInfo = characterClass ? CLASS_MAGIC_INFO[characterClass.toLowerCase()] : null
 
         return (
           <div className="space-y-3">
-            {/* Slot Incantesimo */}
+            {/* Spell Slot */}
             <div className="bg-purple-50 rounded-lg p-3 border border-purple-200">
-              <h4 className="font-bold text-purple-800 mb-2 text-sm">Slot Incantesimo</h4>
+              <h4 className="font-bold text-purple-800 mb-2 text-sm">Spell Slot</h4>
               <p className="text-xs text-[var(--ink)]">
-                Gli slot sono &quot;batterie magiche&quot;. Per lanciare un incantesimo, spendi uno slot di livello <strong>uguale o superiore</strong>.
+                Slots are &quot;magic batteries&quot;. To cast a spell, you spend a slot of <strong>equal or higher</strong> level.
               </p>
               <p className="text-xs text-[var(--ink)] mt-1">
-                <strong>Upcasting:</strong> Alcuni incantesimi diventano più potenti con slot più alti.
+                <strong>Upcasting:</strong> Some spells become more powerful with higher-level slots.
               </p>
               <p className="text-xs text-[var(--ink)] mt-1">
-                <strong>Recupero:</strong> Riposo lungo = tutti gli slot.
+                <strong>Recovery:</strong> Long rest = all slots.
               </p>
             </div>
 
-            {/* Trucchetti */}
+            {/* Cantrips */}
             <div className="bg-teal-50 rounded-lg p-3 border border-teal-200">
-              <h4 className="font-bold text-teal-800 mb-2 text-sm">∞ Trucchetti (Livello 0)</h4>
+              <h4 className="font-bold text-teal-800 mb-2 text-sm">∞ Cantrips (Level 0)</h4>
               <p className="text-xs text-[var(--ink)]">
-                Lanciabili <strong>all&apos;infinito</strong>, senza consumare slot. Diventano più potenti automaticamente a certi livelli.
+                Castable <strong>infinitely</strong>, without using a slot. They automatically become more powerful at certain levels.
               </p>
             </div>
 
-            {/* Concentrazione */}
+            {/* Concentration */}
             <div className="bg-amber-50 rounded-lg p-3 border border-amber-200">
-              <h4 className="font-bold text-amber-800 mb-2 text-sm">Concentrazione</h4>
+              <h4 className="font-bold text-amber-800 mb-2 text-sm">Concentration</h4>
               <ul className="text-xs text-[var(--ink)] list-disc list-inside space-y-1">
-                <li>Puoi mantenere <strong>un solo</strong> incantesimo a concentrazione</li>
-                <li><strong>Se subisci danni:</strong> TS Costituzione (CD = 10 o metà danni, il più alto)</li>
-                <li><strong>Termina se:</strong> incapacitato, muori, lanci altra concentrazione</li>
+                <li>You can maintain <strong>only one</strong> concentration spell at a time</li>
+                <li><strong>If you take damage:</strong> CON saving throw (DC = 10 or half the damage, whichever is higher)</li>
+                <li><strong>Ends if:</strong> incapacitated, you die, you cast another concentration spell</li>
               </ul>
             </div>
 
-            {/* Componenti */}
+            {/* Components */}
             <div className="bg-gray-50 rounded-lg p-3 border border-gray-200">
-              <h4 className="font-bold text-gray-800 mb-2 text-sm">Componenti</h4>
+              <h4 className="font-bold text-gray-800 mb-2 text-sm">Components</h4>
               <div className="grid grid-cols-3 gap-2 text-xs">
-                <div><strong>V</strong> = Verbale</div>
-                <div><strong>S</strong> = Somatica</div>
-                <div><strong>M</strong> = Materiale</div>
+                <div><strong>V</strong> = Verbal</div>
+                <div><strong>S</strong> = Somatic</div>
+                <div><strong>M</strong> = Material</div>
               </div>
             </div>
 
-            {/* Rituali */}
+            {/* Rituals */}
             <div className="bg-blue-50 rounded-lg p-3 border border-blue-200">
-              <h4 className="font-bold text-blue-800 mb-2 text-sm">Rituali (R)</h4>
+              <h4 className="font-bold text-blue-800 mb-2 text-sm">Rituals (R)</h4>
               <p className="text-xs text-[var(--ink)]">
-                Lanciabili <strong>senza slot</strong> aggiungendo 10 minuti al tempo di lancio.
+                Castable <strong>without a slot</strong> by adding 10 minutes to the casting time.
               </p>
             </div>
 
-            {/* Regola Singolo Slot */}
+            {/* Single Slot Rule */}
             <div className="bg-red-50 rounded-lg p-3 border border-red-200">
-              <h4 className="font-bold text-red-800 mb-2 text-sm">⚠️ Regola Singolo Slot per Turno</h4>
+              <h4 className="font-bold text-red-800 mb-2 text-sm">⚠️ Single Slot Per Turn Rule</h4>
               <p className="text-xs text-[var(--ink)]">
-                Se lanci un incantesimo bonus action che usa slot, l&apos;unico altro incantesimo nel turno può essere solo un <strong>trucchetto</strong> (1 azione).
+                If you cast a bonus action spell that uses a slot, the only other spell you can cast that turn is a <strong>cantrip</strong> (1 action).
               </p>
             </div>
 
-            {/* Classe Specifica */}
+            {/* Class Specific */}
             {classInfo && (
               <div className="bg-indigo-50 rounded-lg p-3 border border-indigo-300">
                 <h4 className="font-bold text-indigo-800 mb-2 text-sm">
-                  La Tua Classe: {classInfo.name}
+                  Your Class: {classInfo.name}
                 </h4>
                 <div className="text-xs text-[var(--ink)] space-y-1">
-                  <p><strong>Caratteristica:</strong> {classInfo.characteristic}</p>
-                  <p><strong>Tipo:</strong> {classInfo.type}</p>
-                  <p><strong>Cambio lista:</strong> {classInfo.swapFrequency}</p>
-                  {classInfo.special && <p><strong>Speciale:</strong> {classInfo.special}</p>}
+                  <p><strong>Ability:</strong> {classInfo.characteristic}</p>
+                  <p><strong>Type:</strong> {classInfo.type}</p>
+                  <p><strong>List change:</strong> {classInfo.swapFrequency}</p>
+                  {classInfo.special && <p><strong>Special:</strong> {classInfo.special}</p>}
                   <p><strong>Focus:</strong> {classInfo.focus}</p>
                 </div>
               </div>
@@ -266,21 +266,21 @@ export default function QuickGuide({ defaultCollapsed = false, characterClass }:
     },
     {
       id: 'conditions',
-      title: 'Condizioni comuni',
+      title: 'Common conditions',
       icon: 'hourglass',
       content: (
         <div className="grid grid-cols-2 gap-2 text-xs">
           {[
-            { name: 'Accecato', desc: 'Fallisci check che richiedono vista' },
-            { name: 'Affascinato', desc: 'Non puoi attaccare chi ti ha affascinato' },
-            { name: 'Afferrato', desc: 'Velocità 0' },
-            { name: 'Avvelenato', desc: 'Svantaggio su attacchi e check abilità' },
-            { name: 'Paralizzato', desc: 'Incapacitato, fallisci FOR e DES' },
-            { name: 'Pietrificato', desc: 'Peso x10, resistenze, immunità' },
-            { name: 'Prono', desc: 'Svantaggio attacchi, +vantaggio da vicino' },
-            { name: 'Spaventato', desc: 'Svantaggio mentre vedi la fonte' },
-            { name: 'Stordito', desc: 'Incapacitato, non puoi muoverti' },
-            { name: 'Invisibile', desc: 'Svantaggio per essere colpito' },
+            { name: 'Blinded', desc: 'Fail checks that require sight' },
+            { name: 'Charmed', desc: "Can't attack whoever charmed you" },
+            { name: 'Grappled', desc: 'Speed 0' },
+            { name: 'Poisoned', desc: 'Disadvantage on attacks and ability checks' },
+            { name: 'Paralyzed', desc: 'Incapacitated, fail STR and DEX saves' },
+            { name: 'Petrified', desc: 'Weight x10, resistances, immunities' },
+            { name: 'Prone', desc: 'Disadvantage on attacks, +advantage from nearby' },
+            { name: 'Frightened', desc: 'Disadvantage while you can see the source' },
+            { name: 'Stunned', desc: "Incapacitated, can't move" },
+            { name: 'Invisible', desc: 'Attackers have disadvantage to hit you' },
           ].map((c) => (
             <div key={c.name} className="bg-[var(--paper)] p-2 rounded border border-[var(--border-decorative)]">
               <span className="text-[var(--ink)] font-medium">{c.name}</span>
@@ -301,11 +301,11 @@ export default function QuickGuide({ defaultCollapsed = false, characterClass }:
       >
         <h3 className="text-lg font-display font-semibold text-[var(--ink)] flex items-center gap-2">
           <GameIcon name="d20" category="ui" size={20} className="text-[var(--teal)]" />
-          Guida Rapida
+          Quick Guide
         </h3>
         <div className="flex items-center gap-2">
           <span className="text-xs text-[var(--ink-faded)]">
-            {isCollapsed ? 'Espandi' : 'Comprimi'}
+            {isCollapsed ? 'Expand' : 'Collapse'}
           </span>
           <ChevronDown
             className={`w-5 h-5 text-[var(--ink-light)] transition-transform duration-200 ${

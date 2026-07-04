@@ -5,11 +5,11 @@ import { StoryNote, Monster } from '@/types/database'
 
 // Note types configuration
 export const NOTE_TYPES = [
-  { value: 'general', label: 'Generale', icon: 'book', color: 'var(--ink-light)' },
-  { value: 'npc', label: 'PNG', icon: 'masks', color: 'var(--coral)' },
-  { value: 'location', label: 'Luogo', icon: 'scroll', color: 'var(--teal)' },
+  { value: 'general', label: 'General', icon: 'book', color: 'var(--ink-light)' },
+  { value: 'npc', label: 'NPC', icon: 'masks', color: 'var(--coral)' },
+  { value: 'location', label: 'Location', icon: 'scroll', color: 'var(--teal)' },
   { value: 'quest', label: 'Quest', icon: 'combat', color: '#eab308' },
-  { value: 'secret', label: 'Segreto', icon: 'skull', color: '#a855f7' },
+  { value: 'secret', label: 'Secret', icon: 'skull', color: '#a855f7' },
   { value: 'lore', label: 'Lore', icon: 'dragon', color: '#3b82f6' },
 ] as const
 
